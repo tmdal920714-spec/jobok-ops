@@ -615,6 +615,7 @@
   function uid(p){ return (p||'id') + Math.random().toString(36).slice(2,7) + Date.now().toString(36).slice(-3); }
   function sum(arr, key){ return (arr||[]).reduce(function(a,b){ return a + Number(key ? b[key] : b || 0); }, 0); }
   function won(n){ return fmtN(n) + '원'; }
+  function mwon(n){ var v = Number(n) || 0; return (v ? '−' + fmtN(Math.abs(v)) : '0') + '원'; }
   function round2(n){ return Math.round(n * 100) / 100; }
 
   /* ===================== 기본 데이터 ===================== */
@@ -2683,9 +2684,9 @@
     html += '<div class="lcard">';
     html += '<div class="lhead"><span class="lav">👨</span><b>신랑</b><span>' + monthLabel(key) + '</span></div>';
     html += '<div class="lrow"><span class="ln">월급</span><span class="lv">' + fmtN(h.salary) + '원</span><button class="edit" data-act="edit-salary" data-who="husband">수정</button></div>';
-    html += '<div class="lrow"><span class="ln">고정지출 합계</span><span class="lv minus">−' + fmtN(c.hf) + '원</span></div>';
-    html += '<div class="lrow"><span class="ln">생활비 입금 <span class="notebadge">🍚 식비 전액 · 세부 기입 없음</span></span><span class="lv minus">−' + fmtN(c.living) + '원</span><button class="edit" data-act="edit-living">수정</button></div>';
-    if(c.hx) html += '<div class="lrow"><span class="ln">변동 지출</span><span class="lv minus">−' + fmtN(c.hx) + '원</span></div>';
+    html += '<div class="lrow"><span class="ln">고정지출 합계</span><span class="lv minus">' + mwon(c.hf) + '</span></div>';
+    html += '<div class="lrow"><span class="ln">생활비 입금 <span class="notebadge">🍚 식비 전액 · 세부 기입 없음</span></span><span class="lv minus">' + mwon(c.living) + '</span><button class="edit" data-act="edit-living">수정</button></div>';
+    if(c.hx) html += '<div class="lrow"><span class="ln">변동 지출</span><span class="lv minus">' + mwon(c.hx) + '</span></div>';
     html += '<div class="lres"><span>신랑 남은 돈</span><b class="' + (c.hLeft < 0 ? 'minus' : '') + '">' + fmtN(c.hLeft) + '원</b></div>';
     html += '<div class="flist">';
     h.fixed.forEach(function(f){
@@ -2700,8 +2701,8 @@
     html += '<div class="lhead"><span class="lav">👩</span><b>나</b><span>' + monthLabel(key) + '</span></div>';
     html += '<div class="lrow"><span class="ln">육휴 월급</span><span class="lv">' + fmtN(m.salary) + '원</span><button class="edit" data-act="edit-salary" data-who="me">수정</button></div>';
     html += '<div class="lrow"><span class="ln">부모급여</span><span class="lv">' + fmtN(m.allowance) + '원</span><button class="edit" data-act="edit-allow">수정</button></div>';
-    html += '<div class="lrow"><span class="ln">고정지출 합계</span><span class="lv minus">−' + fmtN(c.mf) + '원</span></div>';
-    if(c.mx) html += '<div class="lrow"><span class="ln">변동 지출</span><span class="lv minus">−' + fmtN(c.mx) + '원</span></div>';
+    html += '<div class="lrow"><span class="ln">고정지출 합계</span><span class="lv minus">' + mwon(c.mf) + '</span></div>';
+    if(c.mx) html += '<div class="lrow"><span class="ln">변동 지출</span><span class="lv minus">' + mwon(c.mx) + '</span></div>';
     html += '<div class="lres"><span>내 남은 돈</span><b class="' + (c.mLeft < 0 ? 'minus' : '') + '">' + fmtN(c.mLeft) + '원</b></div>';
     html += '<div class="flist">';
     m.fixed.forEach(function(f){
@@ -2719,7 +2720,7 @@
     html += '<div class="card rows xlist">';
     if(extras.length){
       extras.forEach(function(x){
-        html += '<div class="xrow"><span class="who ' + (x.who === 'husband' ? 'h' : 'm') + '">' + (x.who === 'husband' ? '신랑' : '나') + '</span><span class="xname">' + esc(x.name) + '</span><span class="xamt">−' + fmtN(x.amount) + '</span><button class="xdel" data-act="del-extra" data-who="' + x.who + '" data-id="' + x.id + '">×</button></div>';
+        html += '<div class="xrow"><span class="who ' + (x.who === 'husband' ? 'h' : 'm') + '">' + (x.who === 'husband' ? '신랑' : '나') + '</span><span class="xname">' + esc(x.name) + '</span><span class="xamt">' + (x.amount ? '−' + fmtN(x.amount) : '0') + '</span><button class="xdel" data-act="del-extra" data-who="' + x.who + '" data-id="' + x.id + '">×</button></div>';
       });
     }else{
       html += '<div class="empty">변동 지출이 없어요.</div>';
