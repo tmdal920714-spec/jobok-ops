@@ -2141,7 +2141,7 @@
     var sum = rangeStats(startD, 7);
 
     var h = '<div class="chartcard">';
-    h += '<div class="ch"><b>🍼 날짜별 분유량 (ml)</b><span>최고 ' + fmtN(max) + 'ml</span></div>';
+    h += '<div class="ch"><b>🍼 날짜별 분유량 (ml)</b><span>' + (sum.ml ? '최고 ' + fmtN(max) + 'ml' : '아직 기록 없음') + '</span></div>';
     h += '<div class="bars">';
     days.forEach(function(x){
       var pctH = Math.max(3, Math.round(x.ml / max * 100));
@@ -2910,7 +2910,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v5.0</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v5.1</span></div>';
 
     h += '<div class="sec"><h3>👶 조복이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -2952,7 +2952,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v5 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v5.1 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
