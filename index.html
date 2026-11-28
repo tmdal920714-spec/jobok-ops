@@ -531,9 +531,10 @@
   .svtop span{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:-0.02em}
   .svtop b{margin-left:auto;font-size:22px;font-weight:800;letter-spacing:-0.05em;color:var(--ink);font-variant-numeric:tabular-nums}
   .svtop b small{font-size:10px;font-weight:700;color:var(--muted);margin-left:2px}
-  .svbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:8px 10px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-line)}
-  .svbar span{font-size:9.5px;font-weight:700;color:#1E40AF}
+  .svbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:8px 10px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-line);flex-wrap:wrap}
+  .svbar span{font-size:9.5px;font-weight:700;color:#1E40AF;min-width:0}
   .svbar span b{font-weight:800;font-variant-numeric:tabular-nums}
+  .svbar .sbsub{display:block;font-style:normal;font-size:8px;font-weight:600;color:#3B82F6;margin-top:1px;font-variant-numeric:tabular-nums}
   .svbar button{flex:none;height:26px;padding:0 9px;border-radius:6px;background:var(--accent);color:#fff;font-size:9px;font-weight:800;white-space:nowrap}
   .svlist{margin-top:7px;border-top:1px solid var(--line2)}
   .svrow{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid var(--line2)}
@@ -1756,7 +1757,7 @@
     h += '<span class="am"><i>📈</i>주식 <b>' + fmtN(A.stock) + '</b></span>';
     h += '<span class="am"><i>🏛</i>연금 <b>' + fmtN(A.pension) + '</b></span>';
     h += '</div>';
-    h += '<div class="svbar"><span>' + Number(mk.slice(5,7)) + '월 적금 <b>' + fmtN(savingOfMonth(mk)) + '원</b> · 신랑 ' + fmtN(monthSaving(mk,'husband')) + ' + 내 ' + fmtN(monthSaving(mk,'me')) + '</span><button data-go="ledger">가계부 ›</button></div>';
+    h += '<div class="svbar"><span>' + Number(mk.slice(5,7)) + '월 적금 <b>' + fmtN(savingOfMonth(mk)) + '원</b><em class="sbsub">신랑 ' + fmtN(monthSaving(mk,'husband')) + ' + 내 ' + fmtN(monthSaving(mk,'me')) + '</em></span><button data-go="ledger">가계부 ›</button></div>';
     h += '</div>';
 
     h += '<button class="addbtn" data-go="all">⚙️ 설정 · 백업 · 단축어</button>';
