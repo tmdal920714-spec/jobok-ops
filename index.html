@@ -56,6 +56,10 @@
   .live em{font-style:normal;font-weight:600;color:#60A5FA;font-size:8.5px;padding-left:10px}
   .hmeta{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10.5px;color:var(--muted);font-weight:600;flex-wrap:wrap}
   .hmeta .sep{width:1px;height:9px;background:var(--line3)}
+  .hmeta .sb{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 6px;background:var(--soft);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+  .hmeta .sb.live{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+  .hmeta .sb.wait{background:#FEF7E6;color:#8A6414;border-color:#F3E3C0}
+  .roomcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;letter-spacing:-0.02em}
   .hmeta b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
 
   /* ---------- baby dday ---------- */
@@ -640,6 +644,8 @@
       <span id="hDate">2026.11.27 (금)</span>
       <i class="sep"></i>
       <span id="hBaby">조복이 · 생후 <b>58</b>일</span>
+      <i class="sep"></i>
+      <span class="sb off" id="hSync" title="실시간 공유 상태">⚪ 오프라인</span>
     </div>
     <div class="ddrow" id="hDday"></div>
   </div>
@@ -679,6 +685,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   'use strict';
@@ -930,12 +937,17 @@
     return makeDefault();
   }
   var lastSaved = null;
-  function save(){
+  var localStampAtBoot = Number(S.savedAt) || 0;   /* 이 폰이 마지막으로 저장한 시각 (서버 읽기 전) */
+  var editedBeforeSync = false;                    /* 서버 첫 읽기 전에 이 폰에서 바뀐 게 있는지 */
+  function save(opts){
     try{
+      S.savedAt = Date.now();
       localStorage.setItem(KEY, JSON.stringify(S));
       lastSaved = new Date();
       var hs = document.getElementById('hSaved');
       if(hs) hs.textContent = nowHM(lastSaved);
+      if(!syncReady && !(opts && opts.boot)) editedBeforeSync = true;
+      pushState();
     }catch(e){
       toast('저장 공간이 막혀 있어요. 이 화면에서만 유지돼요.', 'warn');
     }
@@ -3168,7 +3180,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v7</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v8</span></div>';
 
     h += '<div class="sec"><h3>👶 조복이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -3185,7 +3197,15 @@
     h += '<button class="tile" data-go="trial"><span class="te">🎁</span><span class="tt"><b>체험단 파이프라인</b><span>신청 ' + (S.trials||[]).filter(function(t){ return t.status === '신청완료'; }).length + '건 · 후보 ' + (S.trials||[]).filter(function(t){ return t.status === '후보'; }).length + '건</span></span><span class="ta">›</span></button>';
     h += '</div>';
 
-    h += '<div class="sec"><h3>💾 데이터</h3><span class="sm">이 기기에 저장</span></div>';
+    h += '<div class="sec"><h3>🔄 실시간 공유</h3><span class="sm">' + (syncMode === 'live' ? '🟢 연결됨' : (syncMode === 'syncing' ? '🟡 동기화 중' : '⚪ 오프라인')) + '</span></div>';
+    h += '<div class="card rows">';
+    h += '<div class="tile"><span class="te">🔑</span><span class="tt"><b>방 코드 · ' + esc(roomKey) + '</b><span>신랑 폰과 같은 코드면 같은 기록을 봐요</span></span><span class="ta">' + (syncMode === 'live' ? '공유중' : '대기') + '</span></div>';
+    h += '<button class="tile" data-act="sync-copy"><span class="te">📋</span><span class="tt"><b>방 코드 복사</b><span>신랑 폰에서 붙여넣기</span></span><span class="ta">›</span></button>';
+    h += '<button class="tile" data-act="sync-room"><span class="te">🔧</span><span class="tt"><b>방 코드 바꾸기</b><span>두 폰 모두 바뀌어야 같아져요</span></span><span class="ta">›</span></button>';
+    h += '<button class="tile" data-act="sync-push"><span class="te">⬆️</span><span class="tt"><b>지금 이 폰 기록을 서버로 올리기</b><span>내 폰 기록이 바로 서버로 가요</span></span><span class="ta">›</span></button>';
+    h += '</div>';
+
+    h += '<div class="sec"><h3>💾 데이터</h3><span class="sm">이 기기 + 서버</span></div>';
     h += '<div class="card rows">';
     h += '<button class="tile" data-act="backup"><span class="te">📤</span><span class="tt"><b>백업 보기 (JSON)</b><span>복사해서 보관할 수 있어요</span></span><span class="ta">›</span></button>';
     h += '<button class="tile" data-act="export"><span class="te">⬇️</span><span class="tt"><b>파일로 저장</b><span>home-ops-backup.json</span></span><span class="ta">›</span></button>';
@@ -3205,12 +3225,13 @@
     h += '<div class="card" style="padding:12px">';
     h += '<p class="hint" style="margin:0 0 7px">· 베이비타임은 외부 연동 API가 없어서, 원터치 기록으로 직접 남겨요.</p>';
     h += '<p class="hint" style="margin:0 0 7px">· 분유 계산은 압타밀 표(100ml = 3스푼 13.8g, 1스푼 4.6g) 기준 1ml당 0.138g이에요. 800g 1통 ≈ 5,797ml.</p>';
-    h += '<p class="hint" style="margin:0 0 7px">· 지금은 이 폰에만 저장돼요. 신랑과 같이 보려면 무료 호스팅에 올려 링크로 공유하는 다음 단계가 필요해요.</p>';
+    h += '<p class="hint" style="margin:0 0 7px">· 실시간 공유는 무료 Supabase 서버로 연결돼 있어요. 두 폰이 같은 방 코드를 열면 기록이 바로 같이 보여요.</p>';
+    h += '<p class="hint" style="margin:0 0 7px">· 인터넷이 끊겨도 이 폰에는 먼저 저장되고, 다시 연결되면 서버와 맞춰져요.</p>';
     h += '<p class="hint" style="margin:0 0 7px">· 사파리 공유 → ‘홈 화면에 추가’ 하면 앱처럼 열려요.</p>';
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v7 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v8 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -3320,6 +3341,9 @@
     var act = ds.act;
     var it, L, n;
 
+    if(act === 'sync-copy'){ copyRoom(); return; }
+    if(act === 'sync-room'){ openRoomSheet(); return; }
+    if(act === 'sync-push'){ pushNow(); return; }
     if(act === 'reload'){ save(); location.reload(); return; }
     if(act === 'feed'){ openFeedSheet(); return; }
     if(act === 'add-note'){ openNoteSheet(null); return; }
@@ -3799,10 +3823,236 @@
     location.reload();
   });
 
+  /* ===================== 실시간 공유 (Supabase) ===================== */
+  var SUPA_URL = 'https://surqaqarmgudhtbixrnw.supabase.co';
+  var SUPA_KEY = 'sb_publishable_lEICHrnjv9dByFYC9kKUvw_Q43XIPEF';
+  var ROOM_DEFAULT = 'jobok-2026-sj94k2';
+  var ROOM_STORE = 'homeops.room';
+  var DEV_STORE = 'homeops.device';
+
+  function readRoom(){
+    try{ var v = localStorage.getItem(ROOM_STORE); return (v && v.trim()) ? v.trim() : ROOM_DEFAULT; }catch(e){ return ROOM_DEFAULT; }
+  }
+  function deviceTag(){
+    try{
+      var v = localStorage.getItem(DEV_STORE);
+      if(!v){ v = 'dev-' + Math.random().toString(36).slice(2,6); localStorage.setItem(DEV_STORE, v); }
+      return v;
+    }catch(e){ return 'dev-web'; }
+  }
+
+  var roomKey = readRoom();
+  var devTag = deviceTag();
+  var sbClient = null;
+  var syncMode = 'off';
+  var syncReady = false;        /* 서버에서 먼저 읽어오기 전에는 올리지 않음 */
+  var pushTimer = null;
+  var remoteStamp = '';         /* 마지막으로 주고받은 서버 updated_at */
+  var applyingRemote = false;
+  var rtChannel = null;
+  var myStamps = {};
+
+  try{
+    if(window.supabase && typeof window.supabase.createClient === 'function'){
+      sbClient = window.supabase.createClient(SUPA_URL, SUPA_KEY, {
+        auth:{ persistSession:false, autoRefreshToken:false, detectSessionInUrl:false }
+      });
+    }
+  }catch(e){ sbClient = null; }
+
+  function paintSync(){
+    var el = document.getElementById('hSync');
+    if(!el) return;
+    el.textContent = syncMode === 'live' ? '🟢 실시간 공유' : (syncMode === 'syncing' ? '🟡 동기화 중' : '⚪ 오프라인');
+    el.className = 'sb ' + (syncMode === 'live' ? 'live' : (syncMode === 'syncing' ? 'wait' : 'off'));
+    el.title = '실시간 공유 상태 · 방 코드 ' + roomKey;
+  }
+  function setSync(m){ if(syncMode === m){ paintSync(); return; } syncMode = m; paintSync(); }
+
+  function looksLikeState(o){
+    return !!(o && typeof o === 'object' && o.inv && o.ledger && o.trials && o.events);
+  }
+
+  /* 로컬 저장 → 서버 upsert (260ms 디바운스) */
+  function pushState(){
+    if(!sbClient || !syncReady || applyingRemote) return;
+    if(pushTimer) clearTimeout(pushTimer);
+    setSync('syncing');
+    pushTimer = setTimeout(function(){ pushTimer = null; doPush(); }, 260);
+  }
+
+  function doPush(){
+    if(!sbClient || !syncReady) return Promise.resolve(false);
+    var stamp = new Date().toISOString();
+    var payload = { room_key: roomKey, state: JSON.parse(JSON.stringify(S)), updated_at: stamp, updated_by: devTag };
+    myStamps[stamp] = 1;
+    return sbClient.from('house_sync').upsert(payload, { onConflict:'room_key' })
+      .then(function(res){
+        if(res.error) throw res.error;
+        remoteStamp = stamp;
+        setSync('live');
+        return true;
+      })
+      .catch(function(e){
+        delete myStamps[stamp];
+        console.warn('[sync] 서버 저장 실패', e && (e.message || e));
+        setSync('off');
+        return false;
+      });
+  }
+
+  /* 서버 상태를 이 기기 화면에 반영 */
+  function applyRemote(remote, stamp){
+    if(!looksLikeState(remote)) return false;
+    var o;
+    try{ o = JSON.parse(JSON.stringify(remote)); }catch(e){ return false; }
+    try{ normalize(o); }catch(e){}
+    if(!o.sampleCleared){ resetBabyLogs(o); o.sampleCleared = true; }
+    applyingRemote = true;
+    S = o;
+    if(stamp) remoteStamp = stamp;
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    var hs = document.getElementById('hSaved');
+    if(hs && stamp) hs.textContent = nowHM(new Date(stamp));
+    applyingRemote = false;
+    try{ updateHeader(); renderCurrent(); }catch(e){}
+    return true;
+  }
+
+  function subscribeRealtime(){
+    if(!sbClient || rtChannel) return;
+    try{
+      rtChannel = sbClient.channel('house-' + roomKey)
+        .on('postgres_changes',
+          { event:'*', schema:'public', table:'house_sync', filter:'room_key=eq.' + roomKey },
+          function(payload){
+            var row = payload && (payload.new || payload.record);
+            if(!row || !row.state) return;
+            var stamp = row.updated_at || '';
+            if(stamp && myStamps[stamp]){ delete myStamps[stamp]; remoteStamp = stamp || remoteStamp; return; }
+            if(stamp && remoteStamp && stamp <= remoteStamp) return;
+            if(JSON.stringify(row.state) === JSON.stringify(S)){ remoteStamp = stamp || remoteStamp; return; }
+            if(applyRemote(row.state, stamp)) toast('🔄 신랑 쪽 기록을 바로 반영했어요', 'good');
+          })
+        .subscribe(function(status){
+          if(status === 'SUBSCRIBED'){ setSync('live'); }
+          else if(status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED'){ setSync('off'); }
+        });
+    }catch(e){ console.warn('[sync] 실시간 연결 실패', e); setSync('off'); }
+  }
+
+  /* 앱을 열 때: 서버 먼저 읽기 → 없으면 이 폰 기록 올리기 */
+  function bootSync(){
+    if(!sbClient){ setSync('off'); return; }
+    setSync('syncing');
+    sbClient.from('house_sync').select('state, updated_at').eq('room_key', roomKey).maybeSingle()
+      .then(function(res){
+        if(res.error) throw res.error;
+        var row = res.data;
+        var stamp = row && row.updated_at ? row.updated_at : '';
+        var remoteMs = stamp ? Date.parse(stamp) : 0;
+        if(editedBeforeSync){
+          syncReady = true;
+          doPush();
+        }else if(row && looksLikeState(row.state)){
+          if(localStampAtBoot > remoteMs + 4000){
+            /* 이 폰에 아직 안 올라간 더 새 기록이 있어요 */
+            syncReady = true;
+            doPush();
+          }else{
+            syncReady = true;
+            applyRemote(row.state, stamp);
+            setSync('live');
+          }
+        }else{
+          syncReady = true;
+          doPush();
+        }
+        subscribeRealtime();
+      })
+      .catch(function(e){
+        console.warn('[sync] 처음 불러오기 실패', e && (e.message || e));
+        syncReady = true;
+        setSync('off');
+        subscribeRealtime();
+      });
+  }
+
+  /* 다른 기기에서 바뀐 걸 놓쳤을 때를 대비한 재확인 (화면 복귀·1분마다) */
+  function resync(){
+    if(!sbClient || !syncReady) return;
+    sbClient.from('house_sync').select('state, updated_at').eq('room_key', roomKey).maybeSingle()
+      .then(function(res){
+        if(res.error) throw res.error;
+        var row = res.data;
+        if(!row || !looksLikeState(row.state)){ setSync('live'); return; }
+        var stamp = row.updated_at || '';
+        if(stamp && remoteStamp && stamp <= remoteStamp){ setSync('live'); return; }
+        if(JSON.stringify(row.state) !== JSON.stringify(S) && applyRemote(row.state, stamp)){
+          toast('🔄 최신 기록으로 맞췄어요', 'good');
+        }
+        setSync('live');
+      })
+      .catch(function(e){ console.warn('[sync] 재확인 실패', e && (e.message || e)); setSync('off'); });
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') resync();
+  });
+  window.addEventListener('online', function(){ subscribeRealtime(); resync(); });
+  setInterval(function(){ if(document.visibilityState === 'visible') resync(); }, 60000);
+
+  /* 방 코드 바꾸기 / 복사 / 지금 올리기 */
+  function copyRoom(){
+    var done = function(){ toast('방 코드를 복사했어요 · ' + roomKey, 'good'); };
+    var fallback = function(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = roomKey; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        done();
+      }catch(e){ toast('복사가 안 돼요 · ' + roomKey, 'warn'); }
+    };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(roomKey).then(done, fallback); return; }
+    }catch(e){}
+    fallback();
+  }
+
+  function pushNow(){
+    if(!sbClient){ toast('실시간 공유에 연결되어 있지 않아요', 'warn'); return; }
+    if(!syncReady){ toast('아직 서버에 연결 중이에요. 잠시 뒤 다시 눌러 주세요.', 'warn'); return; }
+    if(pushTimer){ clearTimeout(pushTimer); pushTimer = null; }
+    setSync('syncing');
+    doPush().then(function(ok){
+      toast(ok ? '⬆️ 이 폰 기록을 서버에 올렸어요' : '서버에 올리지 못했어요 · 연결을 확인해 주세요', ok ? 'good' : 'warn');
+    });
+  }
+
+  function openRoomSheet(){
+    openSheet({
+      title: '실시간 공유 방 코드',
+      sub: '신랑 폰과 똑같은 코드를 넣어야 같은 기록을 봐요. 바꾸면 두 폰 모두 바꿔 주세요.',
+      fields: [
+        { key:'room', label:'방 코드', type:'text', value: roomKey, placeholder:'예: jobok-2026-sj94k2' }
+      ],
+      save: '이 코드로 연결',
+      onSave: function(v){
+        var code = String(v.room || '').trim();
+        if(code.length < 8 || /[^A-Za-z0-9\-_]/.test(code)){ toast('영문·숫자·- _ 로 8자 이상 넣어 주세요.', 'warn'); return false; }
+        try{ localStorage.setItem(ROOM_STORE, code); }catch(e){}
+        toast('방 코드를 바꿨어요. 새로 불러올게요', 'good');
+        setTimeout(function(){ location.reload(); }, 600);
+      }
+    });
+  }
+
   /* ===================== 시작 ===================== */
   updateHeader();
   setTab('home');
-  save();
+  save({ boot:true });
+  paintSync();
+  bootSync();
 
   setInterval(function(){
     if(!S.sleepRun) return;
