@@ -541,6 +541,33 @@
   .svn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2);font-weight:600;font-size:10px}
   .sva{font-weight:800;color:#047857;font-variant-numeric:tabular-nums;font-size:10px}
   .svempty{font-size:9.5px;color:var(--faint);font-weight:600;margin:9px 0 1px}
+  /* v7 자산현황 */
+  .astlist{margin-top:9px;border-top:1px solid var(--line2)}
+  .arow{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--line2);width:100%;text-align:left}
+  .arow:last-child{border-bottom:0}
+  .arow .ae{width:18px;flex:none;font-size:12px;text-align:center}
+  .arow .an{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+  .arow .an small{font-size:8px;font-weight:600;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .arow .av{font-size:11px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .arow .av small{font-size:8px;font-weight:700;color:var(--faint);margin-left:1px}
+  .arow .ax{font-size:9px;color:var(--faint);padding:0 1px}
+  .astfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:7px 9px;border-radius:8px;background:var(--soft2);border:1px solid var(--line2);flex-wrap:wrap}
+  .astfoot span{font-size:8.5px;font-weight:700;color:var(--muted)}
+  .astfoot b{font-size:9.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .astmini{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+  .astmini .am{display:flex;align-items:center;gap:3px;font-size:8.5px;font-weight:700;color:var(--muted);background:var(--soft2);border:1px solid var(--line2);border-radius:var(--r-tag);padding:3px 7px}
+  .astmini .am i{font-style:normal;font-size:9px}
+  .astmini .am b{font-size:9px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .copybar{display:flex;align-items:center;gap:7px;margin:8px 0 2px;flex-wrap:wrap}
+  .copybar span{font-size:8.5px;font-weight:600;color:var(--faint)}
+  .copybtn{height:24px;padding:0 9px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:8.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .copybtn:active{background:var(--soft2)}
+  .xbox{background:var(--soft2);border:1px solid var(--line2);border-radius:var(--r-tag);padding:1px 9px 3px;margin-top:6px}
+  .xrow2{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line2)}
+  .xrow2:first-child{border-top:0}
+  .xrow2 .xn{flex:1;min-width:0;font-size:10px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xrow2 .xm{font-size:10px;font-weight:800;color:#9F4A3C;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .xempty{font-size:9px;font-weight:600;color:var(--faint);margin:7px 0 0}
   .ledtbl td{font-size:9px;padding:6px 2px}
   .ledtbl th{font-size:7.5px}
   .ledtbl td.minus{color:var(--red)}
@@ -739,6 +766,7 @@
       ],
       ledger: {
         accounts: { husband:0, me:0, debt:0 },
+        assets: { stock:0, pension:0 },
         month: (function(){ var n = new Date(); return n.getFullYear() + '-' + pad(n.getMonth()+1); })(),
         months: (function(){
           var n = new Date();
@@ -747,6 +775,7 @@
           o[k] = {
             husband: {
               salary: 0,
+              saving: 0,
               fixed: [
                 { id:'h1', name:'통신비', amount:0 },
                 { id:'h2', name:'자동차 보험·기름', amount:0 },
@@ -758,6 +787,7 @@
             me: {
               salary: 0,
               allowance: 0,
+              saving: 0,
               fixed: [
                 { id:'m1', name:'통신비', amount:0 },
                 { id:'m2', name:'반려견 간식·용품', amount:0 },
@@ -850,6 +880,8 @@
     var L = o.ledger;
     if(!L) return;
     if(!L.accounts) L.accounts = { husband:0, me:0, debt:0 };
+    if(!L.assets || typeof L.assets !== 'object') L.assets = { stock:0, pension:0 };
+    ['stock','pension'].forEach(function(k){ if(typeof L.assets[k] !== 'number') L.assets[k] = Number(L.assets[k]) || 0; });
     if(!Array.isArray(L.savings)) L.savings = [];
     var n = new Date();
     var curK = n.getFullYear() + '-' + pad(n.getMonth()+1);
@@ -858,8 +890,8 @@
       if(!/^\d{4}-\d{2}$/.test(mk)) mk = curK;
       var months = {};
       months[mk] = {
-        husband: { salary:(L.husband && L.husband.salary) || 0, fixed:(L.husband && L.husband.fixed) || [], extra:(L.husband && L.husband.extra) || [] },
-        me: { salary:(L.me && L.me.salary) || 0, allowance:(L.me && L.me.allowance) || 0, fixed:(L.me && L.me.fixed) || [], extra:(L.me && L.me.extra) || [] },
+        husband: { salary:(L.husband && L.husband.salary) || 0, saving:0, fixed:(L.husband && L.husband.fixed) || [], extra:(L.husband && L.husband.extra) || [] },
+        me: { salary:(L.me && L.me.salary) || 0, allowance:(L.me && L.me.allowance) || 0, saving:0, fixed:(L.me && L.me.fixed) || [], extra:(L.me && L.me.extra) || [] },
         living: L.living || 0
       };
       L.months = months;
@@ -870,11 +902,12 @@
     if(!L.months[L.month]) L.month = Object.keys(L.months).sort().pop();
     Object.keys(L.months).forEach(function(k){
       var m = L.months[k] || {};
-      if(!m.husband) m.husband = { salary:0, fixed:[], extra:[] };
-      if(!m.me) m.me = { salary:0, allowance:0, fixed:[], extra:[] };
+      if(!m.husband) m.husband = { salary:0, saving:0, fixed:[], extra:[] };
+      if(!m.me) m.me = { salary:0, allowance:0, saving:0, fixed:[], extra:[] };
       ['husband','me'].forEach(function(w){
         if(!Array.isArray(m[w].fixed)) m[w].fixed = [];
         if(!Array.isArray(m[w].extra)) m[w].extra = [];
+        if(typeof m[w].saving !== 'number') m[w].saving = Number(m[w].saving) || 0;
       });
       if(typeof m.living !== 'number') m.living = 0;
     });
@@ -1151,21 +1184,34 @@
     var keys = Object.keys(S.ledger.months || {}).filter(function(k){ return k < key; }).sort();
     return keys.length ? S.ledger.months[keys[keys.length-1]] : null;
   }
+  /* 새 달 기본 틀: 바로 전월 → (전월 기록이 없으면) 그보다 앞선 가장 최근 달 */
+  function templateKeyFor(key){
+    var pk = shiftMonthKey(key, -1);
+    if(S.ledger.months && S.ledger.months[pk]) return pk;
+    var keys = Object.keys(S.ledger.months || {}).filter(function(k){ return k < key; }).sort();
+    return keys.length ? keys[keys.length-1] : null;
+  }
+  function templateMonthFor(key){
+    var tk = templateKeyFor(key);
+    return tk ? S.ledger.months[tk] : null;
+  }
   function monthData(key, create){
     key = key || S.ledger.month || monthKeyOf();
     if(!S.ledger.months) S.ledger.months = {};
     if(!S.ledger.months[key]){
       if(!create) return null;
-      var tpl = latestMonthBefore(key);
+      var tpl = templateMonthFor(key);
       S.ledger.months[key] = {
         husband: {
           salary: tpl ? (tpl.husband.salary || 0) : 0,
+          saving: tpl ? (tpl.husband.saving || 0) : 0,
           fixed: tpl ? cloneFixed(tpl.husband.fixed) : [],
           extra: []
         },
         me: {
           salary: tpl ? (tpl.me.salary || 0) : 0,
           allowance: tpl ? (tpl.me.allowance || 0) : 0,
+          saving: tpl ? (tpl.me.saving || 0) : 0,
           fixed: tpl ? cloneFixed(tpl.me.fixed) : [],
           extra: []
         },
@@ -1174,25 +1220,53 @@
     }
     return S.ledger.months[key];
   }
-  function savingOfMonth(key){
+  function monthSaving(key, who){
+    var m = monthData(key, false);
+    return m ? (Number(m[who] && m[who].saving) || 0) : 0;
+  }
+  function legacySavingOfMonth(key){
     return sum((S.ledger.savings || []).filter(function(s){ return String(s.date || '').slice(0,7) === key; }), 'amount');
   }
-  function savingTotal(){ return sum(S.ledger.savings || [], 'amount'); }
+  function legacySavingTotal(){ return sum(S.ledger.savings || [], 'amount'); }
+  function savingOfMonth(key){
+    return monthSaving(key, 'husband') + monthSaving(key, 'me') + legacySavingOfMonth(key);
+  }
+  function savingTotal(){
+    /* 적금 자산은 실제로 지나온 달까지 누적 (미래 달은 계획값이라 넣지 않음) */
+    var limit = monthKeyOf();
+    var t = 0;
+    Object.keys(S.ledger.months || {}).forEach(function(k){ if(k <= limit) t += monthSaving(k, 'husband') + monthSaving(k, 'me'); });
+    return t + legacySavingTotal();
+  }
+  function assetCalc(){
+    var acc = S.ledger.accounts || { husband:0, me:0, debt:0 };
+    var A = S.ledger.assets || { stock:0, pension:0 };
+    var saving = savingTotal();
+    var cash = (acc.husband || 0) + (acc.me || 0);
+    var total = cash + saving + (Number(A.stock) || 0) + (Number(A.pension) || 0);
+    return {
+      cash: cash, saving: saving,
+      stock: Number(A.stock) || 0, pension: Number(A.pension) || 0,
+      debt: acc.debt || 0, total: total, net: total - (acc.debt || 0)
+    };
+  }
 
   function monthTotals(key){
-    var m = monthData(key, false) || { husband:{salary:0,fixed:[],extra:[]}, me:{salary:0,allowance:0,fixed:[],extra:[]}, living:0 };
+    var m = monthData(key, false) || { husband:{salary:0,saving:0,fixed:[],extra:[]}, me:{salary:0,allowance:0,saving:0,fixed:[],extra:[]}, living:0 };
     var h = m.husband, w = m.me;
     var hf = sum(h.fixed,'amount'), hx = sum(h.extra,'amount');
     var mf = sum(w.fixed,'amount'), mx = sum(w.extra,'amount');
+    var hS = (Number(h.saving) || 0), mS = (Number(w.saving) || 0);
     var income = (h.salary || 0) + (w.salary || 0) + (w.allowance || 0);
     var fixed = hf + mf;
     var vary = hx + mx + (m.living || 0);
-    var save = savingOfMonth(key);
+    var save = hS + mS + legacySavingOfMonth(key);
     return {
       hf:hf, hx:hx, mf:mf, mx:mx, living: m.living || 0,
+      hS:hS, mS:mS,
       income:income, fixed:fixed, vary:vary, save:save,
-      hLeft: (h.salary || 0) - hf - (m.living || 0) - hx,
-      mLeft: (w.salary || 0) + (w.allowance || 0) - mf - mx,
+      hLeft: (h.salary || 0) - hf - (m.living || 0) - hS - hx,
+      mLeft: (w.salary || 0) + (w.allowance || 0) - mf - mS - mx,
       left: income - fixed - vary - save,
       spend: fixed + vary
     };
@@ -1201,11 +1275,14 @@
   function ledgerCalc(){
     var key = S.ledger.month || monthKeyOf();
     var c = monthTotals(key);
-    var acc = S.ledger.accounts || { husband:0, me:0, debt:0 };
+    var A = assetCalc();
     c.month = key;
     c.total = c.left;
-    c.net = (acc.husband || 0) + (acc.me || 0) + savingTotal() - (acc.debt || 0);
-    c.savingTotal = savingTotal();
+    c.net = A.net;
+    c.assetTotal = A.total;
+    c.stock = A.stock;
+    c.pension = A.pension;
+    c.savingTotal = A.saving;
     return c;
   }
 
@@ -1670,10 +1747,16 @@
     h += '<div class="jkpanellink" data-go="jobok">' + feedPanel() + '</div>';
     h += homeLastStrip();
 
-    h += '<div class="sec"><h3>🏦 우리 적금 자산</h3><span class="sm">누적 납입</span></div>';
+    var A = assetCalc(), mk = monthKeyOf();
+    h += '<div class="sec"><h3>🏦 우리집 자산현황</h3><span class="sm">총자산</span></div>';
     h += '<div class="savcard" data-go="ledger" style="cursor:pointer">';
-    h += '<div class="svtop"><span>우리 적금 자산</span><b>' + fmtN(savingTotal()) + '<small>원</small></b></div>';
-    h += '<div class="svbar"><span>이번 달(' + Number(monthKeyOf().slice(5,7)) + '월) 납입 <b>' + fmtN(savingOfMonth(monthKeyOf())) + '원</b></span><button data-go="ledger">가계부 열기 ›</button></div>';
+    h += '<div class="svtop"><span>우리집 자산현황</span><b>' + fmtN(A.total) + '<small>원</small></b></div>';
+    h += '<div class="astmini">';
+    h += '<span class="am"><i>🏦</i>적금 <b>' + fmtN(A.saving) + '</b></span>';
+    h += '<span class="am"><i>📈</i>주식 <b>' + fmtN(A.stock) + '</b></span>';
+    h += '<span class="am"><i>🏛</i>연금 <b>' + fmtN(A.pension) + '</b></span>';
+    h += '</div>';
+    h += '<div class="svbar"><span>' + Number(mk.slice(5,7)) + '월 적금 <b>' + fmtN(savingOfMonth(mk)) + '원</b> · 신랑 ' + fmtN(monthSaving(mk,'husband')) + ' + 내 ' + fmtN(monthSaving(mk,'me')) + '</span><button data-go="ledger">가계부 ›</button></div>';
     h += '</div>';
 
     h += '<button class="addbtn" data-go="all">⚙️ 설정 · 백업 · 단축어</button>';
@@ -2934,12 +3017,14 @@
     var M = monthData(key, true);
     var h = M.husband, m = M.me, a = S.ledger.accounts;
     var c = monthTotals(key);
-    var savM = savingOfMonth(key), savAll = savingTotal();
+    var A = assetCalc();
+    var savM = c.save, savAll = A.saving;
     var isCur = key === monthKeyOf();
     var rel = isCur ? '이번 달' : (key < monthKeyOf() ? '지난달' : '다음 달');
-    var net = (a.husband || 0) + (a.me || 0) + savAll - (a.debt || 0);
-    var deposits = (S.ledger.savings || []).filter(function(s){ return String(s.date || '').slice(0,7) === key; })
-      .sort(function(x, y){ return String(x.date) < String(y.date) ? 1 : -1; });
+    var net = A.net;
+    var legacy = legacySavingOfMonth(key);
+    var prevKey = shiftMonthKey(key, -1);
+    var tpl = templateMonthFor(key);
 
     var html = '';
     html += '<div class="datenav" style="margin-top:2px">';
@@ -2952,79 +3037,92 @@
     html += '<div class="total" style="margin-top:0"><div class="tl">💑 ' + monthLabel(key) + ' 남은 돈</div><div class="tv">' + (c.left < 0 ? '-' : '') + fmtN(Math.abs(c.left)) + '<small>원</small></div>';
     html += '<div class="trow"><span>수입 <b>' + fmtN(c.income) + '</b></span><span>고정 <b>' + fmtN(c.fixed) + '</b></span><span>변동 <b>' + fmtN(c.vary) + '</b></span><span>적금 <b>' + fmtN(savM) + '</b></span></div></div>';
 
-    html += '<div class="sec"><h3>🏦 우리 적금 자산</h3><span class="sm">누적 납입</span></div>';
-    html += '<div class="savcard">';
-    html += '<div class="svtop"><span>우리 적금 자산</span><b>' + fmtN(savAll) + '<small>원</small></b></div>';
-    html += '<div class="svbar"><span>' + monthLabel(key) + ' 납입 <b>' + fmtN(savM) + '원</b></span><button data-act="add-saving">+ 적금 넣기</button></div>';
-    if(deposits.length){
-      html += '<div class="svlist">';
-      deposits.forEach(function(s){
-        html += '<div class="svrow"><span class="svd">' + String(s.date).slice(5,7) + '/' + String(s.date).slice(8,10) + '</span><span class="svn">' + esc(s.note || '적금 납입') + '</span><span class="sva">+' + fmtN(s.amount) + '</span><button class="xdel" data-act="del-saving" data-id="' + s.id + '">×</button></div>';
-      });
-      html += '</div>';
+    html += '<div class="copybar">';
+    if(tpl){
+      var tplKey = templateKeyFor(key);
+      html += '<button class="copybtn" data-act="copy-prev-fixed">↩︎ ' + monthLabel(tplKey) + ' 틀 불러오기</button>';
+      html += '<span>' + monthLabel(tplKey) + ' 고정지출·월급·적금 그대로 복사</span>';
     }else{
-      html += '<p class="svempty">' + monthLabel(key) + '에는 아직 적금 납입이 없어요.</p>';
+      html += '<span>새 달로 넘어가면 전월 고정지출·월급이 자동으로 채워져요</span>';
     }
     html += '</div>';
-    html += '<p class="hint">적금에 넣은 돈은 지출이 아니라 <b>우리 적금 자산</b>으로 잡혀요. 월별로 남기고 누적으로 쌓여요.</p>';
+
+    html += '<div class="sec"><h3>🏦 우리집 자산현황</h3><span class="sm">눌러서 수정</span></div>';
+    html += '<div class="savcard">';
+    html += '<div class="svtop"><span>우리집 자산현황</span><b>' + fmtN(A.total) + '<small>원</small></b></div>';
+    html += '<div class="astlist">';
+    html += '<div class="arow"><span class="ae">🏦</span><span class="an">적금<small>월 납입 신랑 ' + fmtN(c.hS) + ' + 내 ' + fmtN(c.mS) + '</small></span><span class="av">' + fmtN(savAll) + '<small>원</small></span></div>';
+    if(legacy) html += '<div class="arow"><span class="ae">🤝</span><span class="an">공동 적금<small>이전 버전 기록 · 정리하면 사라져요</small></span><span class="av">' + fmtN(legacy) + '<small>원</small></span><button class="xdel" data-act="clear-legacy-saving">×</button></div>';
+    html += '<button class="arow" data-act="edit-asset" data-key="stock"><span class="ae">📈</span><span class="an">주식<small>현재 평가금액</small></span><span class="av">' + fmtN(A.stock) + '<small>원</small></span><span class="ax">✎</span></button>';
+    html += '<button class="arow" data-act="edit-asset" data-key="pension"><span class="ae">🏛️</span><span class="an">연금<small>납입·평가금액</small></span><span class="av">' + fmtN(A.pension) + '<small>원</small></span><span class="ax">✎</span></button>';
+    html += '</div>';
+    html += '<div class="astfoot"><span>총자산 <b>' + fmtN(A.total) + '원</b></span><span>빚 빼면 <b>' + fmtN(A.net) + '원</b></span></div>';
+    html += '</div>';
+    html += '<p class="hint">적금은 <b>신랑 계산 · 나 계산</b> 카드에 넣은 이번 달 납입액이 자동으로 합산돼요. 주식·연금은 줄을 눌러 지금 금액을 넣으면 총자산·순자산에 함께 잡혀요.</p>';
 
     html += '<div class="sec"><h3>🏦 우리집 통장 · 빚</h3><span class="sm">금액을 눌러 수정</span></div>';
     html += '<div class="acc">';
     html += acctBox('husband','신랑 통장', a.husband, '🚹');
     html += acctBox('me','내 통장', a.me, '🚺');
     html += acctBox('debt','남은 빚', a.debt, '📉');
-    html += '<div class="abox"><span class="al">📊 순자산</span><span class="av' + (net < 0 ? ' neg' : '') + '">' + (net < 0 ? '-' : '') + fmtN(Math.abs(net)) + '<small>원</small></span><em>통장 + 적금 − 빚</em></div>';
+    html += '<div class="abox"><span class="al">📊 순자산</span><span class="av' + (net < 0 ? ' neg' : '') + '">' + (net < 0 ? '-' : '') + fmtN(Math.abs(net)) + '<small>원</small></span><em>통장 + 적금 + 주식 + 연금 − 빚</em></div>';
     html += '</div>';
     html += '<p class="hint">승준이는 우리 둘을 같이 부르는 이름이라, 가계부에서는 헷갈리지 않게 <b>신랑</b> / <b>나</b>로 나눠 계산해요.</p>';
 
-    html += '<div class="sec"><h3>👨 신랑 계산</h3><span class="sm">월급 − 고정 − 생활비</span></div>';
+    html += '<div class="sec"><h3>👨 신랑 계산</h3><span class="sm">월급 − 고정 − 생활비 − 적금 − 변동</span></div>';
     html += '<div class="lcard">';
     html += '<div class="lhead"><span class="lav">👨</span><b>신랑</b><span>' + monthLabel(key) + '</span></div>';
     html += '<div class="lrow"><span class="ln">월급</span><span class="lv">' + fmtN(h.salary) + '원</span><button class="edit" data-act="edit-salary" data-who="husband">수정</button></div>';
     html += '<div class="lrow"><span class="ln">고정지출 합계</span><span class="lv minus">' + mwon(c.hf) + '</span></div>';
-    html += '<div class="lrow"><span class="ln">생활비 입금 <span class="notebadge">🍚 식비 전액 · 세부 기입 없음</span></span><span class="lv minus">' + mwon(c.living) + '</span><button class="edit" data-act="edit-living">수정</button></div>';
-    if(c.hx) html += '<div class="lrow"><span class="ln">변동 지출</span><span class="lv minus">' + mwon(c.hx) + '</span></div>';
-    html += '<div class="lres"><span>신랑 남은 돈</span><b class="' + (c.hLeft < 0 ? 'minus' : '') + '">' + fmtN(c.hLeft) + '원</b></div>';
     html += '<div class="flist">';
     h.fixed.forEach(function(f){
       html += '<button class="frow" data-act="edit-fixed" data-who="husband" data-id="' + f.id + '"><span class="fn">' + esc(f.name) + '</span><span class="fv">' + fmtN(f.amount) + '</span><span class="fx">✎</span></button>';
     });
     html += '<button class="fadd" data-act="add-fixed" data-who="husband">+ 고정지출 추가</button>';
     html += '</div>';
+    html += '<div class="lrow"><span class="ln">생활비 입금 <span class="notebadge">🍚 식비 전액 · 세부 기입 없음</span></span><span class="lv minus">' + mwon(c.living) + '</span><button class="edit" data-act="edit-living">수정</button></div>';
+    html += '<div class="lrow"><span class="ln">적금 <span class="notebadge">🏦 매달 납입</span></span><span class="lv minus">' + mwon(c.hS) + '</span><button class="edit" data-act="edit-saving" data-who="husband">수정</button></div>';
+    html += '<div class="lrow"><span class="ln">변동지출</span><span class="lv minus">' + mwon(c.hx) + '</span></div>';
+    html += '<div class="xbox">';
+    if(h.extra.length){
+      h.extra.forEach(function(x){
+        html += '<div class="xrow2"><span class="xn">' + esc(x.name) + '</span><span class="xm">' + (x.amount ? '−' + fmtN(x.amount) : '0') + '</span><button class="xdel" data-act="del-extra" data-who="husband" data-id="' + x.id + '">×</button></div>';
+      });
+    }else{
+      html += '<p class="xempty">아직 없어요</p>';
+    }
+    html += '<button class="fadd" data-act="add-extra" data-who="husband">+ 변동지출 추가</button>';
+    html += '</div>';
+    html += '<div class="lres"><span>신랑 남은 돈</span><b class="' + (c.hLeft < 0 ? 'minus' : '') + '">' + fmtN(c.hLeft) + '원</b></div>';
     html += '</div>';
 
-    html += '<div class="sec"><h3>👩 나 계산</h3><span class="sm">육휴급여 + 부모급여 − 고정</span></div>';
+    html += '<div class="sec"><h3>👩 나 계산</h3><span class="sm">육휴급여 + 부모급여 − 고정 − 적금 − 변동</span></div>';
     html += '<div class="lcard">';
     html += '<div class="lhead"><span class="lav">👩</span><b>나</b><span>' + monthLabel(key) + '</span></div>';
     html += '<div class="lrow"><span class="ln">육휴 월급</span><span class="lv">' + fmtN(m.salary) + '원</span><button class="edit" data-act="edit-salary" data-who="me">수정</button></div>';
     html += '<div class="lrow"><span class="ln">부모급여</span><span class="lv">' + fmtN(m.allowance) + '원</span><button class="edit" data-act="edit-allow">수정</button></div>';
     html += '<div class="lrow"><span class="ln">고정지출 합계</span><span class="lv minus">' + mwon(c.mf) + '</span></div>';
-    if(c.mx) html += '<div class="lrow"><span class="ln">변동 지출</span><span class="lv minus">' + mwon(c.mx) + '</span></div>';
-    html += '<div class="lres"><span>내 남은 돈</span><b class="' + (c.mLeft < 0 ? 'minus' : '') + '">' + fmtN(c.mLeft) + '원</b></div>';
     html += '<div class="flist">';
     m.fixed.forEach(function(f){
       html += '<button class="frow" data-act="edit-fixed" data-who="me" data-id="' + f.id + '"><span class="fn">' + esc(f.name) + '</span><span class="fv">' + fmtN(f.amount) + '</span><span class="fx">✎</span></button>';
     });
     html += '<button class="fadd" data-act="add-fixed" data-who="me">+ 고정지출 추가</button>';
     html += '</div>';
-    html += '</div>';
-
-    var extras = [];
-    h.extra.forEach(function(x){ extras.push({ who:'husband', name:x.name, amount:x.amount, id:x.id }); });
-    m.extra.forEach(function(x){ extras.push({ who:'me', name:x.name, amount:x.amount, id:x.id }); });
-
-    html += '<div class="sec"><h3>🧾 변동 지출</h3><span class="sm">' + extras.length + '건 · ' + monthLabel(key) + '</span></div>';
-    html += '<div class="card rows xlist">';
-    if(extras.length){
-      extras.forEach(function(x){
-        html += '<div class="xrow"><span class="who ' + (x.who === 'husband' ? 'h' : 'm') + '">' + (x.who === 'husband' ? '신랑' : '나') + '</span><span class="xname">' + esc(x.name) + '</span><span class="xamt">' + (x.amount ? '−' + fmtN(x.amount) : '0') + '</span><button class="xdel" data-act="del-extra" data-who="' + x.who + '" data-id="' + x.id + '">×</button></div>';
+    html += '<div class="lrow"><span class="ln">적금 <span class="notebadge">🏦 매달 납입</span></span><span class="lv minus">' + mwon(c.mS) + '</span><button class="edit" data-act="edit-saving" data-who="me">수정</button></div>';
+    html += '<div class="lrow"><span class="ln">변동지출</span><span class="lv minus">' + mwon(c.mx) + '</span></div>';
+    html += '<div class="xbox">';
+    if(m.extra.length){
+      m.extra.forEach(function(x){
+        html += '<div class="xrow2"><span class="xn">' + esc(x.name) + '</span><span class="xm">' + (x.amount ? '−' + fmtN(x.amount) : '0') + '</span><button class="xdel" data-act="del-extra" data-who="me" data-id="' + x.id + '">×</button></div>';
       });
     }else{
-      html += '<div class="empty">변동 지출이 없어요.</div>';
+      html += '<p class="xempty">아직 없어요</p>';
     }
+    html += '<button class="fadd" data-act="add-extra" data-who="me">+ 변동지출 추가</button>';
     html += '</div>';
-    html += '<button class="addbtn" data-act="add-extra">+ 변동 지출 기입</button>';
-    html += '<p class="hint">생활비는 온전한 식비라서 세부 내역 없이 통째로 빼요. 그 외 지출은 여기에 넣으면 남은 돈과 합계에 바로 반영돼요.</p>';
+    html += '<div class="lres"><span>내 남은 돈</span><b class="' + (c.mLeft < 0 ? 'minus' : '') + '">' + fmtN(c.mLeft) + '원</b></div>';
+    html += '</div>';
+    html += '<p class="hint">생활비는 온전한 식비라서 세부 내역 없이 신랑 쪽에서 통째로 빼요. 그 외 지출은 각자 카드의 변동지출에 넣으면 남은 돈과 합계에 바로 반영돼요.</p>';
 
     /* 월별 · 누적 요약 */
     var keys = Object.keys(S.ledger.months || {}).sort().reverse();
@@ -3055,7 +3153,7 @@
     html += '</tbody></table>';
     html += '<div class="cmp"><span>🏦 적금 누적 자산</span><b>' + fmtN(savAll) + '원</b></div>';
     html += '</div>';
-    html += '<p class="hint">‹ › 로 달을 넘기면 그 달 내역이 따로 저장돼요. 새 달은 지난달 고정지출을 그대로 이어받아 시작해요.</p>';
+    html += '<p class="hint">‹ › 로 달을 넘기면 그 달 내역이 따로 저장돼요. 새 달은 <b>바로 전월의 고정지출·월급·적금</b>을 그대로 이어받아 시작하고, 그 달에서 고친 값은 그 달에만 남아요.</p>';
 
     document.getElementById('v-ledger').innerHTML = html;
   }
@@ -3069,7 +3167,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v6</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v7</span></div>';
 
     h += '<div class="sec"><h3>👶 조복이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -3111,7 +3209,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v6 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v7 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -3175,9 +3273,12 @@
       if(ds.led === 'month'){
         var ln = Number(ds.n) || 0;
         S.ledger.month = ln === 0 ? monthKeyOf() : shiftMonthKey(S.ledger.month || monthKeyOf(), ln);
+        var wasNew = !(S.ledger.months || {})[S.ledger.month];
         monthData(S.ledger.month, true);
         save(); renderLedger();
-        toast('🏦 ' + monthLabel(S.ledger.month) + (ln === 0 ? ' · 이번 달' : ' 내역'));
+        toast(wasNew
+          ? '🏦 ' + monthLabel(S.ledger.month) + ' · 전월 고정지출·월급을 그대로 이어받았어요'
+          : '🏦 ' + monthLabel(S.ledger.month) + (ln === 0 ? ' · 이번 달' : ' 내역'));
       }
       return;
     }
@@ -3521,20 +3622,20 @@
     }
 
     if(act === 'add-extra'){
+      var wwho = ds.who === 'me' ? 'me' : 'husband';
       openSheet({
-        title: '변동 지출 · ' + monthLabel(S.ledger.month),
-        sub: '생활비 외에 나간 돈을 넣으면 남은 돈이 바로 줄어요.',
+        title: (wwho === 'husband' ? '신랑' : '내') + ' 변동지출 · ' + monthLabel(S.ledger.month),
+        sub: '이 카드의 변동지출로 들어가고, 남은 돈에서 바로 빠져요.',
         fields: [
           { key:'name', label:'내용', type:'text', value:'', placeholder:'예: 아기 물티슈' },
-          { key:'amount', label:'금액 (원)', type:'number', value:'', placeholder:'예: 18900' },
-          { key:'who', label:'누구 지출?', type:'select', value:'husband', options:[{v:'husband',l:'신랑'},{v:'me',l:'나'}] }
+          { key:'amount', label:'금액 (원)', type:'number', value:'', placeholder:'예: 18900' }
         ],
         onSave: function(v){
           if(!v.name.trim()){ toast('내용을 입력해 주세요.', 'warn'); return false; }
           var md2 = monthData(S.ledger.month, true);
-          var target = v.who === 'me' ? md2.me.extra : md2.husband.extra;
+          var target = wwho === 'me' ? md2.me.extra : md2.husband.extra;
           target.push({ id: uid('x'), name: v.name.trim(), amount: parseNum(v.amount) });
-          save(); renderLedger(); toast('변동 지출 반영했어요');
+          save(); renderLedger(); toast('변동지출 반영했어요');
         }
       });
       return;
@@ -3549,36 +3650,61 @@
       return;
     }
 
-    if(act === 'add-saving'){
-      var mk2 = S.ledger.month || monthKeyOf();
-      var defDate = (mk2 === monthKeyOf()) ? todayISO() : mk2 + '-01';
+    if(act === 'edit-saving'){
+      var swho = ds.who === 'me' ? 'me' : 'husband';
+      var mdS = monthData(S.ledger.month, true);
       openSheet({
-        title: '🏦 적금 넣기 · ' + monthLabel(mk2),
-        sub: '넣은 돈은 지출이 아니라 우리 적금 자산으로 쌓여요.',
-        fields: [
-          { key:'amount', label:'금액 (원)', type:'number', value:'', placeholder:'예: 300000' },
-          { key:'date', label:'납입 날짜', type:'date', value: defDate },
-          { key:'note', label:'메모 (선택)', type:'text', value:'', placeholder:'예: 청년도약계좌' }
-        ],
+        title: (swho === 'husband' ? '신랑 적금' : '내 적금') + ' · ' + monthLabel(S.ledger.month),
+        sub: '이 달에 넣는 적금 납입액이에요. 우리집 자산현황 적금에 자동으로 쌓여요.',
+        fields: [{ key:'v', label:'한 달 납입액 (원)', type:'number', value: mdS[swho].saving }],
         onSave: function(v){
-          var amt = parseNum(v.amount);
-          if(!(amt > 0)){ toast('금액을 입력해 주세요.', 'warn'); return false; }
-          if(!v.date){ toast('날짜를 골라 주세요.', 'warn'); return false; }
-          S.ledger.savings.push({ id: uid('sv'), date: v.date, amount: amt, note: v.note.trim() });
-          S.ledger.month = String(v.date).slice(0,7);
-          save(); renderLedger(); updateHeader();
-          toast('🏦 적금 ' + won(amt) + ' 넣었어요 · 누적 ' + won(savingTotal()), 'good');
+          mdS[swho].saving = parseNum(v.v);
+          save(); renderLedger();
+          toast('🏦 ' + (swho === 'husband' ? '신랑' : '내') + ' 적금 ' + won(mdS[swho].saving) + ' · 합계 ' + won(savingOfMonth(S.ledger.month)));
         }
       });
       return;
     }
 
-    if(act === 'del-saving'){
-      var sv = (S.ledger.savings || []).filter(function(x){ return x.id === ds.id; })[0];
-      if(!sv) return;
-      if(!confirm('적금 납입 ' + won(sv.amount) + ' 기록을 지울까요?')) return;
-      S.ledger.savings = S.ledger.savings.filter(function(x){ return x.id !== ds.id; });
-      save(); renderLedger(); updateHeader(); toast('적금 기록을 지웠어요');
+    if(act === 'edit-asset'){
+      var ak = ds.key === 'pension' ? 'pension' : 'stock';
+      if(!S.ledger.assets) S.ledger.assets = { stock:0, pension:0 };
+      var A2 = S.ledger.assets;
+      openSheet({
+        title: ak === 'stock' ? '📈 주식 현재 평가금액' : '🏛️ 연금 납입·평가금액',
+        sub: '지금 기준 금액이에요. 총자산·순자산에 함께 잡혀요.',
+        fields: [{ key:'v', label:'금액 (원)', type:'number', value: A2[ak] }],
+        onSave: function(v){
+          A2[ak] = parseNum(v.v);
+          save(); renderLedger();
+          toast((ak === 'stock' ? '📈 주식 ' : '🏛️ 연금 ') + won(A2[ak]) + ' 반영했어요');
+        }
+      });
+      return;
+    }
+
+    if(act === 'copy-prev-fixed'){
+      var ck = S.ledger.month || monthKeyOf();
+      var tp = templateMonthFor(ck);
+      var tpKey = templateKeyFor(ck);
+      if(!tp){ toast('불러올 지난달 내역이 없어요.', 'warn'); return; }
+      if(!confirm(monthLabel(tpKey) + ' 내역을 ' + monthLabel(ck) + '에 그대로 불러올까요?\n지금 달에 입력한 고정지출·월급·적금은 덮어써요.')) return;
+      var cur = monthData(ck, true);
+      ['husband','me'].forEach(function(w){
+        cur[w].salary = tp[w].salary || 0;
+        cur[w].saving = tp[w].saving || 0;
+        cur[w].fixed = cloneFixed(tp[w].fixed);
+      });
+      cur.me.allowance = tp.me.allowance || 0;
+      cur.living = tp.living || 0;
+      save(); renderLedger(); toast('지난달 고정지출·월급 틀을 그대로 불러왔어요');
+      return;
+    }
+
+    if(act === 'clear-legacy-saving'){
+      if(!confirm('이전 버전의 적금 납입 기록을 모두 지울까요?')) return;
+      S.ledger.savings = [];
+      save(); renderLedger(); toast('이전 적금 기록을 정리했어요');
       return;
     }
 
