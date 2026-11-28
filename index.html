@@ -3873,6 +3873,20 @@
     return !!(o && typeof o === 'object' && o.inv && o.ledger && o.trials && o.events);
   }
 
+  /* 이 기기에 진짜 기록(수유·기저귀·목욕·수면·체크)이 있는지 */
+  function hasRealRecords(o){
+    try{
+      var logs = (o && o.logs) || {};
+      var anyLog = Object.keys(logs).some(function(k){
+        var L = logs[k] || {};
+        return ['feed','diaper','bath','sleep'].some(function(t){ return (L[t] || []).length > 0; });
+      });
+      var checks = (o && o.checks) || {};
+      var anyCheck = Object.keys(checks).some(function(k){ return !!checks[k]; });
+      return anyLog || anyCheck;
+    }catch(e){ return false; }
+  }
+
   /* 로컬 저장 → 서버 upsert (260ms 디바운스) */
   function pushState(){
     if(!sbClient || !syncReady || applyingRemote) return;
@@ -3955,7 +3969,11 @@
           syncReady = true;
           doPush();
         }else if(row && looksLikeState(row.state)){
-          if(localStampAtBoot > remoteMs + 4000){
+          if(hasRealRecords(S) && !hasRealRecords(row.state)){
+            /* 서버가 아직 예시(빈) 상태이고 이 폰에 진짜 기록이 있으면 이 폰 기록을 살림 */
+            syncReady = true;
+            doPush();
+          }else if(localStampAtBoot > remoteMs + 4000){
             /* 이 폰에 아직 안 올라간 더 새 기록이 있어요 */
             syncReady = true;
             doPush();
