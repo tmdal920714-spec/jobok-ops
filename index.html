@@ -47,29 +47,52 @@
   .brandrow{display:flex;align-items:center;gap:10px}
   .logo{width:38px;height:38px;border-radius:9px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none}
   .btext{min-width:0;flex:1}
-  .btext h1{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-0.04em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btext h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-0.045em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .btext h1 span{color:#CBD5E1;font-weight:700;margin:0 3px}
   .btext p{margin:2px 0 0;font-size:10.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pulse{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;display:inline-block}
   .live{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 8px;border-radius:var(--r-tag);background:var(--accent-soft);border:1px solid var(--accent-line);color:#1E40AF;font-size:9px;font-weight:700;white-space:nowrap;line-height:1.25}
   .live .l1{display:flex;align-items:center;gap:4px}
   .live em{font-style:normal;font-weight:600;color:#60A5FA;font-size:8.5px;padding-left:10px}
-  .hmeta{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10.5px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+  .hmeta{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:10.5px;color:var(--muted);font-weight:600;flex-wrap:nowrap}
   .hmeta .sep{width:1px;height:9px;background:var(--line3)}
-  .hmeta .sb{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 6px;background:var(--soft);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+  .hdate{flex:0 1 auto;min-width:0;display:inline-flex;align-items:baseline;gap:4px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-0.04em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdate i{font-style:normal;flex:none;font-size:11px;line-height:1}
+  .hdate em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;padding-left:1px}
+  .hmeta .sb{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;border-radius:5px;padding:2px 6px;background:var(--soft);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
   .hmeta .sb.live{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
   .hmeta .sb.wait{background:#FEF7E6;color:#8A6414;border-color:#F3E3C0}
   .roomcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;letter-spacing:-0.02em}
   .hmeta b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
 
-  /* ---------- baby dday ---------- */
-  .ddrow{display:flex;gap:5px;margin-top:7px}
-  .ddc{flex:1;min-width:0;display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:var(--r-tag);background:#fff;border:1px solid var(--line);font-size:9.5px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;letter-spacing:-0.02em}
-  .ddc b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;font-size:9.5px}
-  .ddc em{font-style:normal;margin-left:auto;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;padding-left:4px}
-  .ddc.hot{background:var(--accent-soft);border-color:var(--accent-line)}
-  .ddc.hot em{color:var(--accent-deep)}
-  .ddc.past em{color:var(--faint)}
+  /* ---------- 조복이 오늘 · 100일 / 첫돌 ---------- */
+  .mkrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 9px}
+  .mk{min-width:0;display:flex;align-items:center;gap:6px;padding:8px 9px;border-radius:var(--r-sm);background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .mk .e{flex:none;font-size:15px;line-height:1}
+  .mk .t{min-width:0;display:flex;flex-direction:column;line-height:1.25;gap:1px}
+  .mk .t span{font-size:8.5px;font-weight:700;color:var(--faint);letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mk .t b{font-size:11px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-0.035em;white-space:nowrap}
+  .mk .d{flex:none;margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:5px;padding:2px 5px;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;line-height:1.35}
+  .mk.hot{border-color:var(--accent-line);background:linear-gradient(180deg,#F7FBFF,#FFFFFF)}
+  .mk.past .d{color:var(--faint);background:var(--soft);border-color:var(--line)}
+
+  /* ---------- 가족 4종 D-day ---------- */
+  .ddrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+  .fdc{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px 5px;border-radius:9px;background:#fff;border:1px solid var(--line);line-height:1.1;text-align:center}
+  .fdc .n{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+  .fdc .n .e{font-size:13.5px;line-height:1}
+  .fdc b{font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-0.045em}
+  .fdc .l{font-size:8.5px;font-weight:700;color:var(--faint);letter-spacing:-0.04em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .fdc.baby{background:linear-gradient(180deg,#F5FAFF,#FFFFFF);border-color:var(--accent-line)}
+  .fdc.baby b{color:var(--accent-deep)}
+  .fdc.baby .l{color:#7FA7DD}
+  @media (max-width:359px){
+    .ddrow{gap:4px}
+    .fdc{padding:5px 1px 4px}
+    .fdc .n .e{font-size:12.5px}
+    .fdc b{font-size:11px}
+    .hdate{font-size:12.5px}
+  }
 
   /* ---------- layout ---------- */
   main{max-width:460px;margin:0 auto;padding:14px 16px calc(84px + env(safe-area-inset-bottom))}
@@ -691,17 +714,14 @@
     <div class="brandrow">
       <div class="logo">🏡</div>
       <div class="btext">
-        <h1>조복이네 하우스 <span>·</span> 우리집 OPS</h1>
-        <p><i class="pulse"></i>승준이 전용 · 우리집 운영실</p>
+        <h1>조복이네 하우스</h1>
+        <p><i class="pulse"></i>승준이 전용 · 우리집 OPS</p>
       </div>
       <button class="live" id="liveBtn"><span class="l1"><i class="pulse"></i>자동 저장</span><em id="hSaved">—</em></button>
       <button class="hrefresh" id="reloadBtn" aria-label="새로고침" title="새로고침">↻</button>
     </div>
     <div class="hmeta">
-      <span id="hDate">2026.11.27 (금)</span>
-      <i class="sep"></i>
-      <span id="hBaby">조복이 · 생후 <b>58</b>일</span>
-      <i class="sep"></i>
+      <span class="hdate" id="hDate"><i>📅</i>2026.11.28<em>(토)</em></span>
       <span class="sb off" id="hSync" title="실시간 공유 상태">⚪ 오프라인</span>
     </div>
     <div class="ddrow" id="hDday"></div>
@@ -1469,9 +1489,29 @@
     return babyMarks().map(function(m){
       var iso = isoDate(m.d);
       var dd = dayDiff(todayISO(), iso);
-      return '<span class="ddc' + (dd >= 0 && dd <= 7 ? ' hot' : '') + (dd < 0 ? ' past' : '') + '">' +
-        m.emoji + ' ' + m.label + ' <b>' + iso.replace(/-/g,'.') + '</b><em>' +
-        (dd > 0 ? 'D-' + dd : (dd === 0 ? 'D-DAY' : 'D+' + (-dd))) + '</em></span>';
+      return '<div class="mk' + (dd >= 0 && dd <= 7 ? ' hot' : '') + (dd < 0 ? ' past' : '') + '">' +
+        '<span class="e">' + m.emoji + '</span>' +
+        '<span class="t"><span>' + m.label + '</span><b>' + iso.replace(/-/g,'.') + '</b></span>' +
+        '<em class="d">' +
+        (dd > 0 ? 'D-' + dd : (dd === 0 ? 'D-DAY' : 'D+' + (-dd))) + '</em></div>';
+    }).join('');
+  }
+
+  /* ---------- 가족 4종 D-day (2026-11-28 = D+59 / D+1485 / D+3238 / D+5812) ---------- */
+  var FAMILY = [
+    { key:'baby',  emoji:'👶', label:'조복이',  start:null },          /* S.baby.birth */
+    { key:'marry', emoji:'💍', label:'결혼',    start:'2022-11-05' },
+    { key:'love',  emoji:'💙', label:'첫 연애', start:'2018-01-17' },
+    { key:'dog',   emoji:'🐶', label:'강아지',  start:'2010-12-31' }
+  ];
+  function familyChips(){
+    return FAMILY.map(function(f){
+      var s = f.start || (S.baby && S.baby.birth) || '2026-10-01';
+      var n = dayDiff(s, todayISO()) + 1;
+      var txt = n >= 0 ? 'D+' + n : 'D' + n;
+      return '<div class="fdc' + (f.key === 'baby' ? ' baby' : '') + '">' +
+        '<span class="n"><span class="e">' + f.emoji + '</span><b>' + txt + '</b></span>' +
+        '<span class="l">' + f.label + '</span></div>';
     }).join('');
   }
 
@@ -1949,6 +1989,7 @@
     h += tdCardHTML();
 
     h += '<div class="sec"><h3>👶 조복이 오늘</h3><span class="sm act">기록하러 가기 ›</span></div>';
+    h += '<div class="mkrow">' + markChips() + '</div>';
     h += '<div class="jkpanellink" data-go="jobok">' + feedPanel() + '</div>';
     h += homeLastStrip();
 
@@ -3464,7 +3505,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v8 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v10 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -4133,12 +4174,17 @@
   /* ===================== 헤더 ===================== */
   function updateHeader(){
     var hd = document.getElementById('hDate');
-    var hb = document.getElementById('hBaby');
     var dd = document.getElementById('hDday');
-    if(hd) hd.textContent = todayLabel();
-    if(hb) hb.innerHTML = '조복이 · 생후 <b>' + babyDay() + '</b>일';
-    if(dd) dd.innerHTML = markChips();
+    var now = new Date();
+    if(hd) hd.innerHTML = '<i>📅</i>' + todayISO().replace(/-/g,'.') + '<em>(' + W[now.getDay()] + ')</em>';
+    if(dd) dd.innerHTML = familyChips();
   }
+
+  /* 날짜가 바뀌면 헤더 날짜·D-day를 그 자리에서 +1 */
+  var headDate = todayISO();
+  setInterval(function(){
+    if(todayISO() !== headDate){ headDate = todayISO(); updateHeader(); }
+  }, 30000);
 
   document.getElementById('liveBtn').addEventListener('click', function(){
     toast('이 기기에 바로 저장돼요 (localStorage)', 'good');
