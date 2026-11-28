@@ -744,21 +744,10 @@
     };
   }
 
-  /* v5: 예전 버전이 자동으로 채워 둔 예시 기록(s:1)을 딱 한 번 비움 — 직접 입력한 기록은 그대로 둡니다 */
-  function clearSampleLogs(o){
-    var logs = o.logs || {};
-    Object.keys(logs).forEach(function(k){
-      var L = logs[k];
-      if(!L || typeof L !== 'object'){ delete logs[k]; return; }
-      var kept = 0;
-      ['feed','diaper','bath','sleep'].forEach(function(x){
-        if(!Array.isArray(L[x])) L[x] = [];
-        L[x] = L[x].filter(function(e){ return !(e && e.s); });
-        kept += L[x].length;
-      });
-      if(!kept) delete logs[k];
-    });
-    o.logs = logs;
+  /* v5: 예전 버전이 자동으로 채워 둔 조복이 기록을 첫 로드 때 딱 한 번 비움(승근이님 요청 · 이후 직접 입력한 기록은 유지) */
+  function resetBabyLogs(o){
+    o.logs = {};
+    delete o.sleepRun;
   }
 
   /* v3 기록을 v4 구조로 변환 (문자열 기록 → 객체, 수면 낮잠/밤잨) */
@@ -863,7 +852,7 @@
         var o = JSON.parse(raw);
         if(o && o.inv && o.ledger && o.trials && o.events){
           normalize(o);
-          if(!o.sampleCleared){ clearSampleLogs(o); o.sampleCleared = true; }
+          if(!o.sampleCleared){ resetBabyLogs(o); o.sampleCleared = true; }
           return o;
         }
       }
