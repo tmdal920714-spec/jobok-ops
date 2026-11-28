@@ -665,8 +665,8 @@
   .ivduo>div{background:#fff;border:1px solid var(--line2);border-radius:9px;padding:8px 8px 7px;min-width:0}
   .ivduo span{display:block;font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:-0.03em;white-space:nowrap}
   .ivduo b{display:block;margin-top:3px;font-size:15px;font-weight:900;letter-spacing:-0.05em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}
-  .ivduo>div.sl b{color:#312E81}
-  .ivduo>div.aw b{color:#4338CA}
+  .ivduo>div.ivsl b{color:#312E81}
+  .ivduo>div.ivaw b{color:#4338CA}
   .ivbars{display:flex;gap:3px;margin-top:9px;height:7px}
   .ivbars i{display:block;border-radius:2px;min-width:6px;background:#E2E8F0}
   .ivbars i.short{background:#F59E0B}
@@ -685,7 +685,7 @@
   .ivb{flex:1;min-width:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
   .ivb b{font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
   .ivb s{text-decoration:none;flex:none;font-size:8.5px;font-weight:800;color:#4338CA;background:#EEF2FF;border:1px solid #DDD6FE;border-radius:5px;padding:0 5px;line-height:1.7;white-space:nowrap}
-  .ivb s.day{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
+  .ivb s.ivnb{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
   .ivg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;max-width:52%}
   .ivgap{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:8px;font-size:9px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;border:1px solid;letter-spacing:-0.02em}
   .ivgap.ok{color:#047857;background:#ECFDF5;border-color:#A7F3D0}
@@ -2995,8 +2995,8 @@
     var avgAw = aw.length ? Math.round(ivSum(aw) / aw.length) : null;
 
     h += '<div class="ivduo">' +
-      '<div class="sl"><span>평균 수면</span><b>' + fmtDur(avgSleep) + '</b></div>' +
-      '<div class="aw"><span>평균 깨시</span><b>' + (avgAw != null ? fmtDur(avgAw) : '—') + '</b></div>' +
+      '<div class="ivsl"><span>평균 수면</span><b>' + fmtDur(avgSleep) + '</b></div>' +
+      '<div class="ivaw"><span>평균 깨시</span><b>' + (avgAw != null ? fmtDur(avgAw) : '—') + '</b></div>' +
       '</div>';
     h += '<div class="ivmeta"><span>총 수면 ' + fmtDur(durSum) + '</span>' +
       (nap ? '<span>낮잠 ' + fmtDur(nap) + '</span>' : '') +
@@ -3010,7 +3010,7 @@
       h += '<div class="ivrow">' +
         '<span class="ivt">' + ivHM(s.st) + '<i>~' + (s.open ? '자는 중' : ivHM(s.en)) + '</i></span>' +
         '<span class="ivmid"><i class="ivdot"></i></span>' +
-        '<span class="ivb"><b>' + fmtDur(ivMin(s.en - s.st)) + '</b><s' + (s.kind === '밤잠' ? ' class="day"' : '') + '>' + esc(s.kind) + '</s></span>' +
+        '<span class="ivb"><b>' + fmtDur(ivMin(s.en - s.st)) + '</b><s' + (s.kind === '밤잠' ? ' class="ivnb"' : '') + '>' + esc(s.kind) + '</s></span>' +
         '</div>';
     });
     h += '</div>';
