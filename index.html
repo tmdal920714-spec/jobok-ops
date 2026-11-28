@@ -2964,7 +2964,7 @@
         '<span class="ivt">' + ivHM(f.t) + '</span>' +
         '<span class="ivmid"><i class="ivdot"></i></span>' +
         '<span class="ivb"><b>' + fmtN(f.ml) + 'ml</b></span>' +
-        ivGapCell(gaps[k], k === 0 ? (note || '오늘 첫 수유') : '') +
+        ivGapCell(gaps[k], k === 0 ? (note || (date === todayISO() ? '오늘 첫 수유' : '첫 수유')) : '') +
         '</div>';
     });
     h += '</div>';
@@ -3051,7 +3051,7 @@
         '<span class="ivt">' + ivHM(d.t) + '</span>' +
         '<span class="ivmid"><i class="ivdot" style="background:' + diaColor(d.type) + '"></i></span>' +
         '<span class="ivb"><b>' + esc(d.type) + '</b></span>' +
-        ivGapCell(gaps[k], k === 0 ? (prevT ? '전날 ' + ivHM(prevT) : '오늘 첫 기록') : '') +
+        ivGapCell(gaps[k], k === 0 ? (prevT ? '전날 ' + ivHM(prevT) : (date === todayISO() ? '오늘 첫 기록' : '첫 기록')) : '') +
         '</div>';
     });
     h += '</div>';
