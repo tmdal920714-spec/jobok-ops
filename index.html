@@ -1505,6 +1505,7 @@
     if(o.id) attrs += ' data-id="' + esc(o.id) + '"';
     if(o.go) attrs += ' data-go="' + o.go + '"';
     if(o.sub) attrs += ' data-sub="' + o.sub + '"';
+    if(o.date) attrs += ' data-date="' + esc(o.date) + '"';
     var h = '<div class="tdrow' + (o.done ? ' done' : '') + '">';
     h += '<button class="tdbox' + (o.done ? ' on' : '') + '" data-act="day-toggle" data-key="' + esc(o.key) + '" aria-label="' + (o.done ? '완료 취소' : '완료 체크') + '">✓</button>';
     h += '<' + tag + ' class="tx"' + attrs + '>';
@@ -1571,7 +1572,7 @@
           if(e.memo) mm += (mm ? ' · ' : '') + esc(e.memo);
           h += tdRowHTML({ key:'ev:' + e.id, done:dayDone(today, 'ev:' + e.id),
             tone:'cal', badge:'📅 달력', title:e.title, meta:mm,
-            go:'cal', sub:'cal' });
+            act:'open-day', date:e.date });
         });
       }else{
         h += '<div class="tdnone">오늘 달력 일정은 없어요</div>';
@@ -3231,6 +3232,14 @@
       return;
     }
     if(act === 'day-toggle'){ toggleDayDone(ds.key); return; }
+    if(act === 'open-day'){
+      selectedDate = ds.date || todayISO();
+      var od = parseDate(selectedDate);
+      calY = od.getFullYear(); calM = od.getMonth();
+      calSub = 'cal';
+      setTab('cal');
+      return;
+    }
     if(act === 'del-note'){
       var dn = findNote(ds.id);
       if(!dn) return;
