@@ -969,7 +969,9 @@
     return new Date(e.e || e.t).getTime();
   }
   function minsAgo(ms){
-    var m = Math.round((Date.now() - ms) / 60000);
+    var diff = Date.now() - ms;
+    if(diff < -120000) return nowHM(new Date(ms));
+    var m = Math.round(diff / 60000);
     if(m < 1) return '방금';
     if(m < 60) return m + '분 전';
     var h = Math.floor(m / 60), r = m % 60;
@@ -1236,6 +1238,8 @@
         if(target.id === 'slMode'){
           var wrap = document.getElementById('slEndWrap');
           if(wrap) wrap.style.display = target.value === 'manual' ? 'block' : 'none';
+          var se = document.getElementById('slStart3');
+          if(se) se.dispatchEvent(new Event('input'));
         }
       }
       return;
@@ -1350,6 +1354,7 @@
     if(S.sleepRun){
       return '<div class="sleepbar"><div class="sbt">🌙 수면 중 · <b id="sleepClock2">' + clockStr(sleepElapsedMs()) + '</b> · ' + hmOf(S.sleepRun.t) + ' 시작</div>' +
         '<div class="sbb">' +
+          '<button data-act="sleep-shift" data-min="5">-5분</button>' +
           '<button data-act="sleep-shift" data-min="10">-10분</button>' +
           '<button data-act="sleep-shift" data-min="20">-20분</button>' +
           '<button data-act="sleep-shift" data-min="30">-30분</button>' +
@@ -1942,6 +1947,11 @@
         svg += '<path d="' + arcPath(150, 150, 104, seg[0], seg[1]) + '" fill="none" stroke="#6366F1" stroke-width="26"/>';
       });
     });
+    if(date === todayISO() && S.sleepRun){
+      segMinutesOfDay(date, S.sleepRun.t, null).forEach(function(seg){
+        svg += '<path d="' + arcPath(150, 150, 104, seg[0], seg[1]) + '" fill="none" stroke="#818CF8" stroke-width="26" stroke-dasharray="4 3"/>';
+      });
+    }
     L.feed.forEach(function(e){
       var m = new Date(e.t).getHours() * 60 + new Date(e.t).getMinutes();
       svg += '<path d="' + arcPath(150, 150, 84, m, m + 9) + '" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>';
@@ -1962,8 +1972,8 @@
     }
     var a2 = babyAge(date);
     svg += '<text x="150" y="140" text-anchor="middle" font-size="9.5" font-weight="800" fill="#94A3B8" letter-spacing="1">DAY</text>';
-    svg += '<text x="150" y="164" text-anchor="middle" font-size="25" font-weight="800" fill="#0F172A">D+' + a2.dday + '</text>';
-    svg += '<text x="150" y="181" text-anchor="middle" font-size="8" font-weight="700" fill="#CBD5E1">' + ageText(date) + '</text>';
+    svg += '<text x="150" y="166" text-anchor="middle" font-size="24" font-weight="800" fill="#0F172A">D+' + a2.dday + '</text>';
+    svg += '<text x="150" y="184" text-anchor="middle" font-size="7.5" font-weight="700" fill="#C3CCD9">' + ageText(date) + '</text>';
     svg += '</svg>';
     return svg;
   }
@@ -2068,7 +2078,7 @@
 
     var prev = rangeStats(isoDate(addDays(parseDate(startD), -7)), 7);
     var diff = prev.ml ? Math.round((sum.ml - prev.ml) / prev.ml * 100) : 0;
-    h += '<div class="cmp"><span>직전 7일(' + dateShort(prevStart(startD)) + '~' + dateShort(isoDate(addDays(parseDate(startD), -1))) + ') 대비</span><b class="' + (diff >= 0 ? 'up' : 'down') + '">' + (diff >= 0 ? '+' : '') + diff + '%</b></div>';
+    h += '<div class="cmp"><span>직전 7일(' + dateShort(prevStart(startD)) + '~' + dateShort(isoDate(addDays(parseDate(startD), -1))) + ') 대비</span><b class="' + (prev.ml ? (diff >= 0 ? 'up' : 'down') : '') + '">' + (prev.ml ? (diff >= 0 ? '+' : '') + diff + '%' : '비교할 기록 없음') + '</b></div>';
     return h;
   }
   function prevStart(startD){ return isoDate(addDays(parseDate(startD), -7)); }
@@ -2112,8 +2122,8 @@
     var dMl = prev.ml ? Math.round((cur.ml - prev.ml) / prev.ml * 100) : 0;
     var dSleep = prev.sleep ? Math.round((cur.sleep - prev.sleep) / prev.sleep * 100) : 0;
     h += '</tbody></table>';
-    h += '<div class="cmp"><span>지난 주 대비 분유</span><b class="' + (dMl >= 0 ? 'up' : 'down') + '">' + (dMl >= 0 ? '+' : '') + dMl + '%</b></div>';
-    h += '<div class="cmp" style="margin-top:5px"><span>지난 주 대비 수면</span><b class="' + (dSleep >= 0 ? 'up' : 'down') + '">' + (dSleep >= 0 ? '+' : '') + dSleep + '%</b></div>';
+    h += '<div class="cmp"><span>지난 주 대비 분유</span><b class="' + (prev.ml ? (dMl >= 0 ? 'up' : 'down') : '') + '">' + (prev.ml ? (dMl >= 0 ? '+' : '') + dMl + '%' : '—') + '</b></div>';
+    h += '<div class="cmp" style="margin-top:5px"><span>지난 주 대비 수면</span><b class="' + (prev.sleep ? (dSleep >= 0 ? 'up' : 'down') : '') + '">' + (prev.sleep ? (dSleep >= 0 ? '+' : '') + dSleep + '%' : '—') + '</b></div>';
     h += '</div>';
     h += '<p class="hint">이번 주는 오늘까지만 지나서 일 평균이 낮게 보일 수 있어요. 지난 주와 같은 7일 기준으로 비교해요.</p>';
     return h;
@@ -2628,13 +2638,15 @@
     var c = monthTotals(key);
     var savM = savingOfMonth(key), savAll = savingTotal();
     var isCur = key === monthKeyOf();
+    var rel = isCur ? '이번 달' : (key < monthKeyOf() ? '지난달' : '다음 달');
+    var net = (a.husband || 0) + (a.me || 0) + savAll - (a.debt || 0);
     var deposits = (S.ledger.savings || []).filter(function(s){ return String(s.date || '').slice(0,7) === key; })
       .sort(function(x, y){ return String(x.date) < String(y.date) ? 1 : -1; });
 
     var html = '';
     html += '<div class="datenav" style="margin-top:2px">';
     html += '<button class="nb2" data-led="month" data-n="-1">‹</button>';
-    html += '<div class="dm"><b>' + monthLabel(key) + '</b><span>' + (isCur ? '이번 달' : '지난달 · 저장된 내역') + ' · 적금 ' + fmtN(savM) + '원</span></div>';
+    html += '<div class="dm"><b>' + monthLabel(key) + '</b><span>' + rel + ' · 적금 ' + fmtN(savM) + '원</span></div>';
     html += '<button class="nb2" data-led="month" data-n="1">›</button>';
     html += '<button class="tdy" data-led="month" data-n="0">이번 달</button>';
     html += '</div>';
@@ -2645,7 +2657,7 @@
     html += '<div class="sec"><h3>🏦 우리 적금 자산</h3><span class="sm">누적 납입</span></div>';
     html += '<div class="savcard">';
     html += '<div class="svtop"><span>우리 적금 자산</span><b>' + fmtN(savAll) + '<small>원</small></b></div>';
-    html += '<div class="svbar"><span>이번 달 ' + monthLabel(key) + ' 납입 <b>' + fmtN(savM) + '원</b></span><button data-act="add-saving">+ 적금 넣기</button></div>';
+    html += '<div class="svbar"><span>' + monthLabel(key) + ' 납입 <b>' + fmtN(savM) + '원</b></span><button data-act="add-saving">+ 적금 넣기</button></div>';
     if(deposits.length){
       html += '<div class="svlist">';
       deposits.forEach(function(s){
@@ -2663,7 +2675,7 @@
     html += acctBox('husband','신랑 통장', a.husband, '🚹');
     html += acctBox('me','내 통장', a.me, '🚺');
     html += acctBox('debt','남은 빚', a.debt, '📉');
-    html += '<div class="abox"><span class="al">📊 순자산</span><span class="av' + (c.net < 0 ? ' neg' : '') + '">' + (c.net < 0 ? '-' : '') + fmtN(Math.abs(c.net)) + '<small>원</small></span><em>통장 + 적금 − 빚</em></div>';
+    html += '<div class="abox"><span class="al">📊 순자산</span><span class="av' + (net < 0 ? ' neg' : '') + '">' + (net < 0 ? '-' : '') + fmtN(Math.abs(net)) + '<small>원</small></span><em>통장 + 적금 − 빚</em></div>';
     html += '</div>';
     html += '<p class="hint">승준이는 우리 둘을 같이 부르는 이름이라, 가계부에서는 헷갈리지 않게 <b>신랑</b> / <b>나</b>로 나눠 계산해요.</p>';
 
