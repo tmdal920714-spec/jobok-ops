@@ -1180,7 +1180,7 @@
   /* { late: 예정일이 지난 날수(밀림) / 0: 오늘 / 음수: 남은 날 / null: 실행일 미설정 } */
   function hwInfo(h){
     var due = hwDueDate(h);
-    if(!due) return { due:'', late:null, need:true, label:'실행일 미설정', tone:'none' };
+    if(!due) return { due:'', late:null, need:true, label:'미설정', tone:'none' };
     var late = dayDiff(due, todayISO());     /* 오늘 − 예정일 */
     if(late > 0) return { due:due, late:late, need:true, label:'+' + late + '일 밀림', tone:'late' };
     if(late === 0) return { due:due, late:0, need:true, label:'오늘', tone:'due' };
@@ -1996,7 +1996,7 @@
     arr.forEach(function(w){
       var info = hwInfo(w);
       var cls = info.tone === 'late' ? ' late' : (info.tone === 'due' ? ' due' : '');
-      var nextTxt = !info.due ? '실행일 미설정 · 홈에 바로 떠요'
+      var nextTxt = !info.due ? '실행일을 정해 주세요'
         : (info.late > 0 ? mdLabel(info.due) + ' 예정 · ' + info.late + '일 지남'
         : (info.late === 0 ? mdLabel(info.due) + ' · 오늘까지' : mdLabel(info.due) + ' 예정'));
       h += '<div class="hwrow' + cls + '">';
