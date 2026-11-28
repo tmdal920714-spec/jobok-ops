@@ -3043,7 +3043,7 @@
       (both ? '<span>둘다 ' + both + '</span>' : '') + '</div>';
     h += ivBars(good);
     h += '<div class="ivpoo">' + (lastPoo
-      ? '💩 마지막 대변 ' + ivHM(lastPoo.t) + (date === todayISO() ? ' · ' + minsAgo(lastPoo.t) : ' · ' + esc(lastPoo.type))
+      ? '💩 마지막 대변 ' + ivHM(lastPoo.t) + (date === todayISO() ? ' · ' + minsAgo(lastPoo.t) : '')
       : '💩 이 날은 대변 기록이 없어요') + '</div>';
     h += '<div class="ivrows">';
     list.forEach(function(d, k){
