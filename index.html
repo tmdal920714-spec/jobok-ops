@@ -634,7 +634,7 @@
       ],
       checks: { bottleM:false, c1:false, c2:false, c3:false, c4:false, c5:false },
       events: [
-        { id:'e1', date:t, label:'아기', title:'조복이 58일 · 분유·기저귀 재고 체크', memo:'20% 미만이면 주문 요청' },
+        { id:'e1', date:t, label:'아기', title:'분유·기저귀 재고 체크', memo:'20% 미만이면 주문 요청' },
         { id:'e2', date:t, label:'체험단·블로그', title:'체험단 후보 2곳 신청하기', memo:'화가랑아구찜 포장 · 모녀진 감자탕' },
         { id:'e3', date:'2026-11-28', label:'가족', title:'신랑 휴무 · 아기 목욕', memo:'' },
         { id:'e4', date:'2026-11-29', label:'체험단·블로그', title:'베이직 젖병 180ml 모집 마감', memo:'D-2' },
@@ -710,32 +710,35 @@
     var diaTpl = ['06:45','09:40','12:35','15:45','18:25','21:40'];
     var diaType = ['소변','대변','소변','소변','혼합','소변'];
     var sleepTpl = [['00:20','05:50'],['07:10','08:20'],['10:20','11:40'],['13:30','15:00'],['16:30','17:20'],['20:30','21:10'],['22:10','23:50']];
+    var dayShift = [0, -12, 8, -6, 15, -18, 10];
+    var durShift = [0, -8, 6, -4, 10, -6, 5];
     for(var off = 6; off >= 0; off--){
       var d = addDays(today, -off);
       var key = isoDate(d);
       var L = { feed:[], diaper:[], bath:[], sleep:[] };
       var idx = off % 7;
+      var sh = dayShift[idx], dh = durShift[idx];
       var limit = off === 0 ? new Date() : null;
-      var mk = function(hhmm){
+      var mk = function(hhmm, extra){
         var p = hhmm.split(':');
-        return new Date(d.getFullYear(), d.getMonth(), d.getDate(), +p[0], +p[1], 0, 0);
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate(), +p[0], +p[1] + (extra || 0), 0, 0);
       };
       feedTpl.forEach(function(tm, i){
-        var t = mk(tm);
+        var t = mk(tm, sh);
         if(limit && t > limit) return;
         L.feed.push({ id:uid('f'), t:localISO(t), ml:feedMl[idx][i], s:1 });
       });
       diaTpl.forEach(function(tm, i){
-        var t = mk(tm);
+        var t = mk(tm, sh + 3);
         if(limit && t > limit) return;
         L.diaper.push({ id:uid('d'), t:localISO(t), type:diaType[i], s:1 });
       });
       if(idx !== 3){
-        var bt = mk('19:20');
+        var bt = mk('19:20', sh - 4);
         if(!limit || bt <= limit) L.bath.push({ id:uid('b'), t:localISO(bt), note:'', s:1 });
       }
       sleepTpl.forEach(function(seg){
-        var a = mk(seg[0]), b = mk(seg[1]);
+        var a = mk(seg[0], sh), b = mk(seg[1], sh + dh);
         if(limit && a > limit) return;
         if(limit && b > limit) b = new Date(limit.getTime() - 6 * 60000);
         if(b <= a) return;
