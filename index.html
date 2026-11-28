@@ -1091,6 +1091,7 @@
   function lowList(){ return (S.inv||[]).filter(function(it){ return pct(it) < 20; }); }
 
   /* ---------- v11 가족에게 부탁하기 (카톡 공유) ---------- */
+  var BABY_NAME = '하린이';   /* 공유 문구에 쓰는 아기 이름 */
   function invKind(it){
     var s = String((it && it.name) || '') + ' ' + String((it && it.spec) || '');
     if(it && it.id === 'formula') return 'formula';
@@ -1114,20 +1115,28 @@
   }
   function shareMsg(it){
     var k = invKind(it);
-    var tail = k === 'formula' ? '조복이 분유 사주세요 🥺🙏'
-      : (k === 'diaper' ? '조복이 기저귀 사주세요 🥺🙏' : '사주세요 🥺🙏');
-    return shareEmoji(it) + ' [조복이네 우리집 알림]\n지금 ' + it.name + '이(가) ' + pct(it) + '% (' + invQtyText(it) + ') 남았어요!\n' + tail;
+    var p = pct(it), q = invQtyText(it);
+    if(k === 'formula'){
+      return '🍼 ' + BABY_NAME + ' 분유가 다 떨어져가고 있어요!\n' +
+        '지금 ' + it.name + '가 ' + p + '% (' + q + ') 남았어요.\n' +
+        BABY_NAME + ' 분유는 ' + shareShortName(it) + '에요\n' +
+        '분유 사주세요 🥺🙏';
+    }
+    if(k === 'diaper'){
+      return '🧷 ' + BABY_NAME + ' 기저귀가 다 떨어져가고 있어요!\n' +
+        '지금 ' + it.name + '이(가) ' + p + '% (' + q + ') 남았어요.\n' +
+        BABY_NAME + ' 기저귀는 ' + it.name + '이에요\n' +
+        '기저귀 사주세요 🥺🙏';
+    }
+    return '📦 ' + BABY_NAME + ' ' + it.name + '이(가) 다 떨어져가고 있어요!\n' +
+      '지금 ' + p + '% (' + q + ') 남았어요.\n' +
+      '사주세요 🥺🙏';
   }
   function shareMsgAll(list){
-    var kinds = {};
-    list.forEach(function(x){ kinds[invKind(x)] = 1; });
     var lines = list.map(function(x){
-      return shareEmoji(x) + ' ' + x.name + ' — ' + pct(x) + '% (' + invQtyText(x) + ')';
+      return '• ' + x.name + ' (' + pct(x) + '%, ' + invQtyText(x) + ')';
     });
-    var what = (kinds.formula && kinds.diaper) ? '분유·기저귀'
-      : (kinds.formula ? '분유' : (kinds.diaper ? '기저귀' : ''));
-    var tail = what ? '조복이 ' + what + ' 사주세요 🥺🙏' : '사주세요 🥺🙏';
-    return '📢 [조복이네 우리집 알림]\n지금 재고가 부족해요!\n\n' + lines.join('\n') + '\n\n' + tail;
+    return '🛒 ' + BABY_NAME + ' 용품이 다 떨어져가고 있어요!\n' + lines.join('\n') + '\n사주세요 🥺🙏';
   }
   function legacyCopy(text){
     try{
@@ -1796,7 +1805,7 @@
     var defs = [
       { k:'feed',   e:'🍼', l:'분유 추가', v: fmtN(todayMl()) + '<i class="qu">ml</i>', s:'오늘 ' + L.feed.length + '회' + (lastFeedTime() ? ' · 마지막 ' + lastFeedTime() : ''), big:true },
       { k:'diaper', e:'🧷', l:'기저귀 추가', v: L.diaper.length + '회', s:'누르면 1개 차감' },
-      { k:'bath',   e:'🛁', l:'목욕 추가', v: L.bath.length + '회', s: lastTimeOf('bath') ? '마지막 ' + lastTimeOf('bath') : '오늘 기록 없음' },
+      { k:'bath',   e:'🛁', l:'목욕 추가', v: L.bath.length + '회', s: (lastTimeOf('bath') ? '마지막 ' + lastTimeOf('bath') + ' · ' : '') + '기저귀 1장 차감' },
       { k:'sleep',  e: run ? '☀️' : '🌙', l: run ? '지금 깸' : '수면 추가',
         v: run ? '<span id="sleepClock">' + clockStr(sleepElapsedMs()) + '</span>' : (smin > 0 ? fmtDur(smin) : '0분'),
         s: run ? '수면 중 · 눌러서 종료' : '누르면 수면 시작', cls: run ? ' sleeping' : '' }
@@ -2046,7 +2055,6 @@
         h += '<div class="tdrow"><span class="em">📦</span><div class="tx">' +
           '<div class="tlr"><span class="tdbadge stock">📦 재고</span><b>' + stockTxt + '</b></div>' +
           '<span>' + esc(stockSub) + '</span></div>' +
-          (low.length ? '<button class="go" data-act="share-item" data-id="' + low[0].id + '">📢 카톡 부탁</button>' : '') +
           '<button class="go" data-go="inv">재고 열기</button></div>';
         if(low.length){
           h += '<div class="sharechips">';
@@ -2163,7 +2171,9 @@
       adjustDiaper(-1);
     }else{
       rec.note = '';
+      rec.dia = 1;                 /* 목욕 = 기저귀 1장 사용 */
       L.bath.push(rec);
+      adjustDiaper(-1);
     }
     var msg = emo + ' ' + name + ' 1회 기록! (오늘 ' + L[kind].length + '회 · ' + nowHM(now) + ')';
     var warnMsg = '';
@@ -2174,6 +2184,10 @@
         msg += ' · ' + fmtQty(it) + ' 남음';
         if(after < 20) warnMsg = '⚠️ ' + it.name + ' 잔여 ' + after + '% — 주문 필요!';
       }
+    }else if(kind === 'bath'){
+      msg += ' · 기저귀 1장 차감';
+      var bIt = item('diaper');
+      if(bIt && pct(bIt) < 20) warnMsg = '⚠️ ' + bIt.name + ' 잔여 ' + pct(bIt) + '% — 주문 필요!';
     }
     save();
     renderCurrent();
@@ -2887,9 +2901,10 @@
       if(isNaN(when.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
       if(when.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
       var L = logsOf(isoDate(when));
-      L.bath.push({ id:uid('b'), t:localISO(when), note:(noteEl.value || '').trim() });
+      L.bath.push({ id:uid('b'), t:localISO(when), note:(noteEl.value || '').trim(), dia:1 });
+      adjustDiaper(-1);
       save(); renderCurrent(); updateHeader();
-      toast('🛁 목욕 기록! 오늘 ' + logsOf().bath.length + '회', 'good');
+      toast('🛁 목욕 기록! 오늘 ' + logsOf().bath.length + '회 · 기저귀 1장 차감', 'good');
       closeSheet();
     };
     sheetEl.classList.add('open');
@@ -3016,9 +3031,10 @@
   function quickBath(date){
     date = date || jkDate || todayISO();
     var L = logsOf(date);
-    L.bath.push({ id:uid('b'), t:localISO(new Date()), note:'' });
+    L.bath.push({ id:uid('b'), t:localISO(new Date()), note:'', dia:1 });
+    adjustDiaper(-1);
     save(); renderCurrent(); updateHeader();
-    toast('🛁 목욕 기록! ' + L.bath.length + '회 · 시간·메모는 타임라인에서 고칠 수 있어요', 'good');
+    toast('🛁 목욕 기록! ' + L.bath.length + '회 · 기저귀 1장 차감 · 시간·메모는 타임라인에서 고칠 수 있어요', 'good');
   }
 
   function openSleepManual(date){
@@ -3077,6 +3093,7 @@
       if(!confirm('이 기록을 지울까요?')) return;
       if(kind === 'feed' && !rec.s) adjustFormula(entryMl(rec) * POWDER);
       if(kind === 'diaper' && !rec.s) adjustDiaper(1);
+      if(kind === 'bath' && rec.dia) adjustDiaper(1);   /* 목욕으로 빠진 기저귀 1장 되돌리기 */
       L[kind] = L[kind].filter(function(x){ return x.id !== rec.id; });
       save(); renderCurrent(); updateHeader();
       toast('기록을 지웠어요');
