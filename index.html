@@ -144,6 +144,10 @@
   .tdbadge.care{color:#0F766E;background:#ECFDF5;border-color:#A7F3D0}
   .tdbadge.stock{color:var(--red);background:var(--red-soft);border-color:var(--red-line)}
   .tdbadge.blog{color:#8A6414;background:#FEF7E6;border-color:#F0DFB8}
+  .tdbadge.house{color:#6D28D9;background:#F5F3FF;border-color:#DDD6FE}
+  .tdlate{flex:none;display:inline-flex;align-items:center;font-style:normal;font-size:8px;font-weight:800;color:#B42318;background:var(--red-soft);border:1px solid var(--red-line);border-radius:var(--r-tag);padding:1px 5px;line-height:1.65;white-space:nowrap;letter-spacing:-0.02em}
+  .tdlate.today{color:#1E40AF;background:var(--accent-soft);border-color:var(--accent-line)}
+  .tdlate.none{color:#8A6414;background:#FEF7E6;border-color:#F0DFB8}
   .tdrow .tlr{display:flex;align-items:center;gap:5px;min-width:0}
   .tdrow .tlr b{flex:1;min-width:0;display:block}
   .tdrow.done{background:var(--soft2);border-color:var(--line2)}
@@ -153,6 +157,54 @@
   .tdprog .pb{flex:1;display:block;height:4px;border-radius:4px;background:var(--soft);overflow:hidden}
   .tdprog .pb i{display:block;height:100%;border-radius:4px;background:var(--accent);transition:width .2s}
   .tdprog .pt{flex:none;font-size:8.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* ---------- v9 이번 주 일정 · 체험단 칩 ---------- */
+  .wkbox{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);margin-top:10px;overflow:hidden}
+  .wkhead{display:flex;align-items:center;gap:5px;width:100%;text-align:left;padding:8px 9px 7px;border-bottom:1px solid var(--line2);background:var(--soft2)}
+  .wkhead b{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap}
+  .wkhead span{margin-left:auto;font-size:8.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wkhead em{font-style:normal;flex:none;font-size:8.5px;font-weight:800;color:#1E40AF;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:20px;padding:0 5px;line-height:1.7;font-variant-numeric:tabular-nums}
+  .wkrow{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:6px 9px;border-top:1px solid var(--line2);background:none}
+  .wkrow:first-of-type{border-top:0}
+  .wkrow:active{background:var(--soft2)}
+  .wkrow .wd{flex:none;font-size:9px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-0.02em;display:inline-flex;align-items:center;gap:4px}
+  .wkrow .wd i{width:5px;height:5px;border-radius:50%;display:inline-block;flex:none}
+  .wkrow .wt{flex:1;min-width:0;font-size:9.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wkrow .wn{flex:none;font-size:8px;font-weight:700;color:var(--faint);white-space:nowrap}
+  .wkrow.none{font-size:9px;font-weight:700;color:var(--faint);justify-content:center;padding:9px}
+  .tdchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .tdchip{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:#8A6414;background:#FEF7E6;border:1px solid #F0DFB8;border-radius:var(--r-tag);padding:2px 6px;line-height:1.7;white-space:nowrap;letter-spacing:-0.02em}
+  .tdchip.done{color:var(--faint);background:var(--soft2);border-color:var(--line2)}
+
+  /* ---------- v9 집안일 탭 ---------- */
+  .hwsum{display:flex;gap:5px;margin:0 0 9px}
+  .hwsum span{flex:1;min-width:0;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-tag);padding:6px 4px;font-size:9px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hwsum span b{display:block;font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+  .hwsum span.hot{border-color:var(--red-line);background:var(--red-soft);color:#912018}
+  .hwsum span.hot b{color:var(--red)}
+  .hwsum span.tdy{border-color:var(--accent-line);background:var(--accent-soft);color:#1E40AF}
+  .hwsum span.tdy b{color:var(--accent-deep)}
+  .hwrow{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;margin-bottom:7px}
+  .hwrow.late{border-color:var(--red-line);background:linear-gradient(180deg,#FFFBFA,#FFF)}
+  .hwrow.due{border-color:var(--accent-line);background:linear-gradient(180deg,#F8FBFF,#FFF)}
+  .hwtop{display:flex;align-items:center;gap:5px;min-width:0}
+  .hwtop b{flex:1;min-width:0;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hwstat{flex:none;font-style:normal;font-size:8px;font-weight:800;border-radius:var(--r-tag);padding:1px 5px;line-height:1.7;white-space:nowrap;letter-spacing:-0.02em;border:1px solid}
+  .hwstat.late{color:var(--red);background:var(--red-soft);border-color:var(--red-line)}
+  .hwstat.due{color:#1E40AF;background:var(--accent-soft);border-color:var(--accent-line)}
+  .hwstat.ok{color:var(--muted);background:var(--soft2);border-color:var(--line2)}
+  .hwstat.none{color:#8A6414;background:#FEF7E6;border-color:#F0DFB8}
+  .hwmeta{margin-top:3px;font-size:9px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .hwmeta b{font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .hwbtm{display:flex;align-items:center;gap:5px;margin-top:7px}
+  .hwdone{flex:none;height:28px;padding:0 10px;border-radius:var(--r-tag);background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:9.5px;font-weight:800;white-space:nowrap}
+  .hwdone:active{background:var(--accent-deep)}
+  .hwmini{flex:none;height:28px;padding:0 8px;border-radius:var(--r-tag);background:var(--soft);border:1px solid var(--line2);color:var(--ink2);font-size:9.5px;font-weight:800;white-space:nowrap}
+  .hwmini:active{background:var(--line)}
+  .hwmini.x{width:28px;padding:0;color:var(--muted)}
+  .hwchips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+  .hwchips button{flex:1;min-width:52px;height:34px;border-radius:var(--r-tag);border:1px solid var(--line3);background:#fff;font-size:10.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .hwchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
   /* ---------- 추가일정(할일) 탭 ---------- */
   .subtabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line2);border-radius:10px;padding:3px;margin-bottom:11px}
@@ -618,9 +670,14 @@
 
   /* ---------- bottom nav ---------- */
   .navbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-  .navbar .nin{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
-  .nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 0 3px;border-radius:var(--r-tag);color:var(--faint);font-size:8.5px;font-weight:800;letter-spacing:-0.03em;transition:background .15s,color .15s;min-width:0;white-space:nowrap}
-  .nb .ne{font-size:16px;line-height:1.15;opacity:.82}
+  .navbar .nin{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+  .nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 0 3px;border-radius:var(--r-tag);color:var(--faint);font-size:8px;font-weight:800;letter-spacing:-0.045em;transition:background .15s,color .15s;min-width:0;white-space:nowrap}
+  .nb .ne{font-size:15px;line-height:1.15;opacity:.82}
+  @media (max-width:379px){
+    .navbar .nin{padding-left:2px;padding-right:2px}
+    .nb{font-size:7.5px;letter-spacing:-0.05em}
+    .nb .ne{font-size:14px}
+  }
   .nb.on{color:var(--accent-deep);background:var(--accent-soft)}
   .nb.on .ne{opacity:1}
   .nb:active{transform:scale(.96)}
@@ -654,6 +711,7 @@
 <main>
   <section class="view on" id="v-home"></section>
   <section class="view" id="v-jobok"></section>
+  <section class="view" id="v-house"></section>
   <section class="view" id="v-inv"></section>
   <section class="view" id="v-cal"></section>
   <section class="view" id="v-ledger"></section>
@@ -665,6 +723,7 @@
   <div class="nin">
     <button class="nb on" data-go="home"><span class="ne">🏠</span>홈</button>
     <button class="nb" data-go="jobok"><span class="ne">👶</span>조복이</button>
+    <button class="nb" data-go="house"><span class="ne">🧹</span>집안일</button>
     <button class="nb" data-go="inv"><span class="ne">📦</span>재고</button>
     <button class="nb" data-go="cal"><span class="ne">📅</span>일정</button>
     <button class="nb" data-go="ledger"><span class="ne">💰</span>가계부</button>
@@ -729,6 +788,21 @@
   function mwon(n){ var v = Number(n) || 0; return (v ? '−' + fmtN(Math.abs(v)) : '0') + '원'; }
   function round2(n){ return Math.round(n * 100) / 100; }
 
+  /* v9: 집안일 기본 목록 — 처음 한 번만 넣어요(직접 지우면 다시 넣지 않음) */
+  function defaultHousework(){
+    var t = new Date();
+    function ago(n){ return isoDate(addDays(t, -n)); }
+    return [
+      { id:'hw1', name:'화장실 청소', cycle:7,  last:ago(9) },   /* +2일 밀림 상태로 시작 */
+      { id:'hw2', name:'세탁기 청소', cycle:30, last:ago(18) },
+      { id:'hw3', name:'건조기 청소', cycle:7,  last:ago(7) },    /* 오늘 */
+      { id:'hw4', name:'스타일러 청소', cycle:14, last:ago(6) },
+      { id:'hw5', name:'분유제조기 세척', cycle:7, last:ago(2) },
+      { id:'hw6', name:'분유포트 세척', cycle:14, last:ago(10) },
+      { id:'hw7', name:'스팀 청소', cycle:7,  last:'' }            /* 실행일 미설정 */
+    ];
+  }
+
   /* ===================== 기본 데이터 ===================== */
   function makeDefault(){
     var t = todayISO();
@@ -749,6 +823,8 @@
         { id:'n1', title:'강아지 약 사러 가기', cat:'집안', due:'12월 내', memo:'', done:false, doneAt:'', created:t }
       ],
       notesSeeded: true,
+      housework: defaultHousework(),
+      houseSeeded: true,
       dayDone: {},
       events: [
         { id:'e1', date:t, label:'아기', title:'분유·기저귀 재고 체크', memo:'20% 미만이면 주문 요청' },
@@ -859,6 +935,7 @@
     });
     normalizeLedger(o);
     normalizeNotes(o);
+    normalizeHouse(o);
     /* v6: 오늘만 유지되는 체크 상태(달력 일정·체험단) — 2주 지난 기록은 정리 */
     if(!o.dayDone || typeof o.dayDone !== 'object') o.dayDone = {};
     var keepFrom = isoDate(addDays(new Date(), -14));
@@ -882,6 +959,21 @@
       o.notes.push({ id:uid('n'), title:'강아지 약 사러 가기', cat:'집안', due:'12월 내', memo:'', done:false, doneAt:'', created:todayISO() });
     }
     o.notesSeeded = true;
+  }
+
+  /* v9: 집안일 — 서버에 없던 예전 데이터에는 기본 목록을 안전하게 채워요 */
+  function normalizeHouse(o){
+    if(!Array.isArray(o.housework)) o.housework = [];
+    o.housework = o.housework.filter(function(h){ return h && typeof h.name === 'string' && h.name.trim(); }).map(function(h){
+      h.id = h.id || uid('hw');
+      h.name = String(h.name).trim().slice(0, 30);
+      var c = Math.round(Number(h.cycle));
+      h.cycle = (isFinite(c) && c > 0) ? Math.min(c, 365) : 7;
+      if(typeof h.last !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(h.last)) h.last = '';
+      return h;
+    });
+    if(!o.housework.length && !o.houseSeeded) o.housework = defaultHousework();
+    o.houseSeeded = true;
   }
 
   function normalizeLedger(o){
@@ -1077,6 +1169,62 @@
     return notesArr().filter(function(n){ return n.done; }).sort(function(a,b){ return String(b.doneAt||'').localeCompare(String(a.doneAt||'')); });
   }
   function findNote(id){ return notesArr().filter(function(n){ return n.id === id; })[0]; }
+
+  /* ---------- v9 집안일 ---------- */
+  function hwArr(){ if(!Array.isArray(S.housework)) S.housework = []; return S.housework; }
+  function findHw(id){ return hwArr().filter(function(h){ return h.id === id; })[0]; }
+  function hwDueDate(h){
+    if(!h || !h.last) return '';
+    return isoDate(addDays(parseDate(h.last), Math.max(1, Number(h.cycle) || 7)));
+  }
+  /* { late: 예정일이 지난 날수(밀림) / 0: 오늘 / 음수: 남은 날 / null: 실행일 미설정 } */
+  function hwInfo(h){
+    var due = hwDueDate(h);
+    if(!due) return { due:'', late:null, need:true, label:'실행일 미설정', tone:'none' };
+    var late = dayDiff(due, todayISO());     /* 오늘 − 예정일 */
+    if(late > 0) return { due:due, late:late, need:true, label:'+' + late + '일 밀림', tone:'late' };
+    if(late === 0) return { due:due, late:0, need:true, label:'오늘', tone:'due' };
+    return { due:due, late:late, need:false, label:'D' + late + ' (예정)', tone:'ok' };
+  }
+  function hwNeed(){ return hwArr().filter(function(h){ return hwInfo(h).need; }); }
+  function hwNeedSorted(){
+    return hwNeed().slice().sort(function(a,b){
+      var ia = hwInfo(a), ib = hwInfo(b);
+      var ra = ia.late === null ? 2 : (ia.late > 0 ? 0 : (ia.late === 0 ? 1 : 3));
+      var rb = ib.late === null ? 2 : (ib.late > 0 ? 0 : (ib.late === 0 ? 1 : 3));
+      if(ra !== rb) return ra - rb;
+      if(ra === 0) return ib.late - ia.late;   /* 많이 밀린 것부터 */
+      return String(ia.due).localeCompare(String(ib.due));
+    });
+  }
+  function cycleLabel(n){
+    n = Number(n) || 0;
+    if(n === 7) return '1주';
+    if(n === 14) return '2주';
+    if(n === 30) return '한 달';
+    if(n === 1) return '매일';
+    return n + '일';
+  }
+  function mdLabel(d){
+    if(!d) return '';
+    var p = String(d).split('-');
+    return Number(p[1]) + '/' + Number(p[2]);
+  }
+  function agoLabel(d){
+    if(!d) return '실행일 미설정';
+    var n = dayDiff(d, todayISO());
+    if(n < 0) return Math.abs(n) + '일 뒤예정';   /* 미래 날짜 */
+    if(n === 0) return '오늘';
+    if(n === 1) return '어제';
+    return n + '일 전';
+  }
+  function hwDone(id){
+    var h = findHw(id);
+    if(!h) return;
+    h.last = todayISO();
+    save(); renderCurrent(); updateHeader();
+    toast('🧹 ' + h.name + ' 완료! 다음은 ' + cycleLabel(h.cycle) + ' 뒤(' + mdLabel(hwDueDate(h)) + ')예요', 'good');
+  }
 
   /* ---------- 목욕 이틀 주기 알림 ---------- */
   var BATH_CYCLE = 2;
@@ -1415,6 +1563,7 @@
         target.value = chip.getAttribute('data-val');
         var sibs = chip.parentNode ? chip.parentNode.querySelectorAll('[data-chip]') : [];
         Array.prototype.forEach.call(sibs, function(b){ b.classList.toggle('on', b === chip); });
+        try{ target.dispatchEvent(new Event('input')); target.dispatchEvent(new Event('change')); }catch(e){}
         if(target.id === 'slMode'){
           var wrap = document.getElementById('slEndWrap');
           if(wrap) wrap.style.display = target.value === 'manual' ? 'block' : 'none';
@@ -1470,7 +1619,7 @@
   var calSub = 'cal';   /* 일정 탭 안 서브탭: cal(1번 달력) | notes(2번 추가일정) */
 
   var RENDER = {
-    home: renderHome, jobok: renderJobok, inv: renderInv, cal: renderCal, ledger: renderLedger, trial: renderTrial, all: renderAll
+    home: renderHome, jobok: renderJobok, house: renderHouse, inv: renderInv, cal: renderCal, ledger: renderLedger, trial: renderTrial, all: renderAll
   };
 
   function setTab(t){
@@ -1612,6 +1761,78 @@
       (cnt != null ? '<span class="gc">' + cnt + '</span>' : '') + '</div>';
   }
 
+  function shortName(s){
+    var p = String(s || '').trim().split(/\s+/);
+    return p.slice(0, 2).join(' ');
+  }
+
+  /* 체험단 발표 D-day · 블로그 할 일은 체크리스트에서 빼고 카드 맨 아래 칩으로 */
+  function trialChipsHTML(blogNotes){
+    var today = todayISO();
+    var list = (S.trials || []).filter(function(t){
+      if(t.status === '당첨') return true;
+      if(t.status === '신청완료' && t.announce){
+        var d = dayDiff(today, t.announce);
+        return d >= 0 && d <= 14;
+      }
+      return false;
+    }).sort(function(a,b){
+      if((a.status === '당첨') !== (b.status === '당첨')) return a.status === '당첨' ? -1 : 1;
+      return String(a.announce || '9999').localeCompare(String(b.announce || '9999'));
+    });
+    if(!list.length && !blogNotes.length) return '';
+    var h = '<div class="tdchips">', shown = 0;
+    list.forEach(function(t){
+      if(shown >= 4) return;
+      var dd = ddText(t.announce);
+      var txt = t.status === '당첨' ? '리뷰 쓸 차례' : dd.label;
+      if(!t.announce && t.status !== '당첨') return;
+      h += '<button class="tdchip" data-go="trial">🎁 ' + esc(shortName(t.name)) + ' ' + esc(txt) + '</button>';
+      shown++;
+    });
+    blogNotes.slice(0, 2).forEach(function(n){
+      if(shown >= 5) return;
+      h += '<button class="tdchip" data-act="edit-note" data-id="' + n.id + '">✍️ ' + esc(String(n.title).slice(0, 14)) + (n.due ? ' ' + esc(n.due) : '') + '</button>';
+      shown++;
+    });
+    var rest = (list.length - Math.min(list.length, 4)) + Math.max(0, blogNotes.length - 2);
+    if(rest > 0) h +=('<button class="tdchip" data-go="trial">+' + rest + '</button>');
+    h += '</div>';
+    return h;
+  }
+
+  /* 이번 주(내일~7일 뒤) 일정 요약 — 누르면 그 날짜로 일정 탭 이동 */
+  function weekPanelHTML(){
+    var today = todayISO();
+    var from = isoDate(addDays(new Date(), 1));
+    var to = isoDate(addDays(new Date(), 7));
+    var list = (S.events || []).filter(function(e){ return e.date > today && e.date <= to; })
+      .sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+    var h = '<div class="wkbox">';
+    h += '<button class="wkhead" data-go="cal" data-sub="cal"><b>📅 이번 주 일정</b><span>' + mdLabel(from) + '~' + mdLabel(to) + '</span>' +
+      (list.length ? '<em>' + list.length + '</em>' : '') + '</button>';
+    if(!list.length){
+      h += '<div class="wkrow none">이번 주는 잡힌 일정이 없어요</div>';
+    }else{
+      var shown = 0, lastDate = '';
+      for(var i = 0; i < list.length && shown < 5; i++){
+        var e = list[i];
+        var sameDay = e.date === lastDate;
+        lastDate = e.date;
+        h += '<button class="wkrow" data-act="open-day" data-date="' + e.date + '">' +
+          '<span class="wd">' + (sameDay ? '<i style="background:' + (LABELS[e.label] || '#94A3B8') + '"></i>' : mdLabel(e.date) + ' (' + W[parseDate(e.date).getDay()] + ')') + '</span>' +
+          '<span class="wt">' + esc(e.title) + '</span>' +
+          '<span class="wn" style="color:' + (LABELS[e.label] || '#94A3B8') + '">' + esc(e.label || '') + '</span></button>';
+        shown++;
+      }
+      if(list.length > shown){
+        h += '<button class="wkrow" data-go="cal" data-sub="cal"><span class="wd">＋</span><span class="wt">이번 주 일정 ' + (list.length - shown) + '개 더 보기</span></button>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
   function tdCardHTML(){
     var today = todayISO();
     var evs = (S.events || []).filter(function(e){ return e.date === today; });
@@ -1621,31 +1842,25 @@
     var blogNotes = allNotes.filter(function(n){ return n.cat === '블로그·체험단' && live(n); });
     var bath = bathReminder();
     var orders = orderList(), low = lowList();
-    var trials = (S.trials || []).filter(function(t){
-      if(t.status === '신청완료' && t.announce){ var d2 = dayDiff(today, t.announce); return d2 >= 0 && d2 <= 3; }
-      return t.status === '당첨';
-    });
+    var hwList = hwNeedSorted();
 
     /* 체크 가능한 항목만 진행률에 넣어요 */
     var checks = [];
     evs.forEach(function(e){ checks.push({ key:'ev:' + e.id, done:dayDone(today, 'ev:' + e.id) }); });
     plain.forEach(function(n){ checks.push({ key:'note:' + n.id, done:!!n.done }); });
-    blogNotes.forEach(function(n){ checks.push({ key:'note:' + n.id, done:!!n.done }); });
-    trials.forEach(function(t){ checks.push({ key:'trial:' + t.id, done:dayDone(today, 'trial:' + t.id) }); });
+    hwList.forEach(function(w){ checks.push({ key:'hw:' + w.id, done:false }); });
     var doneCnt = checks.filter(function(c){ return c.done; }).length;
     var pctDone = checks.length ? Math.round(doneCnt / checks.length * 100) : 0;
     var careRows = (bath.show ? 1 : 0) + ((orders.length || low.length) ? 1 : 0);
     var openCnt = evs.filter(function(e){ return !dayDone(today, 'ev:' + e.id); }).length +
-      plain.filter(function(n){ return !n.done; }).length +
-      blogNotes.filter(function(n){ return !n.done; }).length +
-      trials.filter(function(t){ return !dayDone(today, 'trial:' + t.id); }).length;
+      plain.filter(function(n){ return !n.done; }).length + hwList.length;
     var totalRows = checks.length + careRows;
     var rowsLeft = openCnt + careRows;
 
     var h = '<div class="tdhero">';
     h += '<div class="tdhead"><div class="ttl">';
     h += '<h2>📋 오늘의 할 일' + (rowsLeft ? '<span class="cnt">' + rowsLeft + '</span>' : '') + '</h2>';
-    h += '<p>' + todayLabel() + ' · 1순위부터 하나씩 체크</p>';
+    h += '<p>' + todayLabel() + ' · 위에서부터 하나씩 체크</p>';
     h += '</div><button class="tdadd" data-act="add-note">+ 추가일정</button></div>';
 
     if(checks.length){
@@ -1653,100 +1868,77 @@
     }
 
     if(totalRows){
+      h += '<div class="tdlist">';
+
       /* 1순위 — 오늘 달력 일정 */
-      h += '<div class="tdgrp">';
-      h += tdGroupHead(1, '오늘 일정', evs.length + '건');
-      if(evs.length){
-        evs.forEach(function(e){
-          var mm = esc(e.label || '');
-          if(e.memo) mm += (mm ? ' · ' : '') + esc(e.memo);
-          h += tdRowHTML({ key:'ev:' + e.id, done:dayDone(today, 'ev:' + e.id),
-            tone:'cal', badge:'📅 달력', title:e.title, meta:mm,
-            act:'open-day', date:e.date });
-        });
-      }else{
-        h += '<div class="tdnone">오늘 달력 일정은 없어요</div>';
-      }
-      h += '</div>';
+      evs.forEach(function(e){
+        var mm = esc(e.label || '');
+        if(e.memo) mm += (mm ? ' · ' : '') + esc(e.memo);
+        h += tdRowHTML({ key:'ev:' + e.id, done:dayDone(today, 'ev:' + e.id),
+          tone:'cal', badge:'📅 달력', title:e.title, meta:mm,
+          act:'open-day', date:e.date });
+      });
 
       /* 2순위 — 추가일정(할일) */
-      h += '<div class="tdgrp">';
-      h += tdGroupHead(2, '추가일정(할일)', plain.length + '건');
-      if(plain.length){
-        plain.forEach(function(n){
-          var mm = '';
-          if(n.due) mm += '<em class="tddue">' + esc(n.due) + '</em>';
-          if(n.memo) mm += (mm ? ' ' : '') + esc(n.memo);
-          h += tdRowHTML({ key:'note:' + n.id, done:!!n.done,
-            tone:'note', badge:'📌 추가일정', title:n.title, meta:mm,
-            act:'edit-note', id:n.id });
-        });
-      }else{
-        h += '<div class="tdnone">완료 전까지 매일 뜨는 장기 할 일을 적어 두세요</div>';
+      plain.forEach(function(n){
+        var mm = '';
+        if(n.due) mm += '<em class="tddue">' + esc(n.due) + '</em>';
+        if(n.memo) mm += (mm ? ' ' : '') + esc(n.memo);
+        h += tdRowHTML({ key:'note:' + n.id, done:!!n.done,
+          tone:'note', badge:'📌 추가일정', title:n.title, meta:mm,
+          act:'edit-note', id:n.id });
+      });
+
+      /* 3순위 — 조복이 목욕 */
+      if(bath.show){
+        h += '<div class="tdrow bath"><span class="em">🛁</span><div class="tx">' +
+          '<div class="tlr"><span class="tdbadge care">🛁 케어</span><b>' + bath.title + '</b></div>' +
+          '<span>' + bath.sub + '</span></div>' +
+          '<button class="go" data-act="bath-now">목욕 기록</button></div>';
       }
+
+      /* 4순위 — 집안일 (주기 지난 것부터 · 밀림 배지) */
+      hwList.forEach(function(w){
+        var info = hwInfo(w);
+        var badge = info.tone === 'late' ? '<em class="tdlate">' + info.label + '</em>'
+          : (info.tone === 'due' ? '<em class="tdlate today">오늘</em>' : '<em class="tdlate none">미설정</em>');
+        var sub = cycleLabel(w.cycle) + '마다 · ' + (w.last ? '마지막 ' + mdLabel(w.last) + ' (' + agoLabel(w.last) + ')' : '실행일 미설정');
+        h += '<div class="tdrow"><span class="em">🧹</span><div class="tx">' +
+          '<div class="tlr"><span class="tdbadge house">🧹 집안일</span><b>' + esc(w.name) + '</b>' + badge + '</div>' +
+          '<span>' + esc(sub) + '</span></div>' +
+          '<button class="tdbox" data-act="hw-done" data-id="' + w.id + '" aria-label="오늘 완료">✓</button></div>';
+      });
+
+      /* 5순위 — 재고 */
+      if(orders.length || low.length){
+        var stockTxt = orders.length ? '주문 요청 ' + orders.length + '건' : '재고 경고 ' + low.length + '건';
+        var stockSub = low.length ? low.map(function(x){
+          return x.name.replace('압타밀 프로푸트라 ','압타밀 ').replace('군 밴드형 ','군 ') + ' ' + pct(x) + '%';
+        }).join(' · ') : '재고를 확인해 주세요';
+        h += '<div class="tdrow"><span class="em">📦</span><div class="tx">' +
+          '<div class="tlr"><span class="tdbadge stock">📦 재고</span><b>' + stockTxt + '</b></div>' +
+          '<span>' + esc(stockSub) + '</span></div>' +
+          '<button class="go" data-go="inv">재고 열기</button></div>';
+      }
+
       h += '</div>';
-
-      /* 3순위 — 조복이 · 집안 챙길 일 */
-      if(careRows){
-        h += '<div class="tdgrp">';
-        h += tdGroupHead(3, '조복이 · 집안');
-        if(bath.show){
-          h += '<div class="tdrow bath"><span class="em">🛁</span><div class="tx">' +
-            '<div class="tlr"><span class="tdbadge care">🛁 케어</span><b>' + bath.title + '</b></div>' +
-            '<span>' + bath.sub + '</span></div>' +
-            '<button class="go" data-act="bath-now">목욕 기록</button></div>';
-        }
-        if(orders.length || low.length){
-          var stockTxt = orders.length ? '주문 요청 ' + orders.length + '건' : '재고 경고 ' + low.length + '건';
-          var stockSub = low.length ? low.map(function(x){
-            return x.name.replace('압타밀 프로푸트라 ','압타밀 ').replace('군 밴드형 ','군 ') + ' ' + pct(x) + '%';
-          }).join(' · ') : '재고를 확인해 주세요';
-          h += '<div class="tdrow"><span class="em">📦</span><div class="tx">' +
-            '<div class="tlr"><span class="tdbadge stock">📦 재고</span><b>' + stockTxt + '</b></div>' +
-            '<span>' + esc(stockSub) + '</span></div>' +
-            '<button class="go" data-go="inv">재고 열기</button></div>';
-        }
-        h += '</div>';
-      }
-
-      /* 4순위 — 블로그 · 체험단 */
-      if(blogNotes.length || trials.length){
-        h += '<div class="tdgrp">';
-        h += tdGroupHead(4, '블로그 · 체험단', (blogNotes.length + trials.length) + '건');
-        blogNotes.forEach(function(n){
-          var mm = '';
-          if(n.due) mm += '<em class="tddue">' + esc(n.due) + '</em>';
-          if(n.memo) mm += (mm ? ' ' : '') + esc(n.memo);
-          h += tdRowHTML({ key:'note:' + n.id, done:!!n.done,
-            tone:'blog', badge:'✍️ 블로그·체험단', title:n.title, meta:mm,
-            act:'edit-note', id:n.id });
-        });
-        trials.forEach(function(t){
-          var dd = ddText(t.announce);
-          var state = t.status === '당첨' ? '리뷰 쓸 차례' : ('발표 ' + dd.label);
-          h += tdRowHTML({ key:'trial:' + t.id, done:dayDone(today, 'trial:' + t.id),
-            tone:'blog', badge:'✍️ 블로그·체험단', title:t.name + ' · ' + state,
-            meta:esc(t.reward || '체험단') , go:'trial' });
-        });
-        h += '</div>';
-      }
     }else{
       h += '<div class="tdempty">오늘 챙길 일이 다 끝났어요 🎉<br>+ 추가일정으로 미리 적어 둘 수 있어요</div>';
     }
 
+    /* 이번 주 일정 요약 */
+    h += weekPanelHTML();
+
+    /* 블로그 · 체험단은 맨 아래 칩으로 */
+    h += trialChipsHTML(blogNotes);
+
+    /* 맨 아래 상태 칩 */
     h += '<div class="tdmeta">';
     h += '<span class="m"><i></i>조복이 <b>' + babyAge().dday + '</b>일째</span>';
     if(orders.length) h += '<span class="m warn"><i></i>📦 주문 <b>' + orders.length + '</b>건</span>';
     else if(low.length) h += '<span class="m warn"><i></i>📦 재고 경고 <b>' + low.length + '</b></span>';
     else h += '<span class="m"><i></i>📦 재고 넉넉</span>';
-    h += '<span class="m' + (evs.length ? ' acc' : '') + '" data-go="cal" data-sub="cal">📅 오늘 일정 <b>' + evs.length + '</b>' +
-      (evs.length ? ' · ' + esc(evs[0].title) + (evs.length > 1 ? ' 외 ' + (evs.length - 1) : '') : ' · 없음') + '</span>';
-    var nextTrial = (S.trials || []).filter(function(x){ return x.status !== '후보' && x.announce; })
-      .sort(function(a,b){ return a.announce < b.announce ? -1 : 1; })[0];
-    if(nextTrial){
-      var dd = ddText(nextTrial.announce);
-      h += '<span class="m">🎁 ' + esc(String(nextTrial.name).slice(0,12)) + ' <b>' + dd.label + '</b></span>';
-    }
+    if(hwList.length) h += '<span class="m" data-go="house">🧹 집안일 <b>' + hwList.length + '</b>건</span>';
     h += '</div>';
     h += '</div>';
     return h;
@@ -1776,6 +1968,47 @@
     h += '<p class="hint">분유는 ml을 고르면 압타밀 재고에서 <b>ml × 0.138g</b>이 빠지고, 기저귀는 기록할 때마다 1장씩 빠져요. 기록은 <b>조복이</b> 탭에서 해요.</p>';
 
     document.getElementById('v-home').innerHTML = h;
+  }
+
+  /* ===================== 집안일 ===================== */
+  function renderHouse(){
+    var arr = hwArr().slice().sort(function(a,b){
+      var ia = hwInfo(a), ib = hwInfo(b);
+      var ra = ia.late === null ? 2 : (ia.late > 0 ? 0 : (ia.late === 0 ? 1 : 3));
+      var rb = ib.late === null ? 2 : (ib.late > 0 ? 0 : (ib.late === 0 ? 1 : 3));
+      if(ra !== rb) return ra - rb;
+      if(ra === 0) return ib.late - ia.late;
+      return String(ia.due).localeCompare(String(ib.due));
+    });
+    var need = arr.filter(function(w){ return hwInfo(w).need; });
+    var late = need.filter(function(w){ var i = hwInfo(w); return i.late > 0; }).length;
+    var todayN = need.length - late;
+
+    var h = '<div class="sec"><h3>🧹 집안일</h3><span class="sm">주기마다 알려드려요</span></div>';
+    h += '<div class="hwsum">' +
+      '<span class="' + (late ? 'hot' : '') + '"><b>' + late + '</b>밀림</span>' +
+      '<span class="' + (todayN ? 'tdy' : '') + '"><b>' + todayN + '</b>오늘·미설정</span>' +
+      '<span><b>' + arr.length + '</b>전체</span></div>';
+    h += '<button class="addbtn" data-act="add-house" style="margin:0 0 10px">+ 집안일 추가</button>';
+    if(!arr.length){
+      h += '<div class="tdempty">집안일을 등록하면 주기에 맞춰 홈 ‘오늘의 할 일’에 떠요.</div>';
+    }
+    arr.forEach(function(w){
+      var info = hwInfo(w);
+      var cls = info.tone === 'late' ? ' late' : (info.tone === 'due' ? ' due' : '');
+      var nextTxt = !info.due ? '실행일 미설정 · 홈에 바로 떠요'
+        : (info.late > 0 ? mdLabel(info.due) + ' 예정 · ' + info.late + '일 지남'
+        : (info.late === 0 ? mdLabel(info.due) + ' · 오늘까지' : mdLabel(info.due) + ' 예정'));
+      h += '<div class="hwrow' + cls + '">';
+      h += '<div class="hwtop"><b>' + esc(w.name) + '</b><em class="hwstat ' + info.tone + '">' + info.label + '</em></div>';
+      h += '<div class="hwmeta">' + cycleLabel(w.cycle) + '마다 · ' + (w.last ? '마지막 <b>' + mdLabel(w.last) + '</b> (' + agoLabel(w.last) + ') · ' : '') + nextTxt + '</div>';
+      h += '<div class="hwbtm"><button class="hwdone" data-act="hw-done" data-id="' + w.id + '">✓ 오늘 완료</button>' +
+        '<button class="hwmini" data-act="edit-house" data-id="' + w.id + '">✎ 수정</button>' +
+        '<button class="hwmini x" data-act="del-house" data-id="' + w.id + '" aria-label="삭제">✕</button></div>';
+      h += '</div>';
+    });
+    h += '<p class="hint">주기 = 마지막 실행일에서 며칠 뒤인지예요. 예정일이 되면 홈 ‘오늘의 할 일’에 뜨고, 늦으면 <b>+N일 밀림</b> 빨간 배지로 알려드려요. <b>오늘 완료</b>를 누르면 마지막 실행일이 오늘로 바뀌고 다음 주기에 다시 떠요.</p>';
+    document.getElementById('v-house').innerHTML = h;
   }
 
   /* ===================== 원터치 기록 ===================== */
@@ -2870,7 +3103,7 @@
     var open = openNotes(), done = closedNotes();
     var h = '';
     h += '<div class="sec" style="margin-top:0"><h3>📝 추가일정(할일)</h3><span class="sm">미완료 ' + open.length + '건</span></div>';
-    h += '<div class="card" style="padding:10px 12px;margin-bottom:8px"><p class="hint" style="margin:0">체크하기 전까지 <b>홈 ‘오늘의 할 일’</b>에 매일 떠요. 분류를 <b>블로그·체험단</b>으로 고르면 홈 4순위에 따로 모여요.</p></div>';
+    h += '<div class="card" style="padding:10px 12px;margin-bottom:8px"><p class="hint" style="margin:0">체크하기 전까지 <b>홈 ‘오늘의 할 일’</b>에 매일 떠요. 분류를 <b>블로그·체험단</b>으로 고르면 홈 카드 맨 아래 칩으로 보여요.</p></div>';
     h += '<button class="addbtn" data-act="add-note" style="margin:0 0 10px">+ 추가일정(할일) 추가</button>';
     if(open.length){
       h += '<div class="sec" style="margin:2px 2px 7px"><h3>미완료</h3><span class="sm">' + open.length + '건</span></div>';
@@ -3273,6 +3506,88 @@
     });
   }
 
+  /* ===================== 집안일 입력 시트 ===================== */
+  var HW_CYCLES = [2, 3, 7, 14, 30];
+  function openHouseSheet(id){
+    var w = id ? findHw(id) : null;
+    var cycle = w ? (Number(w.cycle) || 7) : 7;
+    var last = w ? (w.last || '') : todayISO();
+    var tdy = todayISO(), yest = isoDate(addDays(new Date(), -1));
+
+    var html = '';
+    html += '<label class="fl" for="hwName">집안일 이름<input id="hwName" type="text" value="' + esc(w ? w.name : '') + '" placeholder="예: 화장실 청소"></label>';
+    html += '<div class="fl">주기<div class="hwchips" style="margin:6px 0 7px">' +
+      HW_CYCLES.map(function(n){
+        return '<button type="button" data-chip="hwCycle" data-val="' + n + '"' + (Number(cycle) === n ? ' class="on"' : '') + '>' + cycleLabel(n) + '</button>';
+      }).join('') + '</div>' +
+      '<input id="hwCycle" type="number" inputmode="numeric" min="1" max="365" value="' + cycle + '">' +
+      '<span style="display:block;margin-top:4px;font-size:8.5px;font-weight:600;color:var(--faint)">버튼을 누르거나 며칠인지 직접 입력 (한 달 = 30일)</span></div>';
+    html += '<div class="fl">마지막 실행일<div class="hwchips" style="margin:6px 0 7px">' +
+      '<button type="button" data-chip="hwLast" data-val="' + tdy + '"' + (last === tdy ? ' class="on"' : '') + '>오늘</button>' +
+      '<button type="button" data-chip="hwLast" data-val="' + yest + '"' + (last === yest ? ' class="on"' : '') + '>어제</button>' +
+      '<button type="button" data-chip="hwLast" data-val=""' + (!last ? ' class="on"' : '') + '>미설정</button></div>' +
+      '<input id="hwLast" type="date" value="' + last + '"></div>';
+    html += '<div class="fprev" id="hwPrev"></div>';
+
+    openSheet({
+      title: w ? '집안일 수정' : '+ 집안일 추가',
+      sub: '주기에 맞춰 홈 ‘오늘의 할 일’에 떠요.',
+      html: html,
+      save: w ? '저장' : '추가',
+      danger: w ? {
+        label: '이 집안일 삭제',
+        onClick: function(){
+          S.housework = hwArr().filter(function(x){ return x.id !== w.id; });
+          S.houseSeeded = true;
+          save(); renderCurrent();
+          toast('집안일을 지웠어요');
+        }
+      } : null,
+      collect: function(){
+        return {
+          name: (document.getElementById('hwName') || {}).value || '',
+          cycle: (document.getElementById('hwCycle') || {}).value || '',
+          last: (document.getElementById('hwLast') || {}).value || ''
+        };
+      },
+      onSave: function(v){
+        var name = String(v.name || '').trim().slice(0, 30);
+        if(!name){ toast('집안일 이름을 적어 주세요.', 'warn'); return false; }
+        var c = Math.round(Number(v.cycle));
+        if(!isFinite(c) || c < 1){ toast('주기를 1일 이상으로 넣어 주세요.', 'warn'); return false; }
+        c = Math.min(c, 365);
+        var l = /^\d{4}-\d{2}-\d{2}$/.test(String(v.last || '')) ? String(v.last) : '';
+        if(w){
+          w.name = name; w.cycle = c; w.last = l;
+          toast('집안일을 고쳤어요');
+        }else{
+          hwArr().push({ id: uid('hw'), name:name, cycle:c, last:l });
+          S.houseSeeded = true;
+          toast('🧹 ' + name + ' 추가! ' + (l ? cycleLabel(c) + '마다 알려드릴게요' : '실행일을 정하면 주기에 맞춰 알려드려요'), 'good');
+        }
+        save(); renderCurrent(); updateHeader();
+      }
+    });
+
+    var nEl = document.getElementById('hwName'), cEl = document.getElementById('hwCycle'), lEl = document.getElementById('hwLast');
+    function upd(){
+      var n = Math.round(Number(cEl.value)) || 0;
+      var lv = String(lEl.value || '');
+      var due = /^\d{4}-\d{2}-\d{2}$/.test(lv) ? isoDate(addDays(parseDate(lv), Math.max(1, n || 7))) : '';
+      var late = due ? dayDiff(due, todayISO()) : null;
+      var st = !due ? '실행일 미설정 · 홈에 바로 떠요'
+        : late > 0 ? '예정 ' + mdLabel(due) + ' · ' + late + '일 밀림 상태'
+        : late === 0 ? '예정 ' + mdLabel(due) + ' · 오늘'
+        : '예정 ' + mdLabel(due) + ' · D' + late;
+      var box = document.getElementById('hwPrev');
+      if(box) box.innerHTML = '<b>' + esc(nEl.value || '이름 없음') + '</b><span>' + (n > 0 ? cycleLabel(n) : '주기 미정') + '마다 · ' + st + '</span>';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-chip="hwCycle"]'), function(b){ b.classList.toggle('on', Number(b.getAttribute('data-val')) === n); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-chip="hwLast"]'), function(b){ b.classList.toggle('on', b.getAttribute('data-val') === lv); });
+    }
+    [nEl, cEl, lEl].forEach(function(el){ if(el){ el.addEventListener('input', upd); el.addEventListener('change', upd); } });
+    upd();
+  }
+
   /* ===================== 액션 ===================== */
   document.addEventListener('click', function(e){
     var el = e.target.closest ? e.target.closest('[data-go],[data-log],[data-act],[data-acct],[data-day],[data-cal],[data-filter],[data-check],[data-led],[data-sub]') : null;
@@ -3375,6 +3690,19 @@
       return;
     }
     if(act === 'bath-now'){ openBathSheet(todayISO()); return; }
+    if(act === 'hw-done'){ hwDone(ds.id); return; }
+    if(act === 'add-house'){ openHouseSheet(null); return; }
+    if(act === 'edit-house'){ openHouseSheet(ds.id); return; }
+    if(act === 'del-house'){
+      var dh = findHw(ds.id);
+      if(!dh) return;
+      if(!confirm('"' + dh.name + '" 집안일을 지울까요?')) return;
+      S.housework = hwArr().filter(function(x){ return x.id !== dh.id; });
+      S.houseSeeded = true;
+      save(); renderCurrent();
+      toast('집안일을 지웠어요');
+      return;
+    }
     if(act === 'use'){ useItem(ds.id); return; }
     if(act === 'sleep-shift'){ shiftSleepStart(Number(ds.min) || 10); return; }
     if(act === 'sleep-start-edit'){ openSleepStartSheet(); return; }
@@ -3920,7 +4248,10 @@
     if(!looksLikeState(remote)) return false;
     var o;
     try{ o = JSON.parse(JSON.stringify(remote)); }catch(e){ return false; }
+    var remoteHasHouse = Array.isArray(o.housework) && o.housework.length > 0;
     try{ normalize(o); }catch(e){}
+    /* 서버에 집안일 목록이 아직 없으면 이 폰 목록을 지켜요(예전 서버 데이터 덮어쓰기 방지) */
+    if(!remoteHasHouse && Array.isArray(S.housework) && S.housework.length) o.housework = S.housework;
     if(!o.sampleCleared){ resetBabyLogs(o); o.sampleCleared = true; }
     applyingRemote = true;
     S = o;
