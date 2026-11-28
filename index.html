@@ -348,6 +348,15 @@
   .ibtn.order{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep)}
   .ibtn.done{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
 
+  /* ---------- v11 가족에게 부탁하기 (카톡 공유) ---------- */
+  .sharebtn{width:100%;margin-top:8px;height:34px;border-radius:var(--r-tag);border:1px solid #F2D778;background:linear-gradient(180deg,#FFF8CE,#FEE59A);color:#7A4600;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;letter-spacing:-0.02em;box-shadow:0 1px 2px rgba(122,70,0,.06)}
+  .sharebtn:active{background:#FDE28E}
+  .sharechips{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 0 25px}
+  .sharechip{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;color:#7A4600;background:#FFF9DA;border:1px solid #F2DE9E;border-radius:var(--r-tag);padding:4px 7px;line-height:1.5;white-space:nowrap;letter-spacing:-0.02em}
+  .sharechip:active{background:#FDECB6}
+  .sharechip.all{background:#FEE500;border-color:#E6CE00;color:#3C1E1E}
+  .sharechip.all:active{background:#F5DA00}
+
   .stagecard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
   .stg{display:flex;align-items:center;gap:9px}
   .stgdot{width:28px;height:28px;border-radius:var(--r-tag);background:var(--soft);color:var(--muted);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
@@ -1080,6 +1089,85 @@
     return '약 ' + Math.ceil(d) + '일분';
   }
   function lowList(){ return (S.inv||[]).filter(function(it){ return pct(it) < 20; }); }
+
+  /* ---------- v11 가족에게 부탁하기 (카톡 공유) ---------- */
+  function invKind(it){
+    var s = String((it && it.name) || '') + ' ' + String((it && it.spec) || '');
+    if(it && it.id === 'formula') return 'formula';
+    if(it && it.id === 'diaper') return 'diaper';
+    if(/분유|압타밀|분유제조/.test(s)) return 'formula';
+    if(/기저귀/.test(s)) return 'diaper';
+    return 'etc';
+  }
+  function shareEmoji(it){
+    var k = invKind(it);
+    return k === 'formula' ? '🍼' : (k === 'diaper' ? '🧷' : '📦');
+  }
+  function shareShortName(it){
+    return String(it.name || '')
+      .replace('압타밀 프로푸트라 ', '압타밀 ')
+      .replace('군 밴드형 ', '군 ');
+  }
+  function invQtyText(it){
+    if(invKind(it) === 'formula') return round2(it.stock) + it.unit + ' · 약 ' + fmtN(mlLeftOf(it)) + 'ml';
+    return fmtQty(it);
+  }
+  function shareMsg(it){
+    var k = invKind(it);
+    var tail = k === 'formula' ? '조복이 분유 사주세요 🥺🙏'
+      : (k === 'diaper' ? '조복이 기저귀 사주세요 🥺🙏' : '사주세요 🥺🙏');
+    return shareEmoji(it) + ' [조복이네 우리집 알림]\n지금 ' + it.name + '이(가) ' + pct(it) + '% (' + invQtyText(it) + ') 남았어요!\n' + tail;
+  }
+  function shareMsgAll(list){
+    var kinds = {};
+    list.forEach(function(x){ kinds[invKind(x)] = 1; });
+    var lines = list.map(function(x){
+      return shareEmoji(x) + ' ' + x.name + ' — ' + pct(x) + '% (' + invQtyText(x) + ')';
+    });
+    var what = (kinds.formula && kinds.diaper) ? '분유·기저귀'
+      : (kinds.formula ? '분유' : (kinds.diaper ? '기저귀' : ''));
+    var tail = what ? '조복이 ' + what + ' 사주세요 🥺🙏' : '사주세요 🥺🙏';
+    return '📢 [조복이네 우리집 알림]\n지금 재고가 부족해요!\n\n' + lines.join('\n') + '\n\n' + tail;
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    }catch(e){ return false; }
+  }
+  function copyShareText(text){
+    return new Promise(function(resolve, reject){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(resolve, function(){ legacyCopy(text) ? resolve() : reject(); });
+      }else if(legacyCopy(text)){ resolve(); }
+      else{ reject(); }
+    });
+  }
+  function askFamily(text){
+    if(!text) return;
+    var okCopy = function(){ toast('부탁 메시지가 복사됐어요! 카톡에 붙여넣기 하세요 📋', 'good'); };
+    var failCopy = function(){ toast('복사가 안 됐어요. 잠시 뒤 다시 눌러 주세요', 'warn'); };
+    /* 1순위 — 아이폰 공유 시트(카카오톡 선택) */
+    if(navigator.share){
+      try{
+        navigator.share({ title:'조복이네 우리집 알림', text: text }).then(function(){}, function(err){
+          if(err && err.name === 'AbortError') return;   /* 그냥 닫았을 때는 조용히 */
+          copyShareText(text).then(okCopy, failCopy);
+        });
+      }catch(e){ copyShareText(text).then(okCopy, failCopy); }
+      return;
+    }
+    /* 2순위 — 클립보드 복사 */
+    copyShareText(text).then(okCopy, failCopy);
+  }
   function orderList(){ return (S.inv||[]).filter(function(it){ return it.order; }); }
   function babyDay(){ return dayDiff(S.baby.birth, todayISO()) + 1; }
   function ddText(dateStr){
@@ -1958,7 +2046,16 @@
         h += '<div class="tdrow"><span class="em">📦</span><div class="tx">' +
           '<div class="tlr"><span class="tdbadge stock">📦 재고</span><b>' + stockTxt + '</b></div>' +
           '<span>' + esc(stockSub) + '</span></div>' +
+          (low.length ? '<button class="go" data-act="share-item" data-id="' + low[0].id + '">📢 카톡 부탁</button>' : '') +
           '<button class="go" data-go="inv">재고 열기</button></div>';
+        if(low.length){
+          h += '<div class="sharechips">';
+          low.slice(0, 3).forEach(function(x){
+            h += '<button class="sharechip" data-act="share-item" data-id="' + x.id + '">' + esc(shareEmoji(x)) + ' ' + esc(shareShortName(x)) + ' 부탁</button>';
+          });
+          if(low.length > 1) h += '<button class="sharechip all" data-act="share-all">📢 ' + low.length + '개 한꺼번에</button>';
+          h += '</div>';
+        }
       }
 
       h += '</div>';
@@ -2292,7 +2389,9 @@
     html += '<p class="hint">기록에서 분유 ml과 기저귀를 남기면 여기 재고가 자동으로 빠져요. 20% 미만이 되면 주문 경고가 떠요.</p>';
 
     if(low.length){
-      html += '<div class="alert"><span class="ae">⚠️</span><span><b>주문 필요 ' + low.length + '건 — 잔여 20% 미만</b><span>' + low.map(function(x){ return x.name + ' ' + pct(x) + '%'; }).join(' · ') + ' · 아래에서 바로 주문 요청을 눌러 두세요.</span></span></div>';
+      html += '<div class="alert"><span class="ae">⚠️</span><span><b>주문 필요 ' + low.length + '건 — 잔여 20% 미만</b><span>' + low.map(function(x){ return x.name + ' ' + pct(x) + '%'; }).join(' · ') + ' · 아래에서 바로 주문 요청을 눌러 두세요.</span>' +
+        (low.length > 1 ? '<button class="sharebtn" data-act="share-all">📢 부족한 ' + low.length + '개 한꺼번에 부탁하기</button>' : '') +
+        '</span></div>';
     }
 
     html += '<div class="sec"><h3>📦 분유 · 기저귀</h3><span class="sm">' + S.inv.length + '개 품목</span></div>';
@@ -2355,6 +2454,10 @@
       }else{
         h += '  <div class="ispec" style="margin-top:6px">기준 ' + it.cap + it.unit + ' · 1회 ' + it.perUse + it.unit + (daysLeft(it) ? ' · ' + daysLeft(it) : '') + '</div>';
       }
+    }
+
+    if(low){
+      h += '  <button class="sharebtn" data-act="share-item" data-id="' + it.id + '">📢 가족에게 부탁하기</button>';
     }
 
     h += '  <div class="iact">';
@@ -3505,7 +3608,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v10 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v11 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -3745,6 +3848,18 @@
       return;
     }
     if(act === 'use'){ useItem(ds.id); return; }
+    if(act === 'share-item'){
+      var si = item(ds.id);
+      if(!si) return;
+      askFamily(shareMsg(si));
+      return;
+    }
+    if(act === 'share-all'){
+      var sl = lowList();
+      if(!sl.length){ toast('지금은 부족한 품목이 없어요 👍', 'good'); return; }
+      askFamily(sl.length === 1 ? shareMsg(sl[0]) : shareMsgAll(sl));
+      return;
+    }
     if(act === 'sleep-shift'){ shiftSleepStart(Number(ds.min) || 10); return; }
     if(act === 'sleep-start-edit'){ openSleepStartSheet(); return; }
     if(act === 'sleep-edit-last'){ if(justEnded) openSleepEditSheet(justEnded); return; }
