@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#F6F8FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="조복이네">
+<meta name="apple-mobile-web-app-title" content="백억이네">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<title>🏡 조복이네 하우스 · 우리집 OPS</title>
+<title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -65,7 +65,7 @@
   .roomcode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;letter-spacing:-0.02em}
   .hmeta b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
 
-  /* ---------- 조복이 오늘 · 100일 / 첫돌 ---------- */
+  /* ---------- 하린이 오늘 · 100일 / 첫돌 ---------- */
   .mkrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 9px}
   .mk{min-width:0;display:flex;align-items:center;gap:6px;padding:8px 9px;border-radius:var(--r-sm);background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
   .mk .e{flex:none;font-size:15px;line-height:1}
@@ -838,8 +838,7 @@
     <div class="brandrow">
       <div class="logo">🏡</div>
       <div class="btext">
-        <h1>조복이네 하우스</h1>
-        <p><i class="pulse"></i>승준이 전용 · 우리집 OPS</p>
+        <h1>백억이네 하우스</h1>
       </div>
       <button class="live" id="liveBtn"><span class="l1"><i class="pulse"></i>자동 저장</span><em id="hSaved">—</em></button>
       <button class="hrefresh" id="reloadBtn" aria-label="새로고침" title="새로고침">↻</button>
@@ -866,7 +865,7 @@
 <nav class="navbar">
   <div class="nin">
     <button class="nb on" data-go="home"><span class="ne">🏠</span>홈</button>
-    <button class="nb" data-go="jobok"><span class="ne">👶</span>조복이</button>
+    <button class="nb" data-go="jobok"><span class="ne">👶</span>하린이</button>
     <button class="nb" data-go="house"><span class="ne">🧹</span>집안일</button>
     <button class="nb" data-go="inv"><span class="ne">📦</span>재고</button>
     <button class="nb" data-go="cal"><span class="ne">📅</span>일정</button>
@@ -982,8 +981,8 @@
         { id:'e9', date:'2026-12-05', label:'나', title:'11월 부부 가계부 결산', memo:'생활비 사용 내역 확인' },
         { id:'e10', date:'2026-12-15', label:'체험단·블로그', title:'베이직 젖병 리뷰 등록 마감', memo:'사진 10장 + 후기' },
         { id:'e11', date:'2026-12-25', label:'가족', title:'성탄절 · 가족 모임', memo:'' },
-        { id:'e12', date:'2027-01-08', label:'아기', title:'조복이 100일', memo:'촬영 예약 · 상차림' },
-        { id:'e13', date:'2027-10-01', label:'가족', title:'조복이 첫돌', memo:'' }
+        { id:'e12', date:'2027-01-08', label:'아기', title:'하린이 100일', memo:'촬영 예약 · 상차림' },
+        { id:'e13', date:'2027-10-01', label:'가족', title:'하린이 첫돌', memo:'' }
       ],
       trials: [
         { id:'t1', name:'베이직 젖병 180ml', reward:'젖병 1개', value:35000, status:'신청완료', announce:'2026-11-30', applied:'2026-11-27', note:'출산 100일 이내 산모 · 신청자 91/모집 15' },
@@ -1034,7 +1033,7 @@
     };
   }
 
-  /* v5: 예전 버전이 자동으로 채워 둔 조복이 기록을 첫 로드 때 딱 한 번 비움(승근이님 요청 · 이후 직접 입력한 기록은 유지) */
+  /* v5: 예전 버전이 자동으로 채워 둔 하린이 기록을 첫 로드 때 딱 한 번 비움(승근이님 요청 · 이후 직접 입력한 기록은 유지) */
   function resetBabyLogs(o){
     o.logs = {};
     delete o.sleepRun;
@@ -1305,7 +1304,7 @@
     /* 1순위 — 아이폰 공유 시트(카카오톡 선택) */
     if(navigator.share){
       try{
-        navigator.share({ title:'조복이네 우리집 알림', text: text }).then(function(){}, function(err){
+        navigator.share({ title:'백억이네 우리집 알림', text: text }).then(function(){}, function(err){
           if(err && err.name === 'AbortError') return;   /* 그냥 닫았을 때는 조용히 */
           copyShareText(text).then(okCopy, failCopy);
         });
@@ -1361,7 +1360,7 @@
     return '';
   }
 
-  /* ---------- 조복이 나이 ---------- */
+  /* ---------- 하린이 나이 ---------- */
   function babyAge(dateStr){
     var b = parseDate(S.baby.birth);
     var t = dateStr ? parseDate(dateStr) : new Date();
@@ -1494,10 +1493,10 @@
   }
   function bathReminder(){
     var last = lastBathInfo();
-    if(!last) return { show:true, title:'조복이 목욕 기록하기', sub:'목욕 기록이 아직 없어요 · 기록하면 이틀마다 알려드려요', days:null };
+    if(!last) return { show:true, title:'하린이 목욕 기록하기', sub:'목욕 기록이 아직 없어요 · 기록하면 이틀마다 알려드려요', days:null };
     var d = dayDiff(last.date, todayISO());
     if(d >= BATH_CYCLE){
-      return { show:true, title:'조복이 목욕할 날', sub:'마지막 목욕 ' + d + '일 전 (' + last.date.slice(5).replace('-','/') + ') · 이틀마다', days:d };
+      return { show:true, title:'하린이 목욕할 날', sub:'마지막 목욕 ' + d + '일 전 (' + last.date.slice(5).replace('-','/') + ') · 이틀마다', days:d };
     }
     return { show:false, days:d, date:last.date };
   }
@@ -1816,10 +1815,10 @@
 
   /* ---------- 가족 4종 D-day (2026-11-28 = D+59 / D+1485 / D+3238 / D+5812) ---------- */
   var FAMILY = [
-    { key:'baby',  emoji:'👶', label:'조복이',  start:null },          /* S.baby.birth */
+    { key:'baby',  emoji:'👶', label:'하린이',  start:null },          /* S.baby.birth */
     { key:'marry', emoji:'💍', label:'결혼',    start:'2022-11-05' },
     { key:'love',  emoji:'💙', label:'첫 연애', start:'2018-01-17' },
-    { key:'dog',   emoji:'🐶', label:'강아지',  start:'2010-12-31' }
+    { key:'dog',   emoji:'🐶', label:'백억이',  start:'2010-12-31' }
   ];
   function familyChips(){
     return FAMILY.map(function(f){
@@ -2246,7 +2245,7 @@
           act:'edit-note', id:n.id });
       });
 
-      /* 3순위 — 조복이 목욕 */
+      /* 3순위 — 하린이 목욕 */
       if(bath.show){
         h += '<div class="tdrow bath"><span class="em">🛁</span><div class="tx">' +
           '<div class="tlr"><span class="tdbadge care">🛁 케어</span><b>' + bath.title + '</b></div>' +
@@ -2299,7 +2298,7 @@
 
     /* 맨 아래 상태 칩 */
     h += '<div class="tdmeta">';
-    h += '<span class="m"><i></i>조복이 <b>' + babyAge().dday + '</b>일째</span>';
+    h += '<span class="m"><i></i>하린이 <b>' + babyAge().dday + '</b>일째</span>';
     if(orders.length) h += '<span class="m warn"><i></i>📦 주문 <b>' + orders.length + '</b>건</span>';
     else if(low.length) h += '<span class="m warn"><i></i>📦 재고 경고 <b>' + low.length + '</b></span>';
     else h += '<span class="m"><i></i>📦 재고 넉넉</span>';
@@ -2313,7 +2312,7 @@
     var h = '';
     h += tdCardHTML();
 
-    h += '<div class="sec"><h3>👶 조복이 오늘</h3><span class="sm act">기록하러 가기 ›</span></div>';
+    h += '<div class="sec"><h3>👶 하린이 오늘</h3><span class="sm act">기록하러 가기 ›</span></div>';
     h += '<div class="mkrow">' + markChips() + '</div>';
     h += '<div class="jkpanellink" data-go="jobok">' + feedPanel() + '</div>';
     h += homeLastStrip();
@@ -2331,7 +2330,7 @@
     h += '</div>';
 
     h += '<button class="addbtn" data-go="all">⚙️ 설정 · 백업 · 단축어</button>';
-    h += '<p class="hint">분유는 ml을 고르면 압타밀 재고에서 <b>ml × 0.138g</b>이 빠지고, 기저귀는 기록할 때마다 1장씩, 목욕하면 1장이 더 빠져요. 기록은 <b>조복이</b> 탭에서 해요.</p>';
+    h += '<p class="hint">분유는 ml을 고르면 압타밀 재고에서 <b>ml × 0.138g</b>이 빠지고, 기저귀는 기록할 때마다 1장씩, 목욕하면 1장이 더 빠져요. 기록은 <b>하린이</b> 탭에서 해요.</p>';
 
     document.getElementById('v-home').innerHTML = h;
   }
@@ -2654,7 +2653,7 @@
       html += '<button class="checkrow' + (on ? ' on' : '') + '" data-check="' + c[0] + '"><span class="ck' + (on ? ' on' : '') + '">' + (on ? '✓' : '') + '</span><span class="ckl">' + c[1] + '</span></button>';
     });
     html += '</div>';
-    html += '<p class="hint">조복이는 지금 3~6개월(70~80호)로 넘어가는 시기예요. 겨울 외출복과 우주복부터 체크해 보세요.</p>';
+    html += '<p class="hint">하린이는 지금 3~6개월(70~80호)로 넘어가는 시기예요. 겨울 외출복과 우주복부터 체크해 보세요.</p>';
 
     document.getElementById('v-inv').innerHTML = html;
   }
@@ -2716,7 +2715,7 @@
     else toast(it.name.split(' ')[0] + ' ' + fmtQty(it) + ' 남음 (' + p + '%)', 'good');
   }
 
-  /* ===================== 조복이 탭 ===================== */
+  /* ===================== 하린이 탭 ===================== */
   var jkView = 'log';   /* log | interval | stats */
   var jkDate = todayISO();
   var jkPeriod = 'day'; /* day | week */
@@ -2752,7 +2751,7 @@
     var lf = lastRec('feed'), ld = lastRec('diaper'), ls = lastRec('sleep');
     var sleepSub = run ? clockStr(sleepElapsedMs()) : (tot.sleep ? fmtDur(tot.sleep) : '0분');
     var h = '<div class="jkhead">';
-    h += '<div class="jkage"><span>👶 조복이</span><b>' + ageText() + '</b><em>D+' + a.dday + '</em><small>' + S.baby.birth.replace(/-/g,'.') + ' 태어남</small></div>';
+    h += '<div class="jkage"><span>👶 하린이</span><b>' + ageText() + '</b><em>D+' + a.dday + '</em><small>' + S.baby.birth.replace(/-/g,'.') + ' 태어남</small></div>';
     h += '<div class="jkbtns">';
     h += '<button class="jkbtn feed" data-jk="add" data-kind="feed"><span class="ic">🍼</span><b>분유</b><span>' + (tot.feed ? fmtN(tot.ml) + 'ml' : '기록') + '</span></button>';
     h += '<button class="jkbtn diaper" data-jk="add" data-kind="diaper"><span class="ic">🧷</span><b>기저귀</b><span>' + tot.diaper + '회</span></button>';
@@ -2773,7 +2772,7 @@
   function dayNav(){
     var h = '<div class="datenav">';
     h += '<button class="nb2" data-jk="shift" data-n="-1">‹</button>';
-    h += '<div class="dm"><b>' + dateLabel(jkDate) + '</b><span>' + todayTag(jkDate) + ' · 조복이 ' + ageText(jkDate) + '</span></div>';
+    h += '<div class="dm"><b>' + dateLabel(jkDate) + '</b><span>' + todayTag(jkDate) + ' · 하린이 ' + ageText(jkDate) + '</span></div>';
     h += '<button class="nb2" data-jk="shift" data-n="1">›</button>';
     h += '<button class="tdy" data-jk="today">오늘</button>';
     h += '</div>';
@@ -3546,7 +3545,7 @@
     sheetEl.classList.add('open');
   }
 
-  /* 조복이 탭 안 이벤트 */
+  /* 하린이 탭 안 이벤트 */
   document.addEventListener('click', function(e){
     var el = e.target.closest ? e.target.closest('[data-jk]') : null;
     if(!el) return;
@@ -3994,14 +3993,14 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v14</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v15</span></div>';
 
-    h += '<div class="sec"><h3>👶 조복이</h3><span class="sm">' + babyDay() + '일째</span></div>';
+    h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
     h += '<button class="tile" data-act="edit-birth"><span class="te">🎂</span><span class="tt"><b>생일 · ' + S.baby.birth.replace(/-/g,'.') + '</b><span>생후 일수 · 기념일 · 개월수 권고 기준</span></span><span class="ta">✎</span></button>';
     marks.forEach(function(m){
       var iso = isoDate(m.d), dd = dayDiff(todayISO(), iso);
-      h += '<div class="tile"><span class="te">' + m.emoji + '</span><span class="tt"><b>' + m.label + ' · ' + iso.replace(/-/g,'.') + '</b><span>조복이 태어난 날 기준</span></span><span class="ta">' + (dd > 0 ? 'D-' + dd : (dd === 0 ? 'D-DAY' : 'D+' + (-dd))) + '</span></div>';
+      h += '<div class="tile"><span class="te">' + m.emoji + '</span><span class="tt"><b>' + m.label + ' · ' + iso.replace(/-/g,'.') + '</b><span>하린이 태어난 날 기준</span></span><span class="ta">' + (dd > 0 ? 'D-' + dd : (dd === 0 ? 'D-DAY' : 'D+' + (-dd))) + '</span></div>';
     });
     h += '<div class="tile"><span class="te">🍼</span><span class="tt"><b>3~6개월 M 젖병까지</b><span>2027.01.01 · 개월수 교체 권고</span></span><span class="ta">D-' + dayDiff(todayISO(), '2027-01-01') + '</span></div>';
     h += '</div>';
@@ -4045,7 +4044,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v14 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v15 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -4662,7 +4661,7 @@
 
     if(act === 'edit-birth'){
       openSheet({
-        title: '조복이 생일',
+        title: '하린이 생일',
         sub: '이 날짜로 생후 일수와 100일·첫돌 D-day를 계산해요.',
         fields: [{ key:'v', label:'생일', type:'date', value:S.baby.birth }],
         onSave: function(v){
