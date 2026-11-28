@@ -535,7 +535,10 @@
   .jklast>div.jl-diaper .l{color:#92400E}
   .jklast>div.jl-feed .l{color:#9A3412}
   .jklast>div.jl-sleep .l{color:#3730A3}
-  .jklast .v{font-size:clamp(17px,4.7vw,21px);line-height:1.14;font-weight:900;margin-top:3px;letter-spacing:-0.04em;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+  .jklast .v{font-size:clamp(19px,5.4vw,23px);line-height:1.06;font-weight:900;margin-top:4px;letter-spacing:-0.05em;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:2.24em}
+  .jklast .v i{font-style:normal;display:block;white-space:nowrap}
+  .jklast .v b{font-weight:900;display:block;white-space:nowrap}
+  .jklast .v em{font-style:normal;font-size:.58em;font-weight:800;margin-left:1px;letter-spacing:-0.02em}
   .jklast>div.jl-diaper .v{color:#9A3412}
   .jklast>div.jl-feed .v{color:#C2410C}
   .jklast>div.jl-sleep .v{color:#3730A3}
@@ -1388,6 +1391,19 @@
     if(h < 24) return h + '시간' + (r ? ' ' + r + '분' : '') + ' 전';
     return Math.floor(h / 24) + '일 전';
   }
+  /* v12 마지막 시간 표시: '1시간 48분 전' → <i>1시간</i><b>48분<em>전</em></b> (두 줄로 딱 떨어지게) */
+  function jkAgoHTML(s){
+    s = (s == null) ? '' : String(s);
+    var m = /^(.*\S)\s전$/.exec(s);
+    if(!m) return esc(s);
+    var body = m[1].replace(/\s+/g,' ').trim().split(' ');
+    if(body.length > 1){
+      var last = body.pop();
+      return '<i>' + esc(body.join(' ')) + '</i><b>' + esc(last) + '<em>전</em></b>';
+    }
+    return '<i>' + esc(m[1]) + '<em>전</em></i>';
+  }
+
   function autoKind(d){
     var hh = (d || new Date()).getHours();
     return (hh >= 19 || hh < 7) ? '밤잠' : '낮잠';
@@ -1849,9 +1865,9 @@
     var lf = lastRec('feed'), ld = lastRec('diaper'), ls = lastRec('sleep');
     var run = S.sleepRun;
     var h = '<div class="jklast">';
-    h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? minsAgo(lf.t) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
-    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? minsAgo(ld.t) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
-    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? minsAgo(endOfRec(ls.e)) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
+    h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
+    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
+    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
     h += '</div>';
     return h;
   }
@@ -2549,9 +2565,9 @@
     h += '<button class="jkbtn bath" data-jk="add" data-kind="bath"><span class="ic">🛁</span><b>목욕</b><span>' + (tot.bath ? tot.bath + '회' : '기록') + '</span></button>';
     h += '</div>';
     h += '<div class="jklast">';
-    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? minsAgo(ld.t) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
-    h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? minsAgo(lf.t) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
-    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? minsAgo(endOfRec(ls.e)) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
+    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
+    h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
+    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
     h += '</div>';
     h += sleepBar();
     h += '<button class="hintlink" data-jk="sleep-manual">잊고 못 눌렀어요 · 수면 직접 입력 (시작~종료)</button>';
