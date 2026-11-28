@@ -3932,7 +3932,7 @@
             if(stamp && myStamps[stamp]){ delete myStamps[stamp]; remoteStamp = stamp || remoteStamp; return; }
             if(stamp && remoteStamp && stamp <= remoteStamp) return;
             if(JSON.stringify(row.state) === JSON.stringify(S)){ remoteStamp = stamp || remoteStamp; return; }
-            if(applyRemote(row.state, stamp)) toast('🔄 신랑 쪽 기록을 바로 반영했어요', 'good');
+            if(applyRemote(row.state, stamp)) toast('🔄 다른 기기 기록을 바로 반영했어요', 'good');
           })
         .subscribe(function(status){
           if(status === 'SUBSCRIBED'){ setSync('live'); }
