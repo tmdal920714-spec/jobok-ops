@@ -454,6 +454,61 @@
   .abox .av small{font-size:8.5px;font-weight:600;color:var(--faint);margin-left:1px;letter-spacing:0}
   .abox em{display:block;font-style:normal;font-size:8px;color:var(--faint);margin-top:3px;font-weight:600}
 
+  /* ---------- v13 빚(부채) ---------- */
+  .debtcard{grid-column:1 / -1;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 10px}
+  .dchead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .dcl{min-width:0}
+  .dcl .dl{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:var(--muted)}
+  .dcl .dv{display:block;font-size:22px;font-weight:800;letter-spacing:-0.05em;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+  .dcl .dv small{font-size:9.5px;font-weight:700;color:var(--faint);margin-left:2px;letter-spacing:0}
+  .dcl .dv.zero{color:var(--faint)}
+  .dsum{display:flex;flex-direction:column;gap:3px;flex:none;text-align:right;padding-top:2px}
+  .dsum span{font-size:8px;font-weight:800;color:var(--faint);white-space:nowrap}
+  .dsum b{font-size:9px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;margin-left:3px}
+  .dlist{margin-top:8px;border-top:1px solid var(--line2)}
+  .drow{display:flex;align-items:flex-start;gap:6px;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--line2)}
+  .drow:last-child{border-bottom:0}
+  .drow .dm{flex:1;min-width:0}
+  .drow .dt{display:flex;align-items:center;gap:5px}
+  .drow .dn{flex:1;min-width:0;font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drow .da{font-size:10.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+  .drow .da small{font-size:8px;font-weight:700;color:var(--faint);margin-left:1px}
+  .drow .ds{display:flex;align-items:center;gap:4px;margin-top:3px;flex-wrap:wrap}
+  .drow .dq{font-size:8px;font-weight:700;color:var(--faint);white-space:nowrap}
+  .dq{font-size:8px;font-weight:700;color:var(--faint);white-space:nowrap}
+  .dtag{font-size:8px;font-weight:800;border-radius:4px;padding:1px 5px;border:1px solid var(--line3);background:var(--soft2);color:var(--muted);white-space:nowrap;letter-spacing:-0.01em}
+  .dtag.monthly{color:var(--accent-deep);background:var(--accent-soft);border-color:var(--accent-line)}
+  .dtag.bullet{color:var(--warm);background:var(--warm-soft);border-color:var(--warm-line)}
+  .dtag.done{color:var(--green);background:var(--green-soft);border-color:var(--green-line)}
+  .dtag.late{color:var(--red);background:var(--red-soft);border-color:var(--red-line)}
+  .dempty{font-size:9px;font-weight:600;color:var(--faint);line-height:1.55;padding:9px 0 3px}
+  .dempty b{color:var(--ink2);font-weight:800}
+  .dlegacy{display:flex;align-items:center;gap:6px;margin-top:8px;padding:7px 8px;border-radius:var(--r-tag);background:var(--soft2);border:1px dashed var(--line3)}
+  .dlegacy span{flex:1;min-width:0;font-size:8.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  .dlegacy b{font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .dlegacy button{flex:none;font-size:8px;font-weight:800;color:var(--accent-deep);background:#fff;border:1px solid var(--accent-line);border-radius:4px;padding:3px 6px;white-space:nowrap}
+  .dfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line3);font-size:8.5px;font-weight:800;color:var(--muted)}
+  .dfoot b{font-size:11px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .dfoot em{font-style:normal;font-size:8px;font-weight:700;color:var(--faint);margin-left:3px}
+  .dblock{background:var(--soft2);border:1px solid var(--line2);border-radius:var(--r-tag);padding:1px 9px 3px;margin-top:6px}
+  .dbhead{display:flex;align-items:center;gap:5px;padding:7px 0 5px;border-bottom:1px solid var(--line2)}
+  .dbhead .dl{flex:1;font-size:9px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:4px}
+  .dbhead .dp{font-size:8px;font-weight:800;color:#9F4A3C;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dbhead .dp.none{color:var(--faint);font-weight:700}
+  .ditem{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line2)}
+  .ditem:first-of-type{border-top:0}
+  .dchk{width:21px;height:21px;border-radius:50%;border:1.5px solid var(--line3);background:#fff;flex:none;display:grid;place-items:center;font-size:10.5px;font-weight:900;color:#fff;line-height:1}
+  .dchk.on{background:var(--green);border-color:var(--green)}
+  .dchk.ghost{border-style:dashed;color:var(--faint);font-size:9px}
+  .dchk.due{width:auto;min-width:34px;border-radius:5px;padding:0 4px;background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep);font-size:7.5px;font-weight:800;height:21px}
+  .dmain{flex:1;min-width:0;text-align:left}
+  .dmain .dn{display:block;font-size:10px;font-weight:700;color:var(--ink2);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dmain .ds{display:flex;align-items:center;gap:4px;margin-top:2.5px;flex-wrap:wrap}
+  .ditem .da{flex:none;font-size:10px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ditem .da small{font-size:8px;color:var(--faint);font-weight:700;margin-left:1px}
+  .dnote{font-size:7.5px;font-weight:700;color:var(--faint);padding:5px 0 0;line-height:1.4}
+  .dhint{display:block;font-size:8px;font-weight:600;color:var(--faint);margin:-6px 0 8px;line-height:1.4}
+
   .total{background:#0F172A;border-radius:var(--r);padding:15px 16px 14px;color:#F8FAFC;margin-top:9px}
   .total .tl{font-size:9.5px;font-weight:700;color:#94A3B8;letter-spacing:0.01em;display:flex;align-items:center;gap:5px}
   .total .tv{font-size:27px;font-weight:800;letter-spacing:-0.055em;margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -891,6 +946,7 @@
       ],
       ledger: {
         accounts: { husband:0, me:0, debt:0 },
+        debts: [],
         assets: { stock:0, pension:0 },
         month: (function(){ var n = new Date(); return n.getFullYear() + '-' + pad(n.getMonth()+1); })(),
         months: (function(){
@@ -1051,6 +1107,28 @@
         if(typeof m[w].saving !== 'number') m[w].saving = Number(m[w].saving) || 0;
       });
       if(typeof m.living !== 'number') m.living = 0;
+    });
+    normalizeDebts(L);
+  }
+
+  /* v13: 빚(부채) 항목 — 달과 상관없이 이어지는 목록. paid[YYYY-MM]에 달마다 반영한 금액을 적어 둠 */
+  function normalizeDebts(L){
+    if(!L || !L.debts || !Array.isArray(L.debts)) L.debts = [];
+    L.debts = L.debts.filter(function(d){ return d && typeof d === 'object'; }).map(function(d){
+      d.id = d.id || uid('db');
+      d.who = d.who === 'me' ? 'me' : 'husband';
+      d.name = String(d.name == null ? '' : d.name).trim().slice(0, 40);
+      if(!d.name) d.name = '빚';
+      d.mode = d.mode === 'bullet' ? 'bullet' : 'monthly';
+      d.principal = Math.max(0, Number(d.principal) || 0);
+      d.monthly = Math.max(0, Number(d.monthly) || 0);
+      if(typeof d.due !== 'string' || !/^\d{4}-\d{2}$/.test(d.due)) d.due = '';
+      if(!d.paid || typeof d.paid !== 'object') d.paid = {};
+      Object.keys(d.paid).forEach(function(k){
+        var v = Number(d.paid[k]) || 0;
+        if(v > 0 && /^\d{4}-\d{2}$/.test(k)) d.paid[k] = v; else delete d.paid[k];
+      });
+      return d;
     });
   }
 
@@ -1541,16 +1619,83 @@
     Object.keys(S.ledger.months || {}).forEach(function(k){ if(k <= limit) t += monthSaving(k, 'husband') + monthSaving(k, 'me'); });
     return t + legacySavingTotal();
   }
+  /* ---------- v13 빚(부채) 계산 ---------- */
+  function debtArr(){ return (S.ledger && Array.isArray(S.ledger.debts)) ? S.ledger.debts : []; }
+  function findDebt(id){ return debtArr().filter(function(d){ return d.id === id; })[0]; }
+  /* 예전 버전의 '남은 빚' 한 칸 금액 — 항목으로 옮기면 0이 돼요 */
+  function legacyDebt(){ var a = S.ledger && S.ledger.accounts; return Math.max(0, Number(a && a.debt) || 0); }
+  function debtRemaining(){ return debtArr().reduce(function(a,d){ return a + (Number(d.principal) || 0); }, 0) + legacyDebt(); }
+  function debtOwned(who){
+    return debtArr().reduce(function(a,d){ return a + (d.who === who ? (Number(d.principal) || 0) : 0); }, 0);
+  }
+  function debtPayRecorded(d, key){ return Math.max(0, Number(d && d.paid && d.paid[key]) || 0); }
+  /* 그 달에 실제로 반영한 금액이 있으면 그 금액, 이번 달·앞으로는 계획 상환액, 지나간 달은 0 */
+  function debtPlannedFor(d, key){
+    var rec = debtPayRecorded(d, key);
+    if(rec > 0) return rec;                 /* 그 달에 이미 반영한 금액 */
+    if(key < monthKeyOf()) return 0;        /* 지나간 달은 기록된 금액만 */
+    if((Number(d.principal) || 0) <= 0) return 0;
+    return Math.max(0, Number(d.monthly) || 0);
+  }
+  function debtMonthPlan(key){
+    key = key || (S.ledger.month || monthKeyOf());
+    var h = 0, m = 0;
+    debtArr().forEach(function(d){
+      var v = debtPlannedFor(d, key);
+      if(v <= 0) return;
+      if(d.who === 'me') m += v; else h += v;
+    });
+    return { h:h, m:m, total:h + m };
+  }
+  /* 배지용 짧은 금액 — 250000 → 25만, 20500000 → 2,050만 */
+  function wonShort(n){
+    n = Math.round(Math.abs(Number(n) || 0));
+    if(!n) return '0';
+    if(n >= 100000000){
+      var e = Math.round(n / 100000000 * 10) / 10;
+      return String(e).replace(/\.0$/, '') + '억';
+    }
+    if(n >= 10000) return fmtN(Math.round(n / 10000)) + '만';
+    return fmtN(n);
+  }
+  function dueShort(key){
+    if(!key) return '';
+    return String(key).slice(2,4) + '.' + String(key).slice(5,7);
+  }
+  function debtDueLeft(d){
+    if(!d.due) return null;
+    var c = monthKeyOf(), p = d.due.split('-');
+    return (Number(p[0]) - Number(c.slice(0,4))) * 12 + (Number(p[1]) - Number(c.slice(5,7)));
+  }
+  function debtMethodTag(d){
+    if((Number(d.principal) || 0) <= 0) return '<span class="dtag done">상환 완료</span>';
+    if(d.mode === 'bullet'){
+      return '<span class="dtag bullet">' + (d.due ? dueShort(d.due) + ' ' : '') + '만기일시상환</span>';
+    }
+    return '<span class="dtag monthly">' + ((Number(d.monthly) || 0) > 0 ? '월 ' + wonShort(d.monthly) + '원 상환' : '월 상환·금액 미정') + '</span>';
+  }
+  function debtStatusText(d, key){
+    if((Number(d.principal) || 0) <= 0) return '';
+    if(d.mode === 'bullet'){
+      var left = debtDueLeft(d);
+      if(left === null) return '만기 미정';
+      if(left > 0) return '만기까지 ' + left + '개월';
+      if(left === 0) return '이번 달 만기';
+      return '만기 ' + (-left) + '개월 지남';
+    }
+    return debtPayRecorded(d, key) > 0 ? '이번 달 반영' : '';
+  }
   function assetCalc(){
     var acc = S.ledger.accounts || { husband:0, me:0, debt:0 };
     var A = S.ledger.assets || { stock:0, pension:0 };
     var saving = savingTotal();
     var cash = (acc.husband || 0) + (acc.me || 0);
+    var debt = debtRemaining();
     var total = cash + saving + (Number(A.stock) || 0) + (Number(A.pension) || 0);
     return {
       cash: cash, saving: saving,
       stock: Number(A.stock) || 0, pension: Number(A.pension) || 0,
-      debt: acc.debt || 0, total: total, net: total - (acc.debt || 0)
+      debt: debt, total: total, net: total - debt
     };
   }
 
@@ -1564,14 +1709,16 @@
     var fixed = hf + mf;
     var vary = hx + mx + (m.living || 0);
     var save = hS + mS + legacySavingOfMonth(key);
+    var dp = debtMonthPlan(key);
     return {
       hf:hf, hx:hx, mf:mf, mx:mx, living: m.living || 0,
       hS:hS, mS:mS,
+      hDebt:dp.h, mDebt:dp.m, debt:dp.total,
       income:income, fixed:fixed, vary:vary, save:save,
-      hLeft: (h.salary || 0) - hf - (m.living || 0) - hS - hx,
-      mLeft: (w.salary || 0) + (w.allowance || 0) - mf - mS - mx,
-      left: income - fixed - vary - save,
-      spend: fixed + vary
+      hLeft: (h.salary || 0) - hf - (m.living || 0) - hS - hx - dp.h,
+      mLeft: (w.salary || 0) + (w.allowance || 0) - mf - mS - mx - dp.m,
+      left: income - fixed - vary - save - dp.total,
+      spend: fixed + vary + dp.total
     };
   }
 
@@ -3467,7 +3614,7 @@
     html += '</div>';
 
     html += '<div class="total" style="margin-top:0"><div class="tl">💑 ' + monthLabel(key) + ' 남은 돈</div><div class="tv">' + (c.left < 0 ? '-' : '') + fmtN(Math.abs(c.left)) + '<small>원</small></div>';
-    html += '<div class="trow"><span>수입 <b>' + fmtN(c.income) + '</b></span><span>고정 <b>' + fmtN(c.fixed) + '</b></span><span>변동 <b>' + fmtN(c.vary) + '</b></span><span>적금 <b>' + fmtN(savM) + '</b></span></div></div>';
+    html += '<div class="trow"><span>수입 <b>' + fmtN(c.income) + '</b></span><span>고정 <b>' + fmtN(c.fixed) + '</b></span><span>변동 <b>' + fmtN(c.vary) + '</b></span><span>적금 <b>' + fmtN(savM) + '</b></span>' + (c.debt ? '<span>빚 상환 <b>' + fmtN(c.debt) + '</b></span>' : '') + '</div></div>';
 
     html += '<div class="copybar">';
     if(tpl){
@@ -3492,14 +3639,14 @@
     html += '</div>';
     html += '<p class="hint">적금은 <b>신랑 계산 · 나 계산</b> 카드에 넣은 이번 달 납입액이 자동으로 합산돼요. 주식·연금은 줄을 눌러 지금 금액을 넣으면 총자산·순자산에 함께 잡혀요.</p>';
 
-    html += '<div class="sec"><h3>🏦 우리집 통장 · 빚</h3><span class="sm">금액을 눌러 수정</span></div>';
+    html += '<div class="sec"><h3>🏦 우리집 통장 · 📉 빚</h3><span class="sm">금액을 눌러 수정</span></div>';
     html += '<div class="acc">';
     html += acctBox('husband','신랑 통장', a.husband, '🚹');
     html += acctBox('me','내 통장', a.me, '🚺');
-    html += acctBox('debt','남은 빚', a.debt, '📉');
-    html += '<div class="abox"><span class="al">📊 순자산</span><span class="av' + (net < 0 ? ' neg' : '') + '">' + (net < 0 ? '-' : '') + fmtN(Math.abs(net)) + '<small>원</small></span><em>통장 + 적금 + 주식 + 연금 − 빚</em></div>';
+    html += debtCardHTML(key);
+    html += '<div class="abox" style="grid-column:1 / -1"><span class="al">📊 순자산</span><span class="av' + (net < 0 ? ' neg' : '') + '">' + (net < 0 ? '-' : '') + fmtN(Math.abs(net)) + '<small>원</small></span><em>통장 + 적금 + 주식 + 연금 − 빚</em></div>';
     html += '</div>';
-    html += '<p class="hint">승준이는 우리 둘을 같이 부르는 이름이라, 가계부에서는 헷갈리지 않게 <b>신랑</b> / <b>나</b>로 나눠 계산해요.</p>';
+    html += '<p class="hint">빚은 <b>아래 신랑 · 나 카드의 빚(부채)</b>에 항목을 넣으면 이 카드와 순자산에 자동으로 합쳐져요. <b>월 상환</b>은 매달 갚는 빚, <b>만기일시상환</b>은 만기 달에 한 번에 갚는 빚이에요.</p>';
 
     html += '<div class="sec"><h3>👨 신랑 계산</h3><span class="sm">월급 − 고정 − 생활비 − 적금 − 변동</span></div>';
     html += '<div class="lcard">';
@@ -3514,6 +3661,7 @@
     html += '</div>';
     html += '<div class="lrow"><span class="ln">생활비 입금 <span class="notebadge">🍚 식비 전액 · 세부 기입 없음</span></span><span class="lv minus">' + mwon(c.living) + '</span><button class="edit" data-act="edit-living">수정</button></div>';
     html += '<div class="lrow"><span class="ln">적금 <span class="notebadge">🏦 매달 납입</span></span><span class="lv minus">' + mwon(c.hS) + '</span><button class="edit" data-act="edit-saving" data-who="husband">수정</button></div>';
+    html += debtBlockHTML('husband', key);
     html += '<div class="lrow"><span class="ln">변동지출</span><span class="lv minus">' + mwon(c.hx) + '</span></div>';
     html += '<div class="xbox">';
     if(h.extra.length){
@@ -3541,6 +3689,7 @@
     html += '<button class="fadd" data-act="add-fixed" data-who="me">+ 고정지출 추가</button>';
     html += '</div>';
     html += '<div class="lrow"><span class="ln">적금 <span class="notebadge">🏦 매달 납입</span></span><span class="lv minus">' + mwon(c.mS) + '</span><button class="edit" data-act="edit-saving" data-who="me">수정</button></div>';
+    html += debtBlockHTML('me', key);
     html += '<div class="lrow"><span class="ln">변동지출</span><span class="lv minus">' + mwon(c.mx) + '</span></div>';
     html += '<div class="xbox">';
     if(m.extra.length){
@@ -3554,7 +3703,7 @@
     html += '</div>';
     html += '<div class="lres"><span>내 남은 돈</span><b class="' + (c.mLeft < 0 ? 'minus' : '') + '">' + fmtN(c.mLeft) + '원</b></div>';
     html += '</div>';
-    html += '<p class="hint">생활비는 온전한 식비라서 세부 내역 없이 신랑 쪽에서 통째로 빼요. 그 외 지출은 각자 카드의 변동지출에 넣으면 남은 돈과 합계에 바로 반영돼요.</p>';
+    html += '<p class="hint">생활비는 온전한 식비라서 세부 내역 없이 신랑 쪽에서 통째로 빼요. 그 외 지출은 각자 카드의 변동지출에 넣으면 남은 돈과 합계에 바로 반영돼요. <b>빚 상환액</b>도 그 달 남은 돈에서 함께 빠져요.</p>';
 
     /* 월별 · 누적 요약 */
     var keys = Object.keys(S.ledger.months || {}).sort().reverse();
@@ -3585,7 +3734,7 @@
     html += '</tbody></table>';
     html += '<div class="cmp"><span>🏦 적금 누적 자산</span><b>' + fmtN(savAll) + '원</b></div>';
     html += '</div>';
-    html += '<p class="hint">‹ › 로 달을 넘기면 그 달 내역이 따로 저장돼요. 새 달은 <b>바로 전월의 고정지출·월급·적금</b>을 그대로 이어받아 시작하고, 그 달에서 고친 값은 그 달에만 남아요.</p>';
+    html += '<p class="hint">‹ › 로 달을 넘기면 그 달 내역이 따로 저장돼요. 새 달은 <b>바로 전월의 고정지출·월급·적금</b>을 그대로 이어받아 시작하고, 그 달에서 고친 값은 그 달에만 남아요. <b>빚 항목·잔여 원금은 달을 넘겨도 그대로 이어져요.</b> 지출에는 그 달 빚 상환액도 함께 잡혀요.</p>';
 
     document.getElementById('v-ledger').innerHTML = html;
   }
@@ -3594,12 +3743,89 @@
     return '<button class="abox" data-acct="' + key + '"><span class="al">' + emoji + ' ' + label + '</span><span class="av">' + fmtN(val) + '<small>원</small></span><em>눌러서 수정</em></button>';
   }
 
+  /* ---------- v13 빚(부채) 카드 ---------- */
+  function debtCardHTML(key){
+    key = key || (S.ledger.month || monthKeyOf());
+    var items = debtArr().slice().sort(function(a,b){ return a.who === b.who ? 0 : (a.who === 'husband' ? -1 : 1); });
+    var hT = debtOwned('husband'), mT = debtOwned('me');
+    var legacy = legacyDebt();
+    var total = hT + mT + legacy;
+    var plan = debtMonthPlan(key);
+    var h = '<div class="debtcard">';
+    h += '<div class="dchead"><div class="dcl"><span class="dl">📉 빚 (총 부채)</span><span class="dv' + (total ? '' : ' zero') + '">' + fmtN(total) + '<small>원</small></span></div>';
+    h += '<div class="dsum"><span>신랑<b>' + fmtN(hT) + '</b></span><span>나<b>' + fmtN(mT) + '</b></span></div></div>';
+    if(items.length || legacy){
+      h += '<div class="dlist">';
+      items.forEach(function(d){
+        var st = debtStatusText(d, key);
+        h += '<button class="drow" data-act="edit-debt" data-id="' + d.id + '">' +
+          '<span class="dm"><span class="dt">' +
+            '<span class="who ' + (d.who === 'me' ? 'm' : 'h') + '">' + (d.who === 'me' ? '나' : '신랑') + '</span>' +
+            '<span class="dn">' + esc(d.name) + '</span>' +
+            '<span class="da">' + fmtN(d.principal) + '<small>원</small></span>' +
+          '</span><span class="ds">' + debtMethodTag(d) + (st ? '<span class="dq">' + st + '</span>' : '') + '</span></span>' +
+        '</button>';
+      });
+      h += '</div>';
+      if(legacy){
+        h += '<div class="dlegacy"><span>📌 예전에 넣은 <b>남은 빚 ' + fmtN(legacy) + '원</b>도 총 부채에 함께 잡혀 있어요</span><button data-act="debt-legacy">항목으로 옮기기</button></div>';
+      }
+    }else{
+      h += '<div class="dempty">아직 빚 항목이 없어요.<br>아래 <b>신랑 · 나</b> 카드의 <b>+ 빚 추가</b>로 넣으면 여기에 자동으로 합쳐져요.</div>';
+    }
+    var planLabel = (key === monthKeyOf()) ? '이번 달 상환 예정' : dueShort(key) + ' 상환 예정';
+    var paidCnt = items.filter(function(d){ return debtPayRecorded(d, key) > 0; }).length;
+    h += '<div class="dfoot"><span>' + planLabel + '</span><span><b>' + fmtN(plan.total) + '원</b>' + (paidCnt ? '<em>' + paidCnt + '건 반영</em>' : '') + '</span></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function debtBlockHTML(who, key){
+    key = key || (S.ledger.month || monthKeyOf());
+    var list = debtArr().filter(function(d){ return d.who === who; });
+    var plan = list.reduce(function(a,d){ return a + debtPlannedFor(d, key); }, 0);
+    var h = '<div class="dblock">';
+    var mp = (key === monthKeyOf()) ? '이번 달 ' : Number(key.slice(5,7)) + '월 ';
+    h += '<div class="dbhead"><span class="dl">📉 빚(부채)' + (list.length ? ' · ' + list.length + '건' : '') + '</span>';
+    h += '<span class="dp' + (plan ? '' : ' none') + '">' + (plan ? mp + fmtN(plan) + '원 상환' : mp + '상환 없음') + '</span></div>';
+    list.forEach(function(d){
+      var paid = debtPayRecorded(d, key);
+      var done = (Number(d.principal) || 0) <= 0;
+      var chk;
+      if(d.mode === 'bullet'){
+        var left = debtDueLeft(d);
+        if(done) chk = '<span class="dchk ghost">✓</span>';
+        else if(left !== null && left <= 0) chk = '<button class="dchk due" data-act="debt-mature" data-id="' + d.id + '">만기</button>';
+        else chk = '<span class="dchk ghost">🗓</span>';
+      }else if(done){
+        chk = '<span class="dchk ghost">✓</span>';
+      }else{
+        chk = '<button class="dchk' + (paid > 0 ? ' on' : '') + '" data-act="debt-pay" data-id="' + d.id + '" aria-label="이번 달 상환 반영">' + (paid > 0 ? '✓' : '') + '</button>';
+      }
+      var st = debtStatusText(d, key);
+      h += '<div class="ditem">' + chk +
+        '<button class="dmain" data-act="edit-debt" data-id="' + d.id + '">' +
+          '<span class="dn">' + esc(d.name) + '</span>' +
+          '<span class="ds">' + debtMethodTag(d) + (st ? '<span class="dq">' + st + '</span>' : '') + '</span>' +
+        '</button>' +
+        '<span class="da">' + fmtN(d.principal) + '<small>원</small></span>' +
+      '</div>';
+    });
+    if(!list.length) h += '<p class="dempty" style="padding:7px 0 2px">빚이 없으면 비워 두세요.</p>';
+    if(list.some(function(d){ return d.mode === 'monthly' && (Number(d.principal) || 0) > 0; })){
+      h += '<p class="dnote">○ 를 누르면 이번 달 상환액만큼 잔여 원금이 줄어요</p>';
+    }
+    h += '<button class="fadd" data-act="add-debt" data-who="' + who + '">+ 빚 추가</button>';
+    h += '</div>';
+    return h;
+  }
+
   /* ===================== 전체 ===================== */
   function renderAll(){
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v12</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v13</span></div>';
 
     h += '<div class="sec"><h3>👶 조복이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -3650,7 +3876,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v12 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v13 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -4201,6 +4427,12 @@
       return;
     }
 
+    if(act === 'add-debt'){ openDebtSheet(null, ds.who); return; }
+    if(act === 'edit-debt'){ openDebtSheet(ds.id, null); return; }
+    if(act === 'debt-pay'){ toggleDebtPay(ds.id); return; }
+    if(act === 'debt-mature'){ matureDebt(ds.id); return; }
+    if(act === 'debt-legacy'){ openLegacyDebtSheet(); return; }
+
     if(act === 'edit-saving'){
       var swho = ds.who === 'me' ? 'me' : 'husband';
       var mdS = monthData(S.ledger.month, true);
@@ -4312,6 +4544,171 @@
       toast('빈 상태로 돌아갔어요 · 이제 직접 기록해 주세요', 'good');
       return;
     }
+  }
+
+  /* ---------- v13 빚 항목 입력 시트 ---------- */
+  function openDebtSheet(id, who){
+    var d = id ? findDebt(id) : null;
+    var owner = d ? d.who : (who === 'me' ? 'me' : 'husband');
+    var mode = d ? d.mode : 'monthly';
+    var html = '';
+    html += '<label class="fl" for="dbName">항목명<input id="dbName" type="text" value="' + esc(d ? d.name : '') + '" placeholder="예: 자동차 할부 · 사업자 대출 · 사업 차량"></label>';
+    html += '<div class="fl">상환 방식<div class="fchips" style="grid-template-columns:1fr 1fr;margin:6px 0 0">' +
+      '<button type="button" class="fchip2' + (mode === 'monthly' ? ' on' : '') + '" data-chip="dbMode" data-val="monthly">📅 월 상환</button>' +
+      '<button type="button" class="fchip2' + (mode === 'bullet' ? ' on' : '') + '" data-chip="dbMode" data-val="bullet">🗓 만기일시상환</button>' +
+      '</div><input type="hidden" id="dbMode" value="' + mode + '"></div>';
+    html += '<label class="fl" for="dbPrincipal">잔여 원금 (원)<input id="dbPrincipal" type="number" inputmode="numeric" step="any" value="' + (d ? d.principal : '') + '" placeholder="예: 5000000"></label>';
+    html += '<div id="dbDueWrap" style="display:' + (mode === 'bullet' ? 'block' : 'none') + '">' +
+      '<label class="fl" for="dbDue">만기 예정 (년-월)<input id="dbDue" type="month" value="' + (d && d.due ? d.due : '') + '"></label>' +
+      '<span class="dhint">예: 2027-03 → 27.03 만기일시상환으로 표시돼요</span></div>';
+    html += '<label class="fl" for="dbMonthly"><span id="dbMonthlyLabel">' + (mode === 'bullet' ? '매달 내는 돈 (선택 · 이자 등)' : '이번 달 상환액 (원)') + '</span><input id="dbMonthly" type="number" inputmode="numeric" step="any" value="' + (d && d.monthly ? d.monthly : '') + '" placeholder="예: 300000"></label>';
+    html += '<div class="fprev" id="dbPrev"></div>';
+
+    openSheet({
+      title: d ? '빚 항목 수정' : '+ 빚 추가 · ' + (owner === 'me' ? '나' : '신랑'),
+      sub: d ? '' : '잔여 원금은 저절로 줄지 않아요. 이번 달 상환을 반영하면 그만큼 줄어요.',
+      html: html,
+      save: d ? '저장' : '추가',
+      danger: d ? {
+        label: '이 빚 항목 삭제',
+        onClick: function(){
+          if(!confirm(d.name + ' 빚 항목을 삭제할까요?')) return;
+          S.ledger.debts = debtArr().filter(function(x){ return x.id !== d.id; });
+          save(); renderLedger(); toast('빚 항목을 지웠어요');
+        }
+      } : null
+    });
+
+    function dbUpd(){
+      var mEl = document.getElementById('dbMode');
+      var md = mEl ? mEl.value : 'monthly';
+      var wrap = document.getElementById('dbDueWrap');
+      if(wrap) wrap.style.display = md === 'bullet' ? 'block' : 'none';
+      var lbl = document.getElementById('dbMonthlyLabel');
+      if(lbl) lbl.textContent = md === 'bullet' ? '매달 내는 돈 (선택 · 이자 등)' : '이번 달 상환액 (원)';
+      var box = document.getElementById('dbPrev');
+      if(!box) return;
+      var p = Math.max(0, parseNum((document.getElementById('dbPrincipal') || {}).value));
+      var mo = Math.max(0, parseNum((document.getElementById('dbMonthly') || {}).value));
+      var due = (document.getElementById('dbDue') || {}).value || '';
+      if(md === 'bullet'){
+        var dl = '';
+        if(/^\d{4}-\d{2}$/.test(due)){
+          var c = monthKeyOf(), pp = due.split('-');
+          var n = (Number(pp[0]) - Number(c.slice(0,4))) * 12 + (Number(pp[1]) - Number(c.slice(5,7)));
+          dl = n > 0 ? dueShort(due) + ' 만기 · ' + n + '개월 남음' : (n === 0 ? dueShort(due) + ' 이번 달 만기' : dueShort(due) + ' 만기가 ' + (-n) + '개월 지났어요');
+        }else{
+          dl = '만기일을 넣으면 만기까지 몇 개월인지 보여드려요';
+        }
+        box.innerHTML = '<b>' + dl + '</b><span>매달 ' + (mo ? won(mo) : '0원') + ' · 만기 때 잔여 ' + won(p) + '을 한 번에 갚는 빚이에요</span>';
+      }else{
+        var after = Math.max(0, p - mo);
+        box.innerHTML = '<b>이번 달 반영하면 잔여 → ' + won(after) + '</b><span>' + (mo ? '매달 ' + won(mo) + (mo > 0 && p > 0 ? ' · ' + Math.ceil(p / mo) + '개월이면 완납' : '') : '이번 달 상환액을 넣으면 자동으로 줄어요') + '</span>';
+      }
+    }
+    ['dbPrincipal','dbMonthly','dbDue','dbMode'].forEach(function(fid){
+      var el = document.getElementById(fid);
+      if(el){ el.addEventListener('input', dbUpd); el.addEventListener('change', dbUpd); }
+    });
+    dbUpd();
+
+    sheetSaveFn = function(){
+      var nm = String((document.getElementById('dbName') || {}).value || '').trim();
+      var md = (document.getElementById('dbMode') || {}).value || 'monthly';
+      var p = Math.max(0, parseNum((document.getElementById('dbPrincipal') || {}).value));
+      var mo = Math.max(0, parseNum((document.getElementById('dbMonthly') || {}).value));
+      var due = (document.getElementById('dbDue') || {}).value || '';
+      if(!nm){ toast('항목명을 넣어 주세요.', 'warn'); return false; }
+      if(p <= 0 && mo <= 0){ toast('잔여 원금이나 상환액 중 하나는 넣어 주세요.', 'warn'); return false; }
+      if(!/^\d{4}-\d{2}$/.test(due)) due = '';
+      if(d){
+        d.name = nm; d.mode = md; d.principal = p; d.monthly = mo;
+        d.due = md === 'bullet' ? due : '';
+        toast('빚 항목을 고쳤어요 · 총 부채 ' + won(debtRemaining()));
+      }else{
+        if(!Array.isArray(S.ledger.debts)) S.ledger.debts = [];
+        S.ledger.debts.push({ id: uid('db'), who: owner, name: nm, mode: md, principal: p, monthly: mo, due: md === 'bullet' ? due : '', paid: {} });
+        toast('💳 ' + (owner === 'me' ? '내' : '신랑') + ' 빚 추가 · 총 부채 ' + won(debtRemaining()), 'good');
+      }
+      save(); renderLedger(); closeSheet();
+    };
+  }
+
+  /* 이번 달 상환 반영 → 잔여 원금이 상환액만큼 줄어요 (다시 누르면 되돌림) */
+  function toggleDebtPay(id){
+    var d = findDebt(id);
+    if(!d) return;
+    var key = S.ledger.month || monthKeyOf();
+    if(d.mode === 'bullet'){ toast('만기일시상환은 만기 때 한 번에 갚아요.', 'warn'); return; }
+    var paid = debtPayRecorded(d, key);
+    if(paid > 0){
+      d.principal = (Number(d.principal) || 0) + paid;
+      delete d.paid[key];
+      save(); renderLedger();
+      toast('↩︎ ' + d.name + ' 이번 달 상환을 되돌렸어요 · 잔여 ' + won(d.principal));
+      return;
+    }
+    var amt = Number(d.monthly) || 0;
+    if(amt <= 0){ toast('이번 달 상환액을 먼저 넣어 주세요.', 'warn'); return; }
+    if((Number(d.principal) || 0) <= 0){ toast('이미 다 갚은 빚이에요.', 'warn'); return; }
+    var use = Math.min(amt, Number(d.principal) || 0);
+    if(!d.paid) d.paid = {};
+    d.paid[key] = use;
+    d.principal = Math.max(0, (Number(d.principal) || 0) - use);
+    save(); renderLedger();
+    toast('✅ ' + d.name + ' ' + won(use) + ' 갚음 · 잔여 ' + won(d.principal), 'good');
+  }
+
+  function matureDebt(id){
+    var d = findDebt(id);
+    if(!d) return;
+    var key = S.ledger.month || monthKeyOf();
+    var left = Number(d.principal) || 0;
+    if(left <= 0){ toast('이미 상환 완료했어요.'); return; }
+    if(!confirm(d.name + ' ' + won(left) + '을 만기 상환으로 처리할까요?\n잔여 원금이 0원이 돼요.')) return;
+    if(!d.paid) d.paid = {};
+    d.paid[key] = left;
+    d.principal = 0;
+    save(); renderLedger();
+    toast('🎉 ' + d.name + ' 만기 상환 완료 · 잔여 0원', 'good');
+  }
+
+  /* 예전 한 칸 '남은 빚'을 항목으로 옮기기 */
+  function openLegacyDebtSheet(){
+    var legacy = legacyDebt();
+    var html = '';
+    html += '<div class="fl">누구 빚인가요?<div class="fchips" style="grid-template-columns:1fr 1fr;margin:6px 0 0">' +
+      '<button type="button" class="fchip2 on" data-chip="dbWho" data-val="husband">👨 신랑</button>' +
+      '<button type="button" class="fchip2" data-chip="dbWho" data-val="me">👩 나</button>' +
+      '</div><input type="hidden" id="dbWho" value="husband"></div>';
+    html += '<label class="fl" for="dbLName">항목명<input id="dbLName" type="text" value="예전 남은 빚"></label>';
+    html += '<label class="fl" for="dbLPrincipal">잔여 원금 (원)<input id="dbLPrincipal" type="number" inputmode="numeric" step="any" value="' + legacy + '"></label>';
+    openSheet({
+      title: '예전 남은 빚 정리',
+      sub: '항목으로 옮기면 총 부채에 그대로 잡히고, 예전 한 칸 금액은 0원이 돼요.',
+      html: html,
+      save: '항목으로 옮기기',
+      danger: {
+        label: '그냥 지우기',
+        onClick: function(){
+          if(!confirm('예전 남은 빚 ' + won(legacy) + ' 기록을 지울까요?')) return;
+          S.ledger.accounts.debt = 0;
+          save(); renderLedger(); toast('예전 빚 기록을 지웠어요');
+        }
+      }
+    });
+    sheetSaveFn = function(){
+      var w = (document.getElementById('dbWho') || {}).value === 'me' ? 'me' : 'husband';
+      var nm = String((document.getElementById('dbLName') || {}).value || '').trim();
+      var p = Math.max(0, parseNum((document.getElementById('dbLPrincipal') || {}).value));
+      if(!nm) nm = '예전 남은 빚';
+      if(p <= 0){ toast('잔여 원금을 넣어 주세요.', 'warn'); return false; }
+      if(!Array.isArray(S.ledger.debts)) S.ledger.debts = [];
+      S.ledger.debts.push({ id: uid('db'), who: w, name: nm, mode: 'monthly', principal: p, monthly: 0, due: '', paid: {} });
+      S.ledger.accounts.debt = 0;
+      save(); renderLedger(); closeSheet();
+      toast('📌 ' + nm + '을 ' + (w === 'me' ? '내' : '신랑') + ' 빚 항목으로 옮겼어요', 'good');
+    };
   }
 
   function editAccount(key){
