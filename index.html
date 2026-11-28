@@ -641,14 +641,62 @@
   .tlgaprow .tlmid{width:14px;padding-top:0;justify-content:center}
   .tlgap{display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 5px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:8px;font-weight:800;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
 
-  /* clock */
-  .clkwrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 6px 4px}
-  .clkwrap svg{display:block;width:100%;height:auto}
-  .clkleg{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px 6px 8px}
-  .clkleg div{display:flex;align-items:center;gap:6px;background:var(--soft2);border:1px solid var(--line2);border-radius:8px;padding:6px 8px;min-width:0}
-  .clkleg i{width:8px;height:8px;border-radius:3px;flex:none}
-  .clkleg span{font-size:9px;font-weight:800;color:var(--ink2);white-space:nowrap}
-  .clkleg b{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  /* ---------- v14 시간 텀 ---------- */
+  .ivchips{display:flex;gap:4px;margin:0 0 10px}
+  .ivchips button{flex:1;min-width:0;height:31px;border-radius:9px;border:1px solid var(--line3);background:#fff;font-size:9.5px;font-weight:800;color:var(--ink2);white-space:nowrap;padding:0 1px;letter-spacing:-0.045em}
+  .ivchips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .ivc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:11px 11px 7px;margin-bottom:9px}
+  .ivc.feed{background:linear-gradient(180deg,#FFFCF6,#fff);border-color:#F6DDB6}
+  .ivc.sleep{background:linear-gradient(180deg,#F7F8FF,#fff);border-color:#DDE2FB}
+  .ivc.diaper{background:linear-gradient(180deg,#FDF8F2,#fff);border-color:#EADBC8}
+  .ivh{display:flex;align-items:center;gap:6px}
+  .ivh .ivic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;background:#fff;border:1px solid var(--line2);line-height:1}
+  .ivh b{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap}
+  .ivh em{font-style:normal;margin-left:auto;flex:none;font-size:9px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:20px;padding:0 6px;line-height:1.75;font-variant-numeric:tabular-nums}
+  .ivbig{display:flex;align-items:baseline;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .ivbig span{flex:none;font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-0.02em}
+  .ivbig b{font-size:24px;font-weight:900;letter-spacing:-0.055em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+  .ivc.feed .ivbig b{color:#B45309}
+  .ivc.sleep .ivbig b{color:#312E81}
+  .ivc.diaper .ivbig b{color:#8A5A34}
+  .ivmeta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .ivmeta span{font-size:9px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-radius:6px;padding:2px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ivduo{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+  .ivduo>div{background:#fff;border:1px solid var(--line2);border-radius:9px;padding:8px 8px 7px;min-width:0}
+  .ivduo span{display:block;font-size:8.5px;font-weight:800;color:var(--muted);letter-spacing:-0.03em;white-space:nowrap}
+  .ivduo b{display:block;margin-top:3px;font-size:15px;font-weight:900;letter-spacing:-0.05em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}
+  .ivduo>div.sl b{color:#312E81}
+  .ivduo>div.aw b{color:#4338CA}
+  .ivbars{display:flex;gap:3px;margin-top:9px;height:7px}
+  .ivbars i{display:block;border-radius:2px;min-width:6px;background:#E2E8F0}
+  .ivbars i.short{background:#F59E0B}
+  .ivbars i.ok{background:#34D399}
+  .ivbars i.long{background:#A5B4FC}
+  .ivpoo{margin-top:8px;font-size:9.5px;font-weight:800;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:7px;padding:4px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ivrows{margin-top:8px;border-top:1px solid var(--line2);padding-top:1px}
+  .ivrow{display:flex;align-items:center;gap:7px;padding:6px 0;border-top:1px dashed var(--line2)}
+  .ivrow:first-child{border-top:0}
+  .ivt{flex:none;width:42px;text-align:right;font-size:10.5px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}
+  .ivt i{display:block;font-style:normal;font-size:8px;font-weight:700;color:var(--faint)}
+  .ivmid{flex:none;width:8px;display:flex;align-items:center;justify-content:center;align-self:stretch}
+  .ivdot{width:8px;height:8px;border-radius:50%;flex:none;background:#CBD5E1}
+  .ivc.feed .ivdot{background:#F59E0B}
+  .ivc.sleep .ivdot{background:#6366F1}
+  .ivb{flex:1;min-width:0;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .ivb b{font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ivb s{text-decoration:none;flex:none;font-size:8.5px;font-weight:800;color:#4338CA;background:#EEF2FF;border:1px solid #DDD6FE;border-radius:5px;padding:0 5px;line-height:1.7;white-space:nowrap}
+  .ivb s.day{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
+  .ivg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;max-width:52%}
+  .ivgap{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:8px;font-size:9px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;border:1px solid;letter-spacing:-0.02em}
+  .ivgap.ok{color:#047857;background:#ECFDF5;border-color:#A7F3D0}
+  .ivgap.short{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
+  .ivgap.long{color:#4338CA;background:#EEF2FF;border-color:#DDD6FE}
+  .ivgap.none{color:#94A3B8;background:#F8FAFC;border-color:#EDF1F6}
+  .ivg small{font-size:7.5px;font-weight:700;color:var(--faint);white-space:nowrap}
+  .ivawakerow{display:flex;align-items:center;gap:6px;padding:4px 0 4px 50px}
+  .ivawakebadge{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 7px;border-radius:9px;background:#EEF2FF;border:1px dashed #C7D2FE;color:#4338CA;font-size:8.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ivempty{padding:14px 2px 12px;text-align:center;font-size:10.5px;color:var(--faint);font-weight:700}
+  .ivhint{font-size:9px;color:var(--faint);line-height:1.5;font-weight:600;margin:7px 0 3px;word-break:keep-all}
 
   /* stats */
   .seg{display:flex;gap:3px;background:var(--soft);border:1px solid var(--line2);border-radius:9px;padding:3px;margin-bottom:10px}
@@ -2669,7 +2717,7 @@
   }
 
   /* ===================== 조복이 탭 ===================== */
-  var jkView = 'log';   /* log | clock | stats */
+  var jkView = 'log';   /* log | interval | stats */
   var jkDate = todayISO();
   var jkPeriod = 'day'; /* day | week */
   var jkWeek = 0;       /* 0 = 이번 주, -1 = 지난 주 */
@@ -2688,10 +2736,10 @@
     var h = jkSummary();
     h += '<div class="jksub">' +
       '<button class="' + (jkView === 'log' ? 'on' : '') + '" data-jk="view" data-v="log">기록</button>' +
-      '<button class="' + (jkView === 'clock' ? 'on' : '') + '" data-jk="view" data-v="clock">일과표</button>' +
+      '<button class="' + (jkView === 'interval' ? 'on' : '') + '" data-jk="view" data-v="interval">시간 텀</button>' +
       '<button class="' + (jkView === 'stats' ? 'on' : '') + '" data-jk="view" data-v="stats">일·주 누적</button>' +
       '</div>';
-    if(jkView === 'clock') h += jkClock();
+    if(jkView === 'interval') h += jkInterval();
     else if(jkView === 'stats') h += jkStats();
     else h += jkLog();
     document.getElementById('v-jobok').innerHTML = h;
@@ -2804,102 +2852,222 @@
       '<div class="tlbody">' + body + '</div></button>';
   }
 
-  /* ---------- 일과표 (24시간 원형 시계) ---------- */
-  function polar(cx, cy, r, min){
-    var ang = (min / 1440) * Math.PI * 2 - Math.PI / 2;
-    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  /* ---------- v14 시간 텀 (분유 · 수면 · 기저귀 간격) ---------- */
+  var jkIv = 'all';   /* all | feed | sleep | diaper */
+
+  function ivMin(ms){ return Math.round(ms / 60000); }
+  function ivHM(ms){ return nowHM(new Date(ms)); }
+  function ivPrevISO(date){ return isoDate(addDays(parseDate(date), -1)); }
+  function ivSum(a){ return a.reduce(function(x, y){ return x + y; }, 0); }
+
+  /* 오름차순으로 정리한 기록 목록 */
+  function ivFeedList(date){
+    var out = [];
+    (logsOf(date).feed || []).forEach(function(e){
+      var t = new Date(entryTime(e)).getTime();
+      if(!isFinite(t) || !t) return;
+      out.push({ t: t, ml: entryMl(e) });
+    });
+    return out.sort(function(a, b){ return a.t - b.t; });
   }
-  function arcPath(cx, cy, r, a, b){
-    a = Math.max(0, Math.min(1440, a));
-    b = Math.max(0, Math.min(1440, b));
-    if(b - a < 0.6) b = Math.min(1440, a + 0.6);
-    if(b - a >= 1439){ b = a + 1439; }
-    if(b <= a) return '';
-    var p1 = polar(cx, cy, r, a), p2 = polar(cx, cy, r, b);
-    var large = (b - a) > 720 ? 1 : 0;
-    return 'M ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
-      ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
+  function ivSleepList(date){
+    var out = [];
+    var runSt = (date === todayISO() && S.sleepRun) ? new Date(S.sleepRun.t).getTime() : 0;
+    (logsOf(date).sleep || []).forEach(function(e){
+      if(!e || typeof e === 'string') return;
+      var st = new Date(e.t).getTime();
+      if(!isFinite(st) || !st) return;
+      var open = !e.e && runSt && Math.abs(st - runSt) < 60000;
+      var en = e.e ? new Date(e.e).getTime() : (open ? Date.now() : 0);
+      if(!isFinite(en) || en <= st){
+        if(!open && !e.e) return;              /* 끝난 시간이 없으면 건너뜀 */
+        en = st + 60000;
+      }
+      out.push({ st: st, en: en, kind: e.kind || '잠', open: !!open });
+    });
+    return out.sort(function(a, b){ return a.st - b.st; });
   }
-  function segMinutesOfDay(date, st, en){
-    var base = parseDate(date);
-    var d0 = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, 0, 0, 0).getTime();
-    var d1 = d0 + 86400000;
-    var a = new Date(st).getTime();
-    var b = en ? new Date(en).getTime() : Date.now();
-    if(!isFinite(a)) return [];
-    if(!isFinite(b) || b <= a) b = a + 60000;
-    var s = Math.max(a, d0), t = Math.min(b, d1);
-    if(t <= s) return [];
-    return [[(s - d0) / 60000, (t - d0) / 60000]];
+  function ivDiaperList(date){
+    var out = [];
+    (logsOf(date).diaper || []).forEach(function(e){
+      var t = new Date(entryTime(e)).getTime();
+      if(!isFinite(t) || !t) return;
+      out.push({ t: t, type: (e && e.type) || '소변' });
+    });
+    return out.sort(function(a, b){ return a.t - b.t; });
   }
 
-  function clockSVG(date){
-    var L = logsOf(date);
-    var svg = '<svg viewBox="0 0 300 300" role="img" aria-label="24시간 일과표">';
-    svg += '<circle cx="150" cy="150" r="104" fill="none" stroke="#EEF2F7" stroke-width="26"/>';
-    svg += '<circle cx="150" cy="150" r="84" fill="none" stroke="#F4F7FB" stroke-width="8"/>';
-    svg += '<circle cx="150" cy="150" r="70" fill="none" stroke="#F4F7FB" stroke-width="8"/>';
-    svg += '<circle cx="150" cy="150" r="56" fill="none" stroke="#F4F7FB" stroke-width="8"/>';
-    var h, a, lx, ly;
-    for(h = 0; h < 24; h++){
-      a = (h / 24) * Math.PI * 2 - Math.PI / 2;
-      svg += '<line x1="' + (150 + Math.cos(a)*113).toFixed(1) + '" y1="' + (150 + Math.sin(a)*113).toFixed(1) +
-        '" x2="' + (150 + Math.cos(a)*119).toFixed(1) + '" y2="' + (150 + Math.sin(a)*119).toFixed(1) +
-        '" stroke="#DFE5EE" stroke-width="1.4"/>';
+  /* 각 항목의 직전 간격(분) — 첫 항목은 전날 마지막 기록과의 간격 */
+  function ivGaps(list, prevT, key){
+    var out = [];
+    for(var i = 0; i < list.length; i++){
+      var base = i === 0 ? prevT : list[i - 1][key || 't'];
+      var g = base ? ivMin(list[i][key || 't'] - base) : null;
+      out.push(g != null && g > 0 ? g : null);
     }
-    for(h = 0; h < 24; h += 2){
-      a = (h / 24) * Math.PI * 2 - Math.PI / 2;
-      lx = 150 + Math.cos(a) * 131;
-      ly = 150 + Math.sin(a) * 131;
-      svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#94A3B8">' + (h < 10 ? '0' + h : h) + '</text>';
-    }
-    L.sleep.forEach(function(e){
-      segMinutesOfDay(date, e.t, e.e).forEach(function(seg){
-        svg += '<path d="' + arcPath(150, 150, 104, seg[0], seg[1]) + '" fill="none" stroke="#6366F1" stroke-width="26"/>';
-      });
-    });
-    if(date === todayISO() && S.sleepRun){
-      segMinutesOfDay(date, S.sleepRun.t, null).forEach(function(seg){
-        svg += '<path d="' + arcPath(150, 150, 104, seg[0], seg[1]) + '" fill="none" stroke="#818CF8" stroke-width="26" stroke-dasharray="4 3"/>';
-      });
-    }
-    L.feed.forEach(function(e){
-      var m = new Date(e.t).getHours() * 60 + new Date(e.t).getMinutes();
-      svg += '<path d="' + arcPath(150, 150, 84, m, m + 9) + '" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>';
-    });
-    L.diaper.forEach(function(e){
-      var m = new Date(e.t).getHours() * 60 + new Date(e.t).getMinutes();
-      svg += '<path d="' + arcPath(150, 150, 70, m, m + 7) + '" fill="none" stroke="#A1785A" stroke-width="8" stroke-linecap="round"/>';
-    });
-    L.bath.forEach(function(e){
-      var m = new Date(e.t).getHours() * 60 + new Date(e.t).getMinutes();
-      svg += '<path d="' + arcPath(150, 150, 56, m, m + 12) + '" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>';
-    });
-    if(date === todayISO()){
-      var n = new Date();
-      var nm = n.getHours() * 60 + n.getMinutes();
-      var p1 = polar(150, 150, 112, nm), p2 = polar(150, 150, 126, nm);
-      svg += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#EF4444" stroke-width="1.6" stroke-linecap="round"/>';
-    }
-    var a2 = babyAge(date);
-    svg += '<text x="150" y="140" text-anchor="middle" font-size="9.5" font-weight="800" fill="#94A3B8" letter-spacing="1">DAY</text>';
-    svg += '<text x="150" y="166" text-anchor="middle" font-size="24" font-weight="800" fill="#0F172A">D+' + a2.dday + '</text>';
-    svg += '<text x="150" y="184" text-anchor="middle" font-size="7.5" font-weight="700" fill="#C3CCD9">' + ageText(date) + '</text>';
-    svg += '</svg>';
-    return svg;
+    return out;
   }
 
-  function jkClock(){
-    var tot = jkTotals(jkDate);
+  function ivTone(min){
+    if(min == null) return 'none';
+    if(min < 120) return 'short';
+    if(min > 300) return 'long';
+    return 'ok';
+  }
+  function ivGapCell(min, note){
+    if(min == null){
+      return '<span class="ivg"><span class="ivgap none">' + esc(note || '—') + '</span></span>';
+    }
+    return '<span class="ivg"><span class="ivgap ' + ivTone(min) + '">+' + fmtDur(min) + '</span>' +
+      (note ? '<small>' + esc(note) + '</small>' : '') + '</span>';
+  }
+  function ivBars(gaps){
+    if(gaps.length < 2) return '';
+    return '<div class="ivbars">' + gaps.map(function(g){
+      return '<i class="' + ivTone(g) + '" style="flex:' + Math.max(2, Math.round(g / 10)) + '"></i>';
+    }).join('') + '</div>';
+  }
+  function ivChips(){
+    var defs = [['all', '전체'], ['feed', '🍼 분유'], ['sleep', '🌙 수면'], ['diaper', '🧷 기저귀']];
+    return '<div class="ivchips">' + defs.map(function(d){
+      return '<button class="' + (jkIv === d[0] ? 'on' : '') + '" data-jk="iv" data-v="' + d[0] + '">' + d[1] + '</button>';
+    }).join('') + '</div>';
+  }
+
+  /* 🍼 분유 텀 */
+  function ivFeedCard(date){
+    var list = ivFeedList(date);
+    var prev = ivFeedList(ivPrevISO(date));
+    var prevT = prev.length ? prev[prev.length - 1].t : 0;
+    var gaps = ivGaps(list, prevT, 't');
+    var good = gaps.filter(function(g){ return g != null; });
+    var avg = good.length ? Math.round(ivSum(good) / good.length) : null;
+    var totMl = 0;
+    list.forEach(function(f){ totMl += f.ml; });
+
+    var h = '<div class="ivc feed">';
+    h += '<div class="ivh"><span class="ivic">🍼</span><b>분유 텀</b><em>' + list.length + '회</em></div>';
+    if(!list.length){
+      return h + '<div class="ivempty">이 날은 분유 기록이 없어요.</div></div>';
+    }
+    h += '<div class="ivbig"><span>평균 텀</span><b>' + (avg != null ? fmtDur(avg) : '—') + '</b></div>';
+    h += '<div class="ivmeta"><span>총 ' + list.length + '회</span><span>' + fmtN(totMl) + 'ml</span>' +
+      '<span>1회 평균 ' + fmtN(Math.round(totMl / list.length)) + 'ml</span></div>';
+    h += ivBars(good);
+    h += '<div class="ivrows">';
+    list.forEach(function(f, k){
+      var note = '';
+      if(k === 0){
+        note = prevT ? '전날 ' + ivHM(prevT) : '';
+      }
+      h += '<div class="ivrow">' +
+        '<span class="ivt">' + ivHM(f.t) + '</span>' +
+        '<span class="ivmid"><i class="ivdot"></i></span>' +
+        '<span class="ivb"><b>' + fmtN(f.ml) + 'ml</b></span>' +
+        ivGapCell(gaps[k], k === 0 ? (note || '오늘 첫 수유') : '') +
+        '</div>';
+    });
+    h += '</div>';
+    h += '<p class="ivhint">주황은 2시간 미만 짧은 텀 · 초록은 2~5시간 · 보라는 5시간 넘는 긴 텀이에요.</p>';
+    return h + '</div>';
+  }
+
+  /* 🌙 수면 텀 */
+  function ivSleepCard(date){
+    var list = ivSleepList(date);
+    var h = '<div class="ivc sleep">';
+    h += '<div class="ivh"><span class="ivic">🌙</span><b>수면 텀</b><em>' + list.length + '번</em></div>';
+    if(!list.length){
+      return h + '<div class="ivempty">이 날은 수면 기록이 없어요.</div></div>';
+    }
+    var durSum = 0, nap = 0, night = 0;
+    list.forEach(function(s){
+      var d = ivMin(s.en - s.st);
+      durSum += d;
+      if(s.kind === '밤잠') night += d; else nap += d;
+    });
+    var avgSleep = Math.round(durSum / list.length);
+    var aw = [], i, g;
+    for(i = 1; i < list.length; i++){
+      g = ivMin(list[i].st - list[i - 1].en);
+      if(g > 0) aw.push(g);
+    }
+    var avgAw = aw.length ? Math.round(ivSum(aw) / aw.length) : null;
+
+    h += '<div class="ivduo">' +
+      '<div class="sl"><span>평균 수면</span><b>' + fmtDur(avgSleep) + '</b></div>' +
+      '<div class="aw"><span>평균 깨시</span><b>' + (avgAw != null ? fmtDur(avgAw) : '—') + '</b></div>' +
+      '</div>';
+    h += '<div class="ivmeta"><span>총 수면 ' + fmtDur(durSum) + '</span>' +
+      (nap ? '<span>낮잠 ' + fmtDur(nap) + '</span>' : '') +
+      (night ? '<span>밤잠 ' + fmtDur(night) + '</span>' : '') + '</div>';
+    h += '<div class="ivrows">';
+    list.forEach(function(s, k){
+      if(k > 0){
+        g = ivMin(s.st - list[k - 1].en);
+        if(g > 0) h += '<div class="ivawakerow"><span class="ivawakebadge">깨시 ' + fmtDur(g) + '</span></div>';
+      }
+      h += '<div class="ivrow">' +
+        '<span class="ivt">' + ivHM(s.st) + '<i>~' + (s.open ? '자는 중' : ivHM(s.en)) + '</i></span>' +
+        '<span class="ivmid"><i class="ivdot"></i></span>' +
+        '<span class="ivb"><b>' + fmtDur(ivMin(s.en - s.st)) + '</b><s' + (s.kind === '밤잠' ? ' class="day"' : '') + '>' + esc(s.kind) + '</s></span>' +
+        '</div>';
+    });
+    h += '</div>';
+    h += '<p class="ivhint">잠과 잠 사이 보라 배지가 깨어 있던 시간(깨시)이에요. 깨시가 짧을수록 잠이 이어진 날이에요.</p>';
+    return h + '</div>';
+  }
+
+  /* 🧷 기저귀 텀 */
+  function ivDiaperCard(date){
+    var list = ivDiaperList(date);
+    var prev = ivDiaperList(ivPrevISO(date));
+    var prevT = prev.length ? prev[prev.length - 1].t : 0;
+    var gaps = ivGaps(list, prevT, 't');
+    var good = gaps.filter(function(g){ return g != null; });
+    var avg = good.length ? Math.round(ivSum(good) / good.length) : null;
+    var pee = 0, poo = 0, both = 0, lastPoo = null;
+    list.forEach(function(d){
+      if(d.type === '대변'){ poo++; lastPoo = d; }
+      else if(d.type === '혼합'){ both++; lastPoo = d; }
+      else pee++;
+    });
+
+    var h = '<div class="ivc diaper">';
+    h += '<div class="ivh"><span class="ivic">🧷</span><b>기저귀 텀</b><em>' + list.length + '회</em></div>';
+    if(!list.length){
+      return h + '<div class="ivempty">이 날은 기저귀 기록이 없어요.</div></div>';
+    }
+    h += '<div class="ivbig"><span>평균 텀</span><b>' + (avg != null ? fmtDur(avg) : '—') + '</b></div>';
+    h += '<div class="ivmeta"><span>총 ' + list.length + '회</span><span>소변 ' + pee + '</span><span>대변 ' + poo + '</span>' +
+      (both ? '<span>둘다 ' + both + '</span>' : '') + '</div>';
+    h += ivBars(good);
+    h += '<div class="ivpoo">' + (lastPoo
+      ? '💩 마지막 대변 ' + ivHM(lastPoo.t) + (date === todayISO() ? ' · ' + minsAgo(lastPoo.t) : ' · ' + esc(lastPoo.type))
+      : '💩 이 날은 대변 기록이 없어요') + '</div>';
+    h += '<div class="ivrows">';
+    list.forEach(function(d, k){
+      h += '<div class="ivrow">' +
+        '<span class="ivt">' + ivHM(d.t) + '</span>' +
+        '<span class="ivmid"><i class="ivdot" style="background:' + diaColor(d.type) + '"></i></span>' +
+        '<span class="ivb"><b>' + esc(d.type) + '</b></span>' +
+        ivGapCell(gaps[k], k === 0 ? (prevT ? '전날 ' + ivHM(prevT) : '오늘 첫 기록') : '') +
+        '</div>';
+    });
+    h += '</div>';
+    h += '<p class="ivhint">주황은 2시간 미만 짧은 텀 · 초록은 2~5시간 · 보라는 5시간 넘는 긴 텀이에요.</p>';
+    return h + '</div>';
+  }
+
+  function jkInterval(){
     var h = dayNav();
-    h += '<div class="clkwrap">' + clockSVG(jkDate);
-    h += '<div class="clkleg">';
-    h += '<div><i style="background:#6366F1"></i><span>수면</span><b>' + (tot.sleep ? fmtDur(tot.sleep) : '—') + '</b></div>';
-    h += '<div><i style="background:#F59E0B"></i><span>분유</span><b>' + tot.feed + '회</b></div>';
-    h += '<div><i style="background:#A1785A"></i><span>기저귀</span><b>' + tot.diaper + '회</b></div>';
-    h += '<div><i style="background:#38BDF8"></i><span>목욕</span><b>' + tot.bath + '회</b></div>';
-    h += '</div></div>';
-    h += '<p class="hint">바깥 원이 수면(인디고), 안쪽 세 줄이 분유(앰버) · 기저귀(부라운) · 목욕(스카이)이에요. 0시가 위, 시계방향으로 하루가 흘러요.</p>';
+    h += ivChips();
+    if(jkIv === 'all' || jkIv === 'feed') h += ivFeedCard(jkDate);
+    if(jkIv === 'all' || jkIv === 'sleep') h += ivSleepCard(jkDate);
+    if(jkIv === 'all' || jkIv === 'diaper') h += ivDiaperCard(jkDate);
+    if(jkIv === 'all'){
+      h += '<p class="hint">배지 숫자는 직전 기록과의 간격이에요. 하루 첫 기록은 전날 마지막 기록과의 텀으로 계산하고, 없으면 ‘오늘 첫 수유/기록’으로 보여드려요.</p>';
+    }
     return h;
   }
 
@@ -3395,6 +3563,7 @@
     if(act === 'day'){ jkDate = ds.date; renderJobok(); return; }
     if(act === 'today'){ jkDate = todayISO(); renderJobok(); return; }
     if(act === 'open'){ openJKEntry(ds.kind, ds.date, ds.id); return; }
+    if(act === 'iv'){ jkIv = ds.v; renderJobok(); return; }
     if(act === 'period'){ jkPeriod = ds.p; renderJobok(); return; }
     if(act === 'week'){ jkWeek = Number(ds.n); renderJobok(); return; }
     if(act === 'sleep-manual'){ openSleepManual(jkDate); return; }
@@ -3825,7 +3994,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v13</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v14</span></div>';
 
     h += '<div class="sec"><h3>👶 조복이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -3876,7 +4045,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v13 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v14 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
