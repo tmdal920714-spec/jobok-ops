@@ -525,12 +525,21 @@
   .jkbtn b{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;white-space:nowrap}
   .jkbtn span{font-size:8.5px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .jkbtn.sleeping span{color:var(--accent-deep)}
-  .jklast{display:grid;grid-template-columns:repeat(3,1fr);margin-top:9px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
-  .jklast div{padding:8px 5px 7px;text-align:center;border-left:1px solid var(--line2);min-width:0}
-  .jklast div:first-child{border-left:0}
-  .jklast .l{font-size:8.5px;font-weight:700;color:var(--muted);white-space:nowrap}
-  .jklast .v{font-size:11.5px;font-weight:800;color:var(--ink);margin-top:2px;letter-spacing:-0.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .jklast .s{font-size:8.5px;font-weight:700;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* ---------- v12 마지막 시간 크게·선명하게 ---------- */
+  .jklast{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;background:transparent;border:0;border-radius:0;overflow:visible}
+  .jklast>div{padding:9px 3px 8px;text-align:center;min-width:0;border-radius:12px;border:1.5px solid #E2E8F0;background:#fff}
+  .jklast>div.jl-diaper{background:#FEF3C7;border-color:#F59E0B;box-shadow:0 1px 3px rgba(146,64,14,.16)}
+  .jklast>div.jl-feed{background:#FFEDD5;border-color:#FB923C;box-shadow:0 1px 3px rgba(194,65,12,.16)}
+  .jklast>div.jl-sleep{background:#E0E7FF;border-color:#818CF8;box-shadow:0 1px 3px rgba(55,48,163,.16)}
+  .jklast .l{font-size:10px;font-weight:800;color:#475569;white-space:nowrap;letter-spacing:-0.03em}
+  .jklast>div.jl-diaper .l{color:#92400E}
+  .jklast>div.jl-feed .l{color:#9A3412}
+  .jklast>div.jl-sleep .l{color:#3730A3}
+  .jklast .v{font-size:clamp(17px,4.7vw,21px);line-height:1.14;font-weight:900;margin-top:3px;letter-spacing:-0.04em;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+  .jklast>div.jl-diaper .v{color:#9A3412}
+  .jklast>div.jl-feed .v{color:#C2410C}
+  .jklast>div.jl-sleep .v{color:#3730A3}
+  .jklast .s{font-size:10px;font-weight:700;color:#475569;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .jksub{display:flex;gap:3px;background:var(--soft);border:1px solid var(--line2);border-radius:11px;padding:3px;margin:13px 0 10px}
   .jksub button{flex:1;height:31px;border-radius:8px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-0.02em;white-space:nowrap}
   .jksub button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.09)}
@@ -1840,9 +1849,9 @@
     var lf = lastRec('feed'), ld = lastRec('diaper'), ls = lastRec('sleep');
     var run = S.sleepRun;
     var h = '<div class="jklast">';
-    h += '<div><div class="l">마지막 수유</div><div class="v">' + (lf ? minsAgo(lf.t) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
-    h += '<div><div class="l">마지막 기저귀</div><div class="v">' + (ld ? minsAgo(ld.t) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
-    h += '<div><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? minsAgo(endOfRec(ls.e)) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
+    h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? minsAgo(lf.t) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
+    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? minsAgo(ld.t) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
+    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? minsAgo(endOfRec(ls.e)) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
     h += '</div>';
     return h;
   }
@@ -2540,9 +2549,9 @@
     h += '<button class="jkbtn bath" data-jk="add" data-kind="bath"><span class="ic">🛁</span><b>목욕</b><span>' + (tot.bath ? tot.bath + '회' : '기록') + '</span></button>';
     h += '</div>';
     h += '<div class="jklast">';
-    h += '<div><div class="l">마지막 기저귀</div><div class="v">' + (ld ? minsAgo(ld.t) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
-    h += '<div><div class="l">마지막 수유</div><div class="v">' + (lf ? minsAgo(lf.t) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
-    h += '<div><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? minsAgo(endOfRec(ls.e)) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
+    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? minsAgo(ld.t) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
+    h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? minsAgo(lf.t) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
+    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? minsAgo(endOfRec(ls.e)) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
     h += '</div>';
     h += sleepBar();
     h += '<button class="hintlink" data-jk="sleep-manual">잊고 못 눌렀어요 · 수면 직접 입력 (시작~종료)</button>';
@@ -3574,7 +3583,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v11</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v12</span></div>';
 
     h += '<div class="sec"><h3>👶 조복이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -3625,7 +3634,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v11 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v12 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
