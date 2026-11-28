@@ -470,6 +470,7 @@
   .ledtbl td{font-size:9px;padding:6px 2px}
   .ledtbl th{font-size:7.5px}
   .ledtbl td.minus{color:var(--red)}
+  .stbl td b.minus{color:var(--red)}
 
   /* ---------- time quick chips ---------- */
   .tchips{display:flex;gap:5px;flex-wrap:wrap;margin:-3px 0 10px}
@@ -958,6 +959,16 @@
     });
     return out;
   }
+  function avgFeed7(){
+    var tot = 0, cnt = 0, i, d, t;
+    for(i = 1; i <= 7; i++){
+      d = isoDate(addDays(new Date(), -i));
+      t = jkTotals(d);
+      if(t.ml > 0){ tot += t.ml; cnt++; }
+    }
+    return cnt ? Math.round(tot / cnt) : 0;
+  }
+
   function lastRec(kind){
     var best = null;
     allRecs(kind).forEach(function(x){
@@ -1720,14 +1731,14 @@
     if(it.id === 'formula'){
       var g = gramsOf(it), leftMl = mlLeftOf(it);
       var cans = Number(it.stock) || 0;
-      var dayMl = todayMl() || FEED_GOAL;
+      var dayMl = avgFeed7() || FEED_GOAL;
       var days = leftMl > 0 ? Math.max(1, Math.round(leftMl / dayMl)) : 0;
       h += '  <div class="inum"><b>' + fmtN(g) + ' g</b><span>' + round2(cans) + it.unit + ' · 약 ' + fmtN(leftMl) + 'ml</span><span class="pct' + (low ? ' low' : '') + '">' + p + '%</span></div>';
       h += '  <div class="gauge' + (low ? ' low' : '') + '"><i style="width:' + Math.max(2, Math.min(100, p)) + '%"></i></div>';
       if(low){
         h += '  <div class="iwarn">⚠️ 잔여 20% 미만 — 주문해 주세요' + (days ? ' · 약 ' + days + '일분 남음' : '') + '</div>';
       }else{
-        h += '  <div class="ispec" style="margin-top:6px">기준 ' + it.cap + it.unit + ' · 약 ' + days + '일분' + (todayMl() ? ' (오늘 ' + fmtN(todayMl()) + 'ml 기준)' : '') + '</div>';
+        h += '  <div class="ispec" style="margin-top:6px">기준 ' + it.cap + it.unit + ' · 약 ' + days + '일분 (1일 평균 ' + fmtN(dayMl) + 'ml 기준)</div>';
       }
     }else{
       h += '  <div class="inum"><b>' + esc(fmtQty(it)) + '</b><span>' + (daysLeft(it) || '') + '</span><span class="pct' + (low ? ' low' : '') + '">' + p + '%</span></div>';
