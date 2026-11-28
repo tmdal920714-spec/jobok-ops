@@ -3873,13 +3873,13 @@
     return !!(o && typeof o === 'object' && o.inv && o.ledger && o.trials && o.events);
   }
 
-  /* 이 기기에 진짜 기록(수유·기저귀·목욕·수면·체크)이 있는지 */
+  /* 이 기기에 진짜 기록(수유·기저귀·체크)이 있는지 — 예시(빈) 상태와 구분하는 기준 */
   function hasRealRecords(o){
     try{
       var logs = (o && o.logs) || {};
       var anyLog = Object.keys(logs).some(function(k){
         var L = logs[k] || {};
-        return ['feed','diaper','bath','sleep'].some(function(t){ return (L[t] || []).length > 0; });
+        return ['feed','diaper'].some(function(t){ return (L[t] || []).length > 0; });
       });
       var checks = (o && o.checks) || {};
       var anyCheck = Object.keys(checks).some(function(k){ return !!checks[k]; });
