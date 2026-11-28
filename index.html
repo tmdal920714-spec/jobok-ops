@@ -671,7 +671,8 @@
       v: 4,
       madeAt: t,
       baby: { birth:'2026-10-01' },
-      logs: buildSampleLogs(),
+      logs: {},
+      sampleCleared: true,
       inv: [
         { id:'formula', emoji:'🍼', name:'압타밀 프로푸트라 1단계', spec:'800g 1통 ≈ 5,797ml · 100ml = 3스푼(13.8g)', unit:'통',
           stock:1.82, cap:12, perUse:0, daily:0.11, order:false, gramsPerCan:800 },
@@ -680,7 +681,7 @@
       ],
       checks: { bottleM:false, c1:false, c2:false, c3:false, c4:false, c5:false },
       notes: [
-        { id:'n1', title:'강아지 약 사러 가기', due:'12월 내', memo:'완료 체크 전까지 매일 오늘의 할 일에 떠요', done:false, doneAt:'', created:t }
+        { id:'n1', title:'강아지 약 사러 가기', due:'12월 내', memo:'', done:false, doneAt:'', created:t }
       ],
       notesSeeded: true,
       events: [
@@ -743,69 +744,21 @@
     };
   }
 
-  /* 처음 여는 사람을 위한 최근 7일 예시 로그 (실제 기록이 없을 때만) */
-  function buildSampleLogs(){
-    var logs = {};
-    var today = new Date();
-    var feedTpl = ['06:30','09:00','12:10','15:20','18:00','19:50'];
-    var feedMl = [
-      [140,130,150,130,160,120],
-      [150,130,140,140,150,130],
-      [130,140,160,140,150,120],
-      [150,140,140,150,160,130],
-      [140,150,130,140,150,140],
-      [130,130,150,140,160,120],
-      [150,120,160,140,150,130]
-    ];
-    var diaTpl = ['06:45','09:40','12:35','15:45','18:25','21:40'];
-    var diaType = ['소변','대변','소변','소변','혼합','소변'];
-    var sleepTpl = [['00:20','05:50'],['07:10','08:20'],['10:20','11:40'],['13:30','15:00'],['16:30','17:20'],['20:30','21:10'],['22:10','23:50']];
-    var dayShift = [0, -12, 8, -6, 15, -18, 10];
-    var durShift = [0, -8, 6, -4, 10, -6, 5];
-    for(var off = 6; off >= 0; off--){
-      var d = addDays(today, -off);
-      var key = isoDate(d);
-      var L = { feed:[], diaper:[], bath:[], sleep:[] };
-      var idx = off % 7;
-      var sh = dayShift[idx], dh = durShift[idx];
-      var limit = off === 0 ? new Date() : null;
-      var mk = function(hhmm, extra){
-        var p = hhmm.split(':');
-        return new Date(d.getFullYear(), d.getMonth(), d.getDate(), +p[0], +p[1] + (extra || 0), 0, 0);
-      };
-      feedTpl.forEach(function(tm, i){
-        var t = mk(tm, sh);
-        if(limit && t > limit) return;
-        L.feed.push({ id:uid('f'), t:localISO(t), ml:feedMl[idx][i], s:1 });
-      });
-      diaTpl.forEach(function(tm, i){
-        var t = mk(tm, sh + 3);
-        if(limit && t > limit) return;
-        L.diaper.push({ id:uid('d'), t:localISO(t), type:diaType[i], s:1 });
-      });
-      if(idx !== 3){
-        var bt = mk('19:20', sh - 4);
-        if(!limit || bt <= limit) L.bath.push({ id:uid('b'), t:localISO(bt), note:'', s:1 });
-      }
-      sleepTpl.forEach(function(seg){
-        var a = mk(seg[0], sh), b = mk(seg[1], sh + dh);
-        if(limit && a > limit) return;
-        if(limit && b > limit) b = new Date(limit.getTime() - 6 * 60000);
-        if(b <= a) return;
-        var hh = +seg[0].split(':')[0];
-        L.sleep.push({ id:uid('s'), t:localISO(a), e:localISO(b), kind: (hh >= 19 || hh < 7) ? '밤잠' : '낮잠', s:1 });
-      });
-      logs[key] = L;
-    }
-    return logs;
-  }
-
-  function hasAnyLog(o){
+  /* v5: 예전 버전이 자동으로 채워 둔 예시 기록(s:1)을 딱 한 번 비움 — 직접 입력한 기록은 그대로 둡니다 */
+  function clearSampleLogs(o){
     var logs = o.logs || {};
-    return Object.keys(logs).some(function(k){
-      var L = logs[k] || {};
-      return (L.feed && L.feed.length) || (L.diaper && L.diaper.length) || (L.bath && L.bath.length) || (L.sleep && L.sleep.length);
+    Object.keys(logs).forEach(function(k){
+      var L = logs[k];
+      if(!L || typeof L !== 'object'){ delete logs[k]; return; }
+      var kept = 0;
+      ['feed','diaper','bath','sleep'].forEach(function(x){
+        if(!Array.isArray(L[x])) L[x] = [];
+        L[x] = L[x].filter(function(e){ return !(e && e.s); });
+        kept += L[x].length;
+      });
+      if(!kept) delete logs[k];
     });
+    o.logs = logs;
   }
 
   /* v3 기록을 v4 구조로 변환 (문자열 기록 → 객체, 수면 낮잠/밤잨) */
@@ -863,7 +816,7 @@
       return n;
     });
     if(!o.notes.length && !o.notesSeeded){
-      o.notes.push({ id:uid('n'), title:'강아지 약 사러 가기', due:'12월 내', memo:'완료 체크 전까지 매일 오늘의 할 일에 떠요', done:false, doneAt:'', created:todayISO() });
+      o.notes.push({ id:uid('n'), title:'강아지 약 사러 가기', due:'12월 내', memo:'', done:false, doneAt:'', created:todayISO() });
     }
     o.notesSeeded = true;
   }
@@ -910,7 +863,7 @@
         var o = JSON.parse(raw);
         if(o && o.inv && o.ledger && o.trials && o.events){
           normalize(o);
-          if(!hasAnyLog(o)) o.logs = buildSampleLogs();
+          if(!o.sampleCleared){ clearSampleLogs(o); o.sampleCleared = true; }
           return o;
         }
       }
@@ -2989,7 +2942,7 @@
     h += '<div class="card rows">';
     h += '<button class="tile" data-act="backup"><span class="te">📤</span><span class="tt"><b>백업 보기 (JSON)</b><span>복사해서 보관할 수 있어요</span></span><span class="ta">›</span></button>';
     h += '<button class="tile" data-act="export"><span class="te">⬇️</span><span class="tt"><b>파일로 저장</b><span>home-ops-backup.json</span></span><span class="ta">›</span></button>';
-    h += '<button class="tile" data-act="reset"><span class="te">♻️</span><span class="tt"><b>처음 예시 데이터로 되돌리기</b><span>지금 입력한 내용은 사라져요</span></span><span class="ta">›</span></button>';
+    h += '<button class="tile" data-act="reset"><span class="te">♻️</span><span class="tt"><b>기록 모두 지우고 빈 상태로</b><span>입력한 기록·비고가 사라져요</span></span><span class="ta">›</span></button>';
     h += '</div>';
 
     h += '<div class="sec"><h3>📲 아이폰 단축어 · 홈 화면</h3><span class="sm">?quick=</span></div>';
@@ -3007,7 +2960,7 @@
     h += '<p class="hint" style="margin:0 0 7px">· 분유 계산은 압타밀 표(100ml = 3스푼 13.8g, 1스푼 4.6g) 기준 1ml당 0.138g이에요. 800g 1통 ≈ 5,797ml.</p>';
     h += '<p class="hint" style="margin:0 0 7px">· 지금은 이 폰에만 저장돼요. 신랑과 같이 보려면 무료 호스팅에 올려 링크로 공유하는 다음 단계가 필요해요.</p>';
     h += '<p class="hint" style="margin:0 0 7px">· 사파리 공유 → ‘홈 화면에 추가’ 하면 앱처럼 열려요.</p>';
-    h += '<p class="hint" style="margin:0">· 들어 있는 금액과 기록은 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
+    h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
     h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 조복이네 하우스 · 우리집 OPS v5 · for 승준이</p>';
@@ -3513,11 +3466,11 @@
     }
 
     if(act === 'reset'){
-      if(!confirm('처음 예시 데이터로 되돌릴까요? 지금 입력한 내용은 사라져요.')) return;
+      if(!confirm('기록과 비고를 모두 지우고 빈 상태로 돌아갈까요? 되돌릴 수 없어요.')) return;
       S = makeDefault();
       save();
       setTab('home');
-      toast('처음 상태로 되돌렸어요');
+      toast('빈 상태로 돌아갔어요 · 이제 직접 기록해 주세요', 'good');
       return;
     }
   }
