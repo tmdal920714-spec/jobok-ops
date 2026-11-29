@@ -120,12 +120,6 @@
   .hchip b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
 
   /* ---------- 오늘의 할 일 ---------- */
-  .tdhero{background:linear-gradient(180deg,#FFFFFF,#F5FAFF);border:1px solid var(--line);border-radius:14px;padding:13px 13px 11px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-  .tdhead{display:flex;align-items:flex-start;gap:8px}
-  .tdhead .ttl{flex:1;min-width:0}
-  .tdhead h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.045em;color:var(--ink);display:flex;align-items:center;gap:6px;line-height:1.3}
-  .tdhead h2 .cnt{flex:none;font-size:10.5px;font-weight:800;color:#1E40AF;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:20px;padding:1px 7px;font-variant-numeric:tabular-nums;line-height:1.5}
-  .tdhead p{margin:3px 0 0;font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tdadd{flex:none;height:28px;padding:0 9px;border-radius:var(--r-tag);background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:9.5px;font-weight:800;white-space:nowrap;letter-spacing:-0.02em}
   .tdadd:active{background:var(--accent-deep)}
   .tdlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
@@ -183,9 +177,6 @@
 
   /* ---------- v9 이번 주 일정 · 체험단 칩 ---------- */
   /* v19: ‘이번 주 일정’은 ‘오늘의 할 일’과 분리한 별도 카드 (같은 흰 카드 · 위 카드와 10px 간격) */
-  .tdweek{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 13px 11px;margin-top:10px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-  .tdweek .tdhead{width:100%;text-align:left;align-items:center}
-  .tdweek .wkgo{flex:none;font-size:16px;font-weight:800;color:var(--faint);line-height:1}
   .wkl{margin-top:10px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--soft2)}
   .wkrow{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:6px 9px;border-top:1px solid var(--line2);background:none}
   .wkrow:first-of-type{border-top:0}
@@ -199,10 +190,6 @@
   .tdchip{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:#8A6414;background:#FEF7E6;border:1px solid #F0DFB8;border-radius:var(--r-tag);padding:2px 6px;line-height:1.7;white-space:nowrap;letter-spacing:-0.02em}
   .tdchip.done{color:var(--faint);background:var(--soft2);border-color:var(--line2)}
   /* ---------- v22 이번 주 일정: 월~일 7칸 가로 주간 스트립 ---------- */
-  .wkhead{display:flex;align-items:center;gap:8px}
-  .wkhead .wkh{flex:1;min-width:0;display:flex;align-items:center;text-align:left}
-  .wkhead h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.045em;color:var(--ink);display:flex;align-items:center;gap:6px;line-height:1.3}
-  .wkhead h2 .cnt{flex:none;font-size:10.5px;font-weight:800;color:#1E40AF;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:20px;padding:1px 7px;font-variant-numeric:tabular-nums;line-height:1.5}
   .wkall{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-0.02em;white-space:nowrap}
   .wkall:active{color:var(--accent-deep)}
   .wkstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-top:10px}
@@ -220,6 +207,37 @@
   .wday .wev b{min-width:0;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .wday .wmore{font-size:8px;font-weight:800;color:var(--faint);letter-spacing:-0.02em;line-height:1.2;white-space:nowrap}
   .wkempty{margin-top:9px;text-align:center;font-size:9px;font-weight:700;color:var(--faint)}
+
+  /* ---------- v23 홈 4대 카드: 하나의 흰 카드 + 파스텔 헤더 띠(하단 1px 구분선) ---------- */
+  .card.hcard{overflow:hidden;border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.05);margin-bottom:12px}
+  .card.hcard:last-of-type{margin-bottom:0}
+  .chd{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft2)}
+  .chd.hd-ice{background:#EAF2FF;border-bottom-color:#DBEAFE}
+  .chd.hd-lav{background:#EEF2FF;border-bottom-color:#E0E7FF}
+  .chd.hd-cream{background:#FEF9E3;border-bottom-color:#FDE68A}
+  .chd.hd-mint{background:#ECFDF5;border-bottom-color:#D1FAE5}
+  .chd .chd-t{flex:1;min-width:0;display:flex;align-items:center;text-align:left}
+  .chd h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-0.045em;color:var(--ink);display:flex;align-items:center;gap:6px;line-height:1.3;white-space:nowrap}
+  .chd h2 .cnt{flex:none;font-size:10.5px;font-weight:800;color:#1E40AF;background:#fff;border:1px solid var(--accent-line);border-radius:20px;padding:1px 7px;font-variant-numeric:tabular-nums;line-height:1.5}
+  .chd .chd-go{flex:none;display:inline-flex;align-items:center;font-size:10px;font-weight:800;color:var(--accent);letter-spacing:-0.02em;white-space:nowrap;line-height:1.4}
+  .chd .chd-go:active{color:var(--accent-deep)}
+  .chd-sum{flex:none;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+  .chd-sum em{font-style:normal;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:-0.02em}
+  .chd-sum b{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-0.05em;font-variant-numeric:tabular-nums;line-height:1.2}
+  .chd-sum b small{font-size:9.5px;font-weight:700;color:var(--muted);margin-left:1px}
+  .chb{padding:11px 12px 12px}
+  .hcard .mkrow{margin:0 0 9px}
+  .hcard .mk{background:var(--soft2);border-color:var(--line2);box-shadow:none}
+  .hcard .mk.hot{background:linear-gradient(180deg,#F7FBFF,#FFFFFF);border-color:var(--accent-line)}
+  .hcard .feedpanel{margin-top:0;padding:11px 11px 10px;border-color:var(--line2);background:#FCFDFF}
+  .hcard .jklast{margin-top:8px}
+  .hcard .jklast>div{box-shadow:none}
+  .hcard .wkstrip{margin-top:0}
+  .hcard .tdprog{margin-top:0}
+  .hcard .tdlist{margin-top:7px}
+  .hcard .tdchips{margin-top:9px}
+  .hcard .astmini{margin-top:0}
+  .hcard .svbar{margin-top:9px}
 
   /* ---------- v9 집안일 탭 ---------- */
   .hwsum{display:flex;gap:5px;margin:0 0 9px}
@@ -2304,11 +2322,12 @@
     var allNotes = notesArr().filter(function(n){ return n && n.title; });
     var blogNotes = allNotes.filter(function(n){ return n.cat === '블로그·체험단' && (!n.done || n.doneAt === today); });
 
-    var h = '<div class="tdweek">';
-    h += '<div class="wkhead">';
-    h += '<button class="wkh" data-go="cal" data-sub="cal"><h2>📅 이번 주 일정' + (total ? '<span class="cnt">' + total + '</span>' : '') + '</h2></button>';
+    var h = '<div class="card hcard">';
+    h += '<div class="chd hd-lav">';
+    h += '<button class="chd-t" data-go="cal" data-sub="cal"><h2>📅 이번 주 일정' + (total ? '<span class="cnt">' + total + '</span>' : '') + '</h2></button>';
     h += '<button class="wkall" data-go="cal" data-sub="cal">전체 보기 ›</button>';
     h += '</div>';
+    h += '<div class="chb">';
 
     h += '<div class="wkstrip">';
     days.forEach(function(d){
@@ -2333,7 +2352,7 @@
     /* 나와 AI의 업무(체험단·블로그)는 이 카드 맨 아래 노란 칩으로만 */
     h += trialChipsHTML(blogNotes);
 
-    h += '</div>';
+    h += '</div></div>';
     return h;
   }
 
@@ -2368,10 +2387,12 @@
     var totalRows = checks.length + careRows;
     var rowsLeft = openCnt + careRows;
 
-    var h = '<div class="tdhero">';
-    h += '<div class="tdhead"><div class="ttl">';
-    h += '<h2>📋 오늘의 할 일' + (rowsLeft ? '<span class="cnt">' + rowsLeft + '</span>' : '') + '</h2>';
-    h += '</div><button class="tdadd" data-act="add-note">+ 추가일정</button></div>';
+    var h = '<div class="card hcard">';
+    h += '<div class="chd hd-ice">';
+    h += '<div class="chd-t"><h2>📋 오늘의 할 일' + (rowsLeft ? '<span class="cnt">' + rowsLeft + '</span>' : '') + '</h2></div>';
+    h += '<button class="tdadd" data-act="add-note">+ 추가일정</button>';
+    h += '</div>';
+    h += '<div class="chb">';
 
     if(checks.length && doneCnt > 0){
       h += '<div class="tdprog"><span class="pb"><i style="width:' + pctDone + '%"></i></span></div>';
@@ -2444,7 +2465,7 @@
       h += '<div class="tdempty">오늘 챙길 일이 다 끝났어요 🎉<br>+ 추가일정으로 미리 적어 둘 수 있어요</div>';
     }
 
-    h += '</div>';
+    h += '</div></div>';
     return h;
   }
 
@@ -2454,22 +2475,31 @@
     /* v19: 이번 주 일정은 별도 카드로 분리 */
     h += weekCardHTML();
 
-    h += '<div class="sec"><h3>👶 하린이 오늘</h3><span class="sm act">기록하러 가기 ›</span></div>';
+    h += '<div class="card hcard">';
+    h += '<div class="chd hd-cream">';
+    h += '<div class="chd-t"><h2>👶 하린이 오늘</h2></div>';
+    h += '<button class="chd-go" data-go="jobok">기록하러 가기 ›</button>';
+    h += '</div>';
+    h += '<div class="chb">';
     h += '<div class="mkrow">' + markChips() + '</div>';
     h += '<div class="jkpanellink" data-go="jobok">' + feedPanel() + '</div>';
     h += homeLastStrip();
+    h += '</div></div>';
 
     var A = assetCalc(), mk = monthKeyOf();
-    h += '<div class="sec"><h3>🏦 우리집 자산현황</h3><span class="sm">총자산</span></div>';
-    h += '<div class="savcard" data-go="ledger" style="cursor:pointer">';
-    h += '<div class="svtop"><span>우리집 자산현황</span><b>' + fmtN(A.total) + '<small>원</small></b></div>';
+    h += '<div class="card hcard" data-go="ledger" style="cursor:pointer">';
+    h += '<div class="chd hd-mint">';
+    h += '<div class="chd-t"><h2>🏛️ 우리집 자산현황</h2></div>';
+    h += '<span class="chd-sum"><em>총자산</em><b>' + fmtN(A.total) + '<small>원</small></b></span>';
+    h += '</div>';
+    h += '<div class="chb">';
     h += '<div class="astmini">';
     h += '<span class="am"><i>🏦</i>적금 <b>' + fmtN(A.saving) + '</b></span>';
     h += '<span class="am"><i>📈</i>주식 <b>' + fmtN(A.stock) + '</b></span>';
     h += '<span class="am"><i>🏛</i>연금 <b>' + fmtN(A.pension) + '</b></span>';
     h += '</div>';
     h += '<div class="svbar"><span>' + Number(mk.slice(5,7)) + '월 적금 <b>' + fmtN(savingOfMonth(mk)) + '원</b><em class="sbsub">신랑 ' + fmtN(monthSaving(mk,'husband')) + ' + 내 ' + fmtN(monthSaving(mk,'me')) + '</em></span><button data-go="ledger">가계부 ›</button></div>';
-    h += '</div>';
+    h += '</div></div>';
 
     h += '<button class="addbtn" data-go="all">⚙️ 설정 · 백업 · 단축어</button>';
     h += '<p class="hint">분유는 ml을 고르면 압타밀 재고에서 <b>ml × 0.138g</b>이 빠지고, 기저귀는 기록할 때마다 1장씩, 목욕하면 1장이 더 빠져요. 기록은 <b>하린이</b> 탭에서 해요.</p>';
@@ -4339,7 +4369,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v22</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v23</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4390,7 +4420,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v22 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v23 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
