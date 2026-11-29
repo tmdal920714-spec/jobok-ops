@@ -5294,7 +5294,7 @@
   var SUPA_URL = 'https://surqaqarmgudhtbixrnw.supabase.co';
   var SUPA_KEY = 'sb_publishable_lEICHrnjv9dByFYC9kKUvw_Q43XIPEF';
   var ROOM_DEFAULT = 'jobok-2026-sj94k2';
-  var ROOM_STORE = 'homeops.room';
+  var ROOM_STORE = PREVIEW_READONLY ? 'homeops.preview.room' : 'homeops.room';  /* 미리보기: 실제 방 코드 보관소와 분리 */
   var DEV_STORE = 'homeops.device';
 
   function readRoom(){
