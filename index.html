@@ -2605,7 +2605,7 @@
       rec.t = ns.toISOString();
       rec.e = ne.toISOString();
       var nEl = document.getElementById('sleepNote');
-      rec.note = nEl ? String(nEl.value || '').trim().slice(0, 40) : (rec.note || '');
+      rec.note = nEl ? String(nEl.value || '').trim().slice(0, 60) : (rec.note || '');
       save(); renderCurrent();
       toast('수면 ' + fmtDur(durOf(rec)) + ' · 오늘 총 ' + fmtDur(totalSleepMin()), 'good');
       closeSheet();
@@ -3668,7 +3668,7 @@
       if(b.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
       var kind = document.getElementById('slKind').value || '낮잠';
       var noteEl = document.getElementById('slNote');
-      var note = noteEl ? String(noteEl.value || '').trim().slice(0, 40) : '';
+      var note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
       var rec = { id:uid('s'), t:localISO(a), e:localISO(b), kind:kind };
       if(note) rec.note = note;
       logsOf(isoDate(a)).sleep.push(rec);
@@ -3800,7 +3800,7 @@
         rec.t = localISO(a); rec.e = localISO(b);
         rec.kind = document.getElementById('slKind2').value || '낮잠';
         var skNote = document.getElementById('sk_note');
-        rec.note = skNote ? String(skNote.value || '').trim().slice(0, 40) : (rec.note || '');
+        rec.note = skNote ? String(skNote.value || '').trim().slice(0, 60) : (rec.note || '');
         save(); renderCurrent(); updateHeader();
         toast('수면 기록을 수정했어요', 'good');
         closeSheet();
