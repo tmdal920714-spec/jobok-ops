@@ -198,6 +198,28 @@
   .tdchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
   .tdchip{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:#8A6414;background:#FEF7E6;border:1px solid #F0DFB8;border-radius:var(--r-tag);padding:2px 6px;line-height:1.7;white-space:nowrap;letter-spacing:-0.02em}
   .tdchip.done{color:var(--faint);background:var(--soft2);border-color:var(--line2)}
+  /* ---------- v22 이번 주 일정: 월~일 7칸 가로 주간 스트립 ---------- */
+  .wkhead{display:flex;align-items:center;gap:8px}
+  .wkhead .wkh{flex:1;min-width:0;display:flex;align-items:center;text-align:left}
+  .wkhead h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-0.045em;color:var(--ink);display:flex;align-items:center;gap:6px;line-height:1.3}
+  .wkhead h2 .cnt{flex:none;font-size:10.5px;font-weight:800;color:#1E40AF;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:20px;padding:1px 7px;font-variant-numeric:tabular-nums;line-height:1.5}
+  .wkall{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-0.02em;white-space:nowrap}
+  .wkall:active{color:var(--accent-deep)}
+  .wkstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-top:10px}
+  .wday{display:flex;flex-direction:column;align-items:center;min-width:0;padding:2px 1px 5px;border-radius:8px;background:none}
+  .wday:active{background:var(--soft2)}
+  .wday .wdw{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:-0.02em;line-height:1.5;white-space:nowrap}
+  .wday .wdn{display:grid;place-items:center;width:23px;height:23px;margin-top:1px;border-radius:50%;font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-0.03em;line-height:1}
+  .wday.sat .wdw,.wday.sat .wdn{color:#2563EB}
+  .wday.sun .wdw,.wday.sun .wdn{color:#B42318}
+  .wday.today .wdw{color:var(--accent-deep)}
+  .wday.today .wdn{background:var(--accent);color:#fff;box-shadow:0 1px 3px rgba(37,99,235,.35)}
+  .wday .wevs{width:100%;min-width:0;margin-top:4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .wday .wev{display:flex;align-items:flex-start;justify-content:center;gap:2px;min-width:0;max-width:100%;font-size:8.5px;font-weight:700;line-height:1.28;color:var(--ink2);letter-spacing:-0.05em;word-break:keep-all}
+  .wday .wev i{flex:none;width:4px;height:4px;border-radius:50%;margin-top:3.5px}
+  .wday .wev b{min-width:0;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .wday .wmore{font-size:8px;font-weight:800;color:var(--faint);letter-spacing:-0.02em;line-height:1.2;white-space:nowrap}
+  .wkempty{margin-top:9px;text-align:center;font-size:9px;font-weight:700;color:var(--faint)}
 
   /* ---------- v9 집안일 탭 ---------- */
   .hwsum{display:flex;gap:5px;margin:0 0 9px}
@@ -635,6 +657,21 @@
   .grdel{flex:none;width:22px;height:22px;border-radius:6px;color:var(--faint);font-size:11px;font-weight:800;display:grid;place-items:center}
   .grdel:active{background:var(--red-soft);color:var(--red)}
   .grsheet{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  /* ---------- v22 키·몸무게 초슬림 1줄 바 (하린이 헤더 바로 아래) ---------- */
+  .groslim{display:flex;align-items:stretch;margin-top:9px;height:31px;border:1px solid var(--line);background:#fff;border-radius:9px;overflow:hidden}
+  .groslim .gsbody{flex:1;min-width:0;display:flex;align-items:center;gap:5px;padding:0 4px 0 9px;text-align:left;overflow:hidden}
+  .groslim .gsbody:active{background:var(--soft2)}
+  .groslim .gsit{display:inline-flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap}
+  .groslim .gsit .gsi{font-style:normal;font-size:9px;font-weight:800;color:var(--faint);letter-spacing:-0.03em}
+  .groslim .gsit b{font-size:11.5px;font-weight:900;color:var(--ink);letter-spacing:-0.045em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .groslim .gsit b.none{color:var(--faint);font-weight:800}
+  .groslim .gsit b i{font-style:normal;font-size:8px;font-weight:800;color:var(--muted);margin-left:1px;letter-spacing:0}
+  .groslim .gsit s{text-decoration:none;font-size:8.5px;font-weight:800;color:var(--accent-deep);letter-spacing:-0.03em}
+  .groslim .gsit s.old{color:var(--faint)}
+  .groslim .gssep{flex:none;font-size:9px;font-weight:800;color:#CBD5E1;line-height:1}
+  .groslim .gschev{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:#CBD5E1;line-height:1;padding-right:1px}
+  .groslim .gsadd{flex:none;display:grid;place-items:center;padding:0 10px;background:var(--accent-soft);border-left:1px solid var(--accent-line);color:var(--accent-deep);font-size:9.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+  .groslim .gsadd:active{background:var(--accent-line)}
 
   /* day nav */
   .datenav{display:flex;align-items:center;gap:5px;margin:2px 0 8px}
@@ -1984,6 +2021,20 @@
   shBody.addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
+    var grb = t.closest('[data-gr]');
+    if(grb){
+      var gk = grb.getAttribute('data-gr'), gid = grb.getAttribute('data-id');
+      if(gk === 'edit'){ closeSheet(); setTimeout(function(){ openGrowthSheet(gid); }, 40); }
+      else if(gk === 'del'){
+        var before = (S.growth || []).length;
+        closeSheet();
+        setTimeout(function(){
+          deleteGrowth(gid);
+          if((S.growth || []).length !== before && (S.growth || []).length) setTimeout(openGrowthList, 80);
+        }, 40);
+      }
+      return;
+    }
     var mlv = t.closest('[data-mlv]');
     if(mlv){
       var inp = document.getElementById('feedMl');
@@ -2235,45 +2286,49 @@
     return h;
   }
 
-  /* v19: 이번 주(내일~7일 뒤) 일정 카드 — ‘오늘의 할 일’과 따로 떼어 낸 두 번째 카드
-     · 일정 목록에는 ‘우리집’ 일정만 (아기·가족·나·신랑·가계부 … / 체험단·블로그는 빼고)
+  /* v22: 이번 주(월~일) 일정 카드 — ‘오늘의 할 일’ 아래 두 번째 카드, 7칸 가로 주간 스트립
+     · 일정에는 ‘우리집’ 일정만 (아기·가족·나·신랑·가계부 … / 체험단·블로그는 빼고)
      · 체험단·블로그는 이 카드 아래 노란 칩으로만 (오늘의 할 일과 안 겹치게)
      · 상태 요약 칩(하린이 N일째 · 재고 · 집안일)은 상단 D+ 배지와 중복이라 빼요 */
   function weekCardHTML(){
     var today = todayISO();
-    var from = isoDate(addDays(new Date(), 1));
-    var to = isoDate(addDays(new Date(), 7));
-    var list = (S.events || []).filter(function(e){ return e.date > today && e.date <= to && !isOwnWorkEvent(e); })
-      .sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+    var todayD = parseDate(today);
+    var mon = isoDate(addDays(todayD, -((todayD.getDay() + 6) % 7)));   /* 이번 주 월요일 */
+    var days = [], total = 0;
+    for(var i = 0; i < 7; i++){
+      var date = isoDate(addDays(parseDate(mon), i));
+      var evs = (S.events || []).filter(function(e){ return e.date === date && !isOwnWorkEvent(e); });
+      total += evs.length;
+      days.push({ date:date, evs:evs });
+    }
     var allNotes = notesArr().filter(function(n){ return n && n.title; });
     var blogNotes = allNotes.filter(function(n){ return n.cat === '블로그·체험단' && (!n.done || n.doneAt === today); });
 
     var h = '<div class="tdweek">';
-    h += '<button class="tdhead wkopen" data-go="cal" data-sub="cal"><div class="ttl">';
-    h += '<h2>📅 이번 주 일정' + (list.length ? '<span class="cnt">' + list.length + '</span>' : '') + '</h2>';
-    h += '<p>' + mdLabel(from) + '~' + mdLabel(to) + ' · 눌러서 일정 탭 열기</p>';
-    h += '</div><span class="wkgo">›</span></button>';
-
-    h += '<div class="wkl">';
-    if(!list.length){
-      h += '<div class="wkrow none">이번 주는 잡힌 일정이 없어요</div>';
-    }else{
-      var shown = 0, lastDate = '';
-      for(var i = 0; i < list.length && shown < 5; i++){
-        var e = list[i];
-        var sameDay = e.date === lastDate;
-        lastDate = e.date;
-        h += '<button class="wkrow" data-act="open-day" data-date="' + e.date + '">' +
-          '<span class="wd">' + (sameDay ? '<i style="background:' + (LABELS[e.label] || '#94A3B8') + '"></i>' : mdLabel(e.date) + ' (' + W[parseDate(e.date).getDay()] + ')') + '</span>' +
-          '<span class="wt">' + esc(e.title) + '</span>' +
-          '<span class="wn" style="color:' + (LABELS[e.label] || '#94A3B8') + '">' + esc(e.label || '') + '</span></button>';
-        shown++;
-      }
-      if(list.length > shown){
-        h += '<button class="wkrow" data-go="cal" data-sub="cal"><span class="wd">＋</span><span class="wt">이번 주 일정 ' + (list.length - shown) + '개 더 보기</span></button>';
-      }
-    }
+    h += '<div class="wkhead">';
+    h += '<button class="wkh" data-go="cal" data-sub="cal"><h2>📅 이번 주 일정' + (total ? '<span class="cnt">' + total + '</span>' : '') + '</h2></button>';
+    h += '<button class="wkall" data-go="cal" data-sub="cal">전체 보기 ›</button>';
     h += '</div>';
+
+    h += '<div class="wkstrip">';
+    days.forEach(function(d){
+      var dt = parseDate(d.date), dw = dt.getDay();
+      var cls = 'wday' + (d.date === today ? ' today' : '') + (dw === 6 ? ' sat' : (dw === 0 ? ' sun' : ''));
+      h += '<button class="' + cls + '" data-act="open-day" data-date="' + d.date + '">';
+      h += '<span class="wdw">' + W[dw] + '</span>';
+      h += '<span class="wdn">' + dt.getDate() + '</span>';
+      if(d.evs.length){
+        h += '<span class="wevs">';
+        d.evs.slice(0, 2).forEach(function(e){
+          h += '<span class="wev"><i style="background:' + (LABELS[e.label] || '#94A3B8') + '"></i><b>' + esc(cellTitle(e.title)) + '</b></span>';
+        });
+        if(d.evs.length > 2) h += '<span class="wmore">+' + (d.evs.length - 2) + '</span>';
+        h += '</span>';
+      }
+      h += '</button>';
+    });
+    h += '</div>';
+    if(!total) h += '<div class="wkempty">이번 주는 잡힌 일정이 없어요</div>';
 
     /* 나와 AI의 업무(체험단·블로그)는 이 카드 맨 아래 노란 칩으로만 */
     h += trialChipsHTML(blogNotes);
@@ -2823,7 +2878,6 @@
 
   function renderJobok(){
     var h = jkSummary();
-    h += jkGrowth();
     h += '<div class="jksub">' +
       '<button class="' + (jkView === 'log' ? 'on' : '') + '" data-jk="view" data-v="log">기록</button>' +
       '<button class="' + (jkView === 'interval' ? 'on' : '') + '" data-jk="view" data-v="interval">시간 텀</button>' +
@@ -2843,6 +2897,7 @@
     var sleepSub = run ? clockStr(sleepElapsedMs()) : (tot.sleep ? fmtDur(tot.sleep) : '0분');
     var h = '<div class="jkhead">';
     h += '<div class="jkage"><span>👶 하린이</span><b>' + ageText() + '</b><em>D+' + a.dday + '</em><small>' + S.baby.birth.replace(/-/g,'.') + ' 태어남</small></div>';
+    h += growthSlimHTML();
     h += '<div class="jkbtns">';
     h += '<button class="jkbtn feed" data-jk="add" data-kind="feed"><span class="ic">🍼</span><b>분유</b><span>' + (tot.feed ? fmtN(tot.ml) + 'ml' : '기록') + '</span></button>';
     h += '<button class="jkbtn diaper" data-jk="add" data-kind="diaper"><span class="ic">🧷</span><b>기저귀</b><span>' + tot.diaper + '회</span></button>';
@@ -2898,52 +2953,71 @@
     if(!diff) return { txt:'직전 ' + growthNum(prev).toFixed(1) + unit + ' 그대로', down:false };
     return { txt:(diff > 0 ? '+' : '') + diff.toFixed(1) + unit, down:diff < 0 };
   }
-  function growthCell(key, label, unit){
-    var g = growthLatest(key);
-    if(!g){
-      return '<div class="gcell"><span class="gl">' + label + '</span>' +
-        '<div class="gval"><b>—</b><em>' + unit + '</em></div>' +
-        '<div class="gsub old">아직 기록 없음</div></div>';
-    }
-    var d = dayDiff(g.date, todayISO());
-    var dl = growthDelta(key, g, unit);
-    return '<div class="gcell">' +
-      '<span class="gl">' + label + '</span>' +
-      '<div class="gval"><b>' + growthNum(g.v).toFixed(1) + '</b><em>' + unit + '</em></div>' +
-      '<div class="gsub' + (d > 3 ? ' old' : '') + '">' + growthAgo(g.date) + '</div>' +
-      '<div class="gdelta' + (dl.down ? ' down' : '') + (dl.txt === '첫 기록' ? ' none' : '') + '">' + dl.txt + '</div>' +
-      '</div>';
+  /* v22: 하린이 헤더 바로 아래 1줄 초슬림 바 — 값은 누르면 누적 기록, + 입력은 바로 입력 시트 */
+  function growthShortAgo(date){
+    var d = dayDiff(date, todayISO());
+    if(d < 0) return growthMD(date);
+    if(d === 0) return '오늘';
+    if(d === 1) return '1일 전';
+    return d + '일 전';
   }
-  function jkGrowth(){
-    var list = growthSorted(), n = list.length;
-    var h = '<div class="groc">';
-    h += '<div class="groh"><h3>📏 하린이 키 · 몸무게</h3><button class="groadd" data-jk="growth-add">+ 입력</button></div>';
-    h += '<div class="groduo">' + growthCell('weight', '몸무게', 'kg') + growthCell('height', '키', 'cm') + '</div>';
-    if(!n){
-      h += '<div class="groempty">매일 아니어도 돼요 · 생각날 때 한 번씩 남기면 돼요</div>';
-    }else{
-      h += '<button class="grotog" data-jk="growth-toggle"><span>누적 기록 ' + n + '건</span><i>' + (groOpen ? '접기 ▴' : '펼치기 ▾') + '</i></button>';
-      if(groOpen){
-        h += '<div class="grlist">';
-        list.forEach(function(g){
-          var w = growthValid(g.weight) ? growthNum(g.weight).toFixed(1) + 'kg' : '';
-          var ht = growthValid(g.height) ? growthNum(g.height).toFixed(1) + 'cm' : '';
-          var dt = parseDate(g.date);
-          h += '<div class="grorow">' +
-            '<button class="grdate" data-jk="growth-edit" data-id="' + esc(g.id) + '">' + growthMD(g.date) + '<i>' + W[dt.getDay()] + '</i></button>' +
-            '<button class="grvals" data-jk="growth-edit" data-id="' + esc(g.id) + '">' +
-              (w ? '<i class="grv">' + w + '</i>' : '<i class="grv miss">몸무게 —</i>') +
-              (ht ? '<i class="grv">' + ht + '</i>' : '<i class="grv miss">키 —</i>') +
-              (g.note ? '<i class="grnote">' + esc(g.note) + '</i>' : '') +
-            '</button>' +
-            '<button class="grdel" data-jk="growth-del" data-id="' + esc(g.id) + '" aria-label="삭제">✕</button>' +
-            '</div>';
-        });
-        h += '</div>';
+  function growthSlimHTML(){
+    var w = growthLatest('weight'), ht = growthLatest('height');
+    var n = (S.growth || []).length;
+    var item = function(g, unit, label, icon){
+      var h = '<span class="gsit">';
+      if(!g){
+        h += '<em class="gsi">' + label + '</em><b class="none">—</b>';
+      }else{
+        if(icon) h += '<em class="gsi">' + icon + '</em>';
+        h += '<b>' + growthNum(g.v).toFixed(1) + '<i>' + unit + '</i></b>' +
+          '<s' + (dayDiff(g.date, todayISO()) > 3 ? ' class="old"' : '') + '>(' + growthShortAgo(g.date) + ')</s>';
       }
+      return h + '</span>';
+    };
+    var h = '<div class="groslim">';
+    h += '<button class="gsbody" data-jk="' + (n ? 'growth-list' : 'growth-add') + '">';
+    if(!n){
+      h += '<span class="gsit"><em class="gsi">📏 키 · 몸무게</em></span>';
+      h += '<span class="gsit"><s class="old">아직 기록 없음</s></span>';
+    }else{
+      h += item(w, 'kg', '몸무게', '📏');
+      h += '<span class="gssep">·</span>';
+      h += item(ht, 'cm', '키', '키');
+      h += '<span class="gschev">›</span>';
     }
+    h += '</button>';
+    h += '<button class="gsadd" data-jk="growth-add">+ 입력</button>';
     h += '</div>';
     return h;
+  }
+  /* v22: 누적 기록 목록 시트(예전 인라인 펼치기를 시트로 옮김) */
+  function openGrowthList(){
+    var list = growthSorted(), n = list.length;
+    if(!n){ openGrowthSheet(null); return; }
+    var h = '<div class="grlist">';
+    list.forEach(function(g){
+      var w = growthValid(g.weight) ? growthNum(g.weight).toFixed(1) + 'kg' : '';
+      var ht = growthValid(g.height) ? growthNum(g.height).toFixed(1) + 'cm' : '';
+      var dt = parseDate(g.date);
+      h += '<div class="grorow">' +
+        '<button class="grdate" data-gr="edit" data-id="' + esc(g.id) + '">' + growthMD(g.date) + '<i>' + W[dt.getDay()] + '</i></button>' +
+        '<button class="grvals" data-gr="edit" data-id="' + esc(g.id) + '">' +
+          (w ? '<i class="grv">' + w + '</i>' : '<i class="grv miss">몸무게 —</i>') +
+          (ht ? '<i class="grv">' + ht + '</i>' : '<i class="grv miss">키 —</i>') +
+          (g.note ? '<i class="grnote">' + esc(g.note) + '</i>' : '') +
+        '</button>' +
+        '<button class="grdel" data-gr="del" data-id="' + esc(g.id) + '" aria-label="삭제">✕</button>' +
+        '</div>';
+    });
+    h += '</div>';
+    openSheet({
+      title:'📏 하린이 키 · 몸무게',
+      sub:'누적 기록 ' + n + '건 · 날짜를 누르면 고칠 수 있어요',
+      html:h,
+      save:'+ 새 기록 담기',
+      onSave:function(){ setTimeout(function(){ openGrowthSheet(null); }, 30); return true; }
+    });
   }
 
   /* 키·몸무게 입력/수정 시트 */
@@ -3834,6 +3908,7 @@
     if(act === 'week'){ jkWeek = Number(ds.n); renderJobok(); return; }
     if(act === 'sleep-manual'){ openSleepManual(jkDate); return; }
     if(act === 'growth-add'){ openGrowthSheet(null); return; }
+    if(act === 'growth-list'){ openGrowthList(); return; }
     if(act === 'growth-edit'){ openGrowthSheet(ds.id); return; }
     if(act === 'growth-del'){ deleteGrowth(ds.id); return; }
     if(act === 'growth-toggle'){ groOpen = !groOpen; renderJobok(); return; }
@@ -4264,7 +4339,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v21</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v22</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4315,7 +4390,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v21 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v22 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
