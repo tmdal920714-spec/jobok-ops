@@ -182,11 +182,11 @@
   .tdprog .pt{flex:none;font-size:8.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* ---------- v9 이번 주 일정 · 체험단 칩 ---------- */
-  .wkbox{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);margin-top:10px;overflow:hidden}
-  .wkhead{display:flex;align-items:center;gap:5px;width:100%;text-align:left;padding:8px 9px 7px;border-bottom:1px solid var(--line2);background:var(--soft2)}
-  .wkhead b{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap}
-  .wkhead span{margin-left:auto;font-size:8.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .wkhead em{font-style:normal;flex:none;font-size:8.5px;font-weight:800;color:#1E40AF;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:20px;padding:0 5px;line-height:1.7;font-variant-numeric:tabular-nums}
+  /* v19: ‘이번 주 일정’은 ‘오늘의 할 일’과 분리한 별도 카드 (같은 흰 카드 · 위 카드와 10px 간격) */
+  .tdweek{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 13px 11px;margin-top:10px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  .tdweek .tdhead{width:100%;text-align:left;align-items:center}
+  .tdweek .wkgo{flex:none;font-size:16px;font-weight:800;color:var(--faint);line-height:1}
+  .wkl{margin-top:10px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--soft2)}
   .wkrow{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:6px 9px;border-top:1px solid var(--line2);background:none}
   .wkrow:first-of-type{border-top:0}
   .wkrow:active{background:var(--soft2)}
@@ -2216,16 +2216,26 @@
     return h;
   }
 
-  /* 이번 주(내일~7일 뒤) 일정 요약 — 누르면 그 날짜로 일정 탭 이동 */
-  function weekPanelHTML(){
+  /* v19: 이번 주(내일~7일 뒤) 일정 카드 — ‘오늘의 할 일’과 따로 떼어 낸 두 번째 카드
+     · 일정 목록에는 ‘우리집’ 일정만 (아기·가족·나·신랑·가계부 … / 체험단·블로그는 빼고)
+     · 체험단·블로그는 이 카드 아래 노란 칩으로만 (오늘의 할 일과 안 겹치게)
+     · 상태 요약 칩(하린이 N일째 · 재고 · 집안일)은 상단 D+ 배지와 중복이라 빼요 */
+  function weekCardHTML(){
     var today = todayISO();
     var from = isoDate(addDays(new Date(), 1));
     var to = isoDate(addDays(new Date(), 7));
-    var list = (S.events || []).filter(function(e){ return e.date > today && e.date <= to; })
+    var list = (S.events || []).filter(function(e){ return e.date > today && e.date <= to && !isOwnWorkEvent(e); })
       .sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
-    var h = '<div class="wkbox">';
-    h += '<button class="wkhead" data-go="cal" data-sub="cal"><b>📅 이번 주 일정</b><span>' + mdLabel(from) + '~' + mdLabel(to) + '</span>' +
-      (list.length ? '<em>' + list.length + '</em>' : '') + '</button>';
+    var allNotes = notesArr().filter(function(n){ return n && n.title; });
+    var blogNotes = allNotes.filter(function(n){ return n.cat === '블로그·체험단' && (!n.done || n.doneAt === today); });
+
+    var h = '<div class="tdweek">';
+    h += '<button class="tdhead wkopen" data-go="cal" data-sub="cal"><div class="ttl">';
+    h += '<h2>📅 이번 주 일정' + (list.length ? '<span class="cnt">' + list.length + '</span>' : '') + '</h2>';
+    h += '<p>' + mdLabel(from) + '~' + mdLabel(to) + ' · 눌러서 일정 탭 열기</p>';
+    h += '</div><span class="wkgo">›</span></button>';
+
+    h += '<div class="wkl">';
     if(!list.length){
       h += '<div class="wkrow none">이번 주는 잡힌 일정이 없어요</div>';
     }else{
@@ -2245,6 +2255,11 @@
       }
     }
     h += '</div>';
+
+    /* 나와 AI의 업무(체험단·블로그)는 이 카드 맨 아래 노란 칩으로만 */
+    h += trialChipsHTML(blogNotes);
+
+    h += '</div>';
     return h;
   }
 
@@ -2262,7 +2277,6 @@
     var allNotes = notesArr().filter(function(n){ return n && n.title; });
     var live = function(n){ return !n.done || n.doneAt === today; };   /* 미완료 + 오늘 완료한 것 */
     var plain = allNotes.filter(function(n){ return n.cat !== '블로그·체험단' && live(n); });
-    var blogNotes = allNotes.filter(function(n){ return n.cat === '블로그·체험단' && live(n); });
     var bath = bathReminder();
     var orders = orderList(), low = lowList();
     var hwList = hwNeedSorted();
@@ -2357,20 +2371,6 @@
       h += '<div class="tdempty">오늘 챙길 일이 다 끝났어요 🎉<br>+ 추가일정으로 미리 적어 둘 수 있어요</div>';
     }
 
-    /* 이번 주 일정 요약 */
-    h += weekPanelHTML();
-
-    /* 블로그 · 체험단은 맨 아래 칩으로 */
-    h += trialChipsHTML(blogNotes);
-
-    /* 맨 아래 상태 칩 */
-    h += '<div class="tdmeta">';
-    h += '<span class="m"><i></i>하린이 <b>' + babyAge().dday + '</b>일째</span>';
-    if(orders.length) h += '<span class="m warn"><i></i>📦 주문 <b>' + orders.length + '</b>건</span>';
-    else if(low.length) h += '<span class="m warn"><i></i>📦 재고 경고 <b>' + low.length + '</b></span>';
-    else h += '<span class="m"><i></i>📦 재고 넉넉</span>';
-    if(hwList.length) h += '<span class="m" data-go="house">🧹 집안일 <b>' + hwList.length + '</b>건</span>';
-    h += '</div>';
     h += '</div>';
     return h;
   }
@@ -2378,6 +2378,8 @@
   function renderHome(){
     var h = '';
     h += tdCardHTML();
+    /* v19: 이번 주 일정은 별도 카드로 분리 */
+    h += weekCardHTML();
 
     h += '<div class="sec"><h3>👶 하린이 오늘</h3><span class="sm act">기록하러 가기 ›</span></div>';
     h += '<div class="mkrow">' + markChips() + '</div>';
@@ -4229,7 +4231,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v18</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v19</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4280,7 +4282,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v18 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v19 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
