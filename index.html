@@ -2189,9 +2189,17 @@
     return h;
   }
 
+  /* v16: 체험단·블로그는 나와 AI의 업무 → 부부가 함께 보는 ‘오늘의 할 일’에서는 빼고
+     이번 주 일정 · 일정 탭 · 체험단 칩에만 라벨로 구분해 보여요 */
+  function isOwnWorkEvent(e){
+    if(!e) return false;
+    var s = String(e.label || '') + ' ' + String(e.cat || '');
+    return s.indexOf('체험단') >= 0 || s.indexOf('블로그') >= 0;
+  }
+
   function tdCardHTML(){
     var today = todayISO();
-    var evs = (S.events || []).filter(function(e){ return e.date === today; });
+    var evs = (S.events || []).filter(function(e){ return e.date === today && !isOwnWorkEvent(e); });
     var allNotes = notesArr().filter(function(n){ return n && n.title; });
     var live = function(n){ return !n.done || n.doneAt === today; };   /* 미완료 + 오늘 완료한 것 */
     var plain = allNotes.filter(function(n){ return n.cat !== '블로그·체험단' && live(n); });
@@ -2226,7 +2234,7 @@
     if(totalRows){
       h += '<div class="tdlist">';
 
-      /* 1순위 — 오늘 달력 일정 */
+      /* 1순위 — 오늘 달력 일정 (체험단·블로그는 제외) */
       evs.forEach(function(e){
         var mm = esc(e.label || '');
         if(e.memo) mm += (mm ? ' · ' : '') + esc(e.memo);
@@ -3993,7 +4001,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v15</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v16</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4044,7 +4052,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v15 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v16 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
