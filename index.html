@@ -1604,8 +1604,14 @@
     if(!it) return;
     it.stock = Math.max(0, Math.round((Number(it.stock) + delta) * 1000) / 1000);
   }
-  function diaEmoji(type){ return type === '대변' ? '💩' : (type === '혼합' ? '🧻' : '💧'); }
-  function diaColor(type){ return type === '대변' ? '#A16207' : (type === '혼합' ? '#8A5A34' : '#A1785A'); }
+  /* v18: 기저귀 종류 '소변' · '대변' · '소변+대변' (예전에 '혼합'으로 저장된 기록도 '소변+대변'으로 보여요) */
+  var DIA_KINDS = ['소변','대변','소변+대변'];
+  function diaKind(t){
+    t = (typeof t === 'string' && t) ? t : '소변';
+    return t === '혼합' ? '소변+대변' : t;
+  }
+  function diaEmoji(type){ var k = diaKind(type); return k === '대변' ? '💩' : (k === '소변+대변' ? '🧻' : '💧'); }
+  function diaColor(type){ var k = diaKind(type); return k === '대변' ? '#A16207' : (k === '소변+대변' ? '#8A5A34' : '#A1785A'); }
 
   /* ---------- 수면 타이머 ---------- */
   var justEnded = null;
@@ -2113,7 +2119,7 @@
     var run = S.sleepRun;
     var h = '<div class="jklast">';
     h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
-    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
+    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(diaKind(ld.e.type)) : '기록 없음') + '</div></div>';
     h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
     h += '</div>';
     return h;
@@ -2821,7 +2827,7 @@
     h += '<button class="jkbtn bath" data-jk="add" data-kind="bath"><span class="ic">🛁</span><b>목욕</b><span>' + (tot.bath ? tot.bath + '회' : '기록') + '</span></button>';
     h += '</div>';
     h += '<div class="jklast">';
-    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(ld.e.type || '소변') : '기록 없음') + '</div></div>';
+    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(diaKind(ld.e.type)) : '기록 없음') + '</div></div>';
     h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
     h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
     h += '</div>';
@@ -3058,7 +3064,7 @@
       body = '<div class="tt1"><b>분유</b></div><div class="tt2"><b>' + entryMl(it.e) + ' ml</b></div>';
     }else if(it.kind === 'diaper'){
       dot = diaColor(it.e.type);
-      body = '<div class="tt1"><b>' + esc(it.e.type || '소변') + '</b></div><div class="tt2">기저귀 1장</div>';
+      body = '<div class="tt1"><b>' + esc(diaKind(it.e.type)) + '</b></div><div class="tt2">기저귀 1장</div>';
     }else if(it.kind === 'bath'){
       dot = '#38BDF8';
       body = '<div class="tt1"><b>목욕</b></div>' + (it.e.note ? '<div class="tt2">' + esc(it.e.note) + '</div>' : '<div class="tt2">원터치 기록</div>');
@@ -3115,7 +3121,7 @@
     (logsOf(date).diaper || []).forEach(function(e){
       var t = new Date(entryTime(e)).getTime();
       if(!isFinite(t) || !t) return;
-      out.push({ t: t, type: (e && e.type) || '소변' });
+      out.push({ t: t, type: diaKind(e && e.type) });
     });
     return out.sort(function(a, b){ return a.t - b.t; });
   }
@@ -3251,8 +3257,9 @@
     var avg = good.length ? Math.round(ivSum(good) / good.length) : null;
     var pee = 0, poo = 0, both = 0, lastPoo = null;
     list.forEach(function(d){
-      if(d.type === '대변'){ poo++; lastPoo = d; }
-      else if(d.type === '혼합'){ both++; lastPoo = d; }
+      var k = diaKind(d.type);
+      if(k === '대변'){ poo++; lastPoo = d; }
+      else if(k === '소변+대변'){ both++; lastPoo = d; }
       else pee++;
     });
 
@@ -3263,7 +3270,7 @@
     }
     h += '<div class="ivbig"><span>평균 텀</span><b>' + (avg != null ? fmtDur(avg) : '—') + '</b></div>';
     h += '<div class="ivmeta"><span>총 ' + list.length + '회</span><span>소변 ' + pee + '</span><span>대변 ' + poo + '</span>' +
-      (both ? '<span>둘다 ' + both + '</span>' : '') + '</div>';
+      (both ? '<span>소변+대변 ' + both + '</span>' : '') + '</div>';
     h += ivBars(good);
     h += '<div class="ivpoo">' + (lastPoo
       ? '💩 마지막 대변 ' + ivHM(lastPoo.t) + (date === todayISO() ? ' · ' + minsAgo(lastPoo.t) : '')
@@ -3564,8 +3571,8 @@
     shSub.textContent = (dObj.getMonth()+1) + '월 ' + dObj.getDate() + '일(' + W[dObj.getDay()] + ') · 종류와 시각을 고르세요';
     shBody.innerHTML =
       '<div class="fchips" style="grid-template-columns:repeat(3,1fr)">' +
-        ['소변','대변','혼합'].map(function(t, i){
-          return '<button type="button" class="fchip2' + (i === 0 ? ' on' : '') + '" data-chip="diaType" data-val="' + t + '" id="dc_' + t + '">' + diaEmoji(t) + ' ' + t + '</button>';
+        DIA_KINDS.map(function(t, i){
+          return '<button type="button" class="fchip2' + (i === 0 ? ' on' : '') + '" data-chip="diaType" data-val="' + t + '" id="dc_' + i + '">' + diaEmoji(t) + ' ' + t + '</button>';
         }).join('') +
       '</div>' +
       '<input type="hidden" id="diaType" value="소변">' +
@@ -3689,13 +3696,14 @@
       };
     }else if(kind === 'diaper'){
       shTitle.textContent = '🧷 기저귀 기록 수정';
-      shSub.textContent = dateTxt + ' · ' + nowHM(tObj) + ' · ' + (rec.type || '소변');
+      var curKind = diaKind(rec.type);
+      shSub.textContent = dateTxt + ' · ' + nowHM(tObj) + ' · ' + curKind;
       shBody.innerHTML =
         '<div class="fchips" style="grid-template-columns:repeat(3,1fr)">' +
-          ['소변','대변','혼합'].map(function(t){
-            return '<button type="button" class="fchip2' + ((rec.type || '소변') === t ? ' on' : '') + '" data-chip="edType" data-val="' + t + '">' + diaEmoji(t) + ' ' + t + '</button>';
+          DIA_KINDS.map(function(t){
+            return '<button type="button" class="fchip2' + (curKind === t ? ' on' : '') + '" data-chip="edType" data-val="' + t + '">' + diaEmoji(t) + ' ' + t + '</button>';
           }).join('') +
-        '</div><input type="hidden" id="edType" value="' + esc(rec.type || '소변') + '">' +
+        '</div><input type="hidden" id="edType" value="' + esc(curKind) + '">' +
         '<label class="fl" for="ed_t">기록 시각<input id="ed_t" type="time" value="' + nowHM(tObj) + '"></label>';
       shSave.textContent = '수정 저장';
       shDanger.style.display = 'block';
@@ -4221,7 +4229,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v17</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v18</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4272,7 +4280,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v17 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v18 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
