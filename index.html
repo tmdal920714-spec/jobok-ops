@@ -602,6 +602,40 @@
   .jksub button{flex:1;height:31px;border-radius:8px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-0.02em;white-space:nowrap}
   .jksub button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.09)}
 
+  /* ---------- v17 키·몸무게 성장 기록 ---------- */
+  .groc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:11px 11px 8px;margin-top:10px}
+  .groh{display:flex;align-items:center;gap:6px}
+  .groh h3{margin:0;font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap}
+  .groadd{flex:none;margin-left:auto;height:25px;padding:0 9px;border-radius:7px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-deep);font-size:9.5px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+  .groadd:active{background:var(--accent-line)}
+  .groduo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .gcell{min-width:0;border:1px solid var(--line2);background:linear-gradient(180deg,#F8FBFF,#fff);border-radius:10px;padding:8px 9px 7px}
+  .gcell .gl{display:block;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:-0.03em;white-space:nowrap}
+  .gval{display:flex;align-items:baseline;gap:3px;margin-top:1px;min-width:0}
+  .gval b{font-size:23px;font-weight:900;line-height:1.1;letter-spacing:-0.055em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .gval em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-0.02em}
+  .gsub{margin-top:3px;font-size:9px;font-weight:800;color:var(--accent-deep);letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gsub.old{color:var(--muted)}
+  .gdelta{margin-top:2px;font-size:8.5px;font-weight:800;color:#047857;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gdelta.none{color:var(--faint);font-weight:700}
+  .gdelta.down{color:#B45309}
+  .groempty{padding:11px 2px 7px;text-align:center;font-size:9.5px;font-weight:700;color:var(--faint);line-height:1.5;word-break:keep-all}
+  .grotog{width:100%;display:flex;align-items:center;gap:5px;margin-top:9px;padding:7px 1px 2px;border-top:1px solid var(--line2);text-align:left}
+  .grotog span{font-size:9.5px;font-weight:800;color:var(--ink2);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .grotog i{margin-left:auto;font-style:normal;font-size:8.5px;font-weight:800;color:var(--accent-deep)}
+  .grlist{padding-top:2px}
+  .grorow{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px dashed var(--line2)}
+  .grorow:first-child{border-top:0}
+  .grdate{flex:none;width:44px;text-align:left;font-size:9.5px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;line-height:1.25}
+  .grdate i{display:block;font-style:normal;font-size:7.5px;font-weight:700;color:var(--faint)}
+  .grvals{flex:1;min-width:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;text-align:left}
+  .grv{font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink);background:var(--soft2);border:1px solid var(--line2);border-radius:5px;padding:1px 5px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .grv.miss{color:var(--faint);background:#fff;border-style:dashed;font-weight:700}
+  .grnote{font-style:normal;font-size:8.5px;font-weight:700;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .grdel{flex:none;width:22px;height:22px;border-radius:6px;color:var(--faint);font-size:11px;font-weight:800;display:grid;place-items:center}
+  .grdel:active{background:var(--red-soft);color:var(--red)}
+  .grsheet{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
   /* day nav */
   .datenav{display:flex;align-items:center;gap:5px;margin:2px 0 8px}
   .datenav .dm{flex:1;text-align:center;min-width:0}
@@ -954,6 +988,7 @@
       madeAt: t,
       baby: { birth:'2026-10-01' },
       logs: {},
+      growth: [],
       sampleCleared: true,
       inv: [
         { id:'formula', emoji:'🍼', name:'압타밀 프로푸트라 1단계', spec:'800g 1통 ≈ 5,797ml · 100ml = 3스푼(13.8g)', unit:'통',
@@ -1080,10 +1115,28 @@
     normalizeLedger(o);
     normalizeNotes(o);
     normalizeHouse(o);
+    normalizeGrowth(o);
     /* v6: 오늘만 유지되는 체크 상태(달력 일정·체험단) — 2주 지난 기록은 정리 */
     if(!o.dayDone || typeof o.dayDone !== 'object') o.dayDone = {};
     var keepFrom = isoDate(addDays(new Date(), -14));
     Object.keys(o.dayDone).forEach(function(k){ if(String(k) < keepFrom) delete o.dayDone[k]; });
+  }
+
+  /* v17: 하린이 키·몸무게 누적 기록 (몸무게·키 둘 중 하나만 있어도 한 줄) */
+  function normalizeGrowth(o){
+    if(!Array.isArray(o.growth)) o.growth = [];
+    o.growth = o.growth.filter(function(g){
+      return g && typeof g === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(g.date || ''));
+    }).map(function(g){
+      g.id = g.id || uid('gr');
+      g.date = String(g.date);
+      var w = (g.weight == null || g.weight === '') ? null : Number(g.weight);
+      var ht = (g.height == null || g.height === '') ? null : Number(g.height);
+      g.weight = (w != null && isFinite(w) && w > 0) ? Math.round(w * 10) / 10 : null;
+      g.height = (ht != null && isFinite(ht) && ht > 0) ? Math.round(ht * 10) / 10 : null;
+      g.note = (typeof g.note === 'string') ? g.note.slice(0, 80) : '';
+      return g;
+    }).filter(function(g){ return g.weight != null || g.height != null; });
   }
 
   /* 추가일정(할 일) · 처음 한 번만 예시 1건을 넣고, 직접 지우면 다시 넣지 않음 */
@@ -2741,6 +2794,7 @@
 
   function renderJobok(){
     var h = jkSummary();
+    h += jkGrowth();
     h += '<div class="jksub">' +
       '<button class="' + (jkView === 'log' ? 'on' : '') + '" data-jk="view" data-v="log">기록</button>' +
       '<button class="' + (jkView === 'interval' ? 'on' : '') + '" data-jk="view" data-v="interval">시간 텀</button>' +
@@ -2775,6 +2829,168 @@
     h += '<button class="hintlink" data-jk="sleep-manual">잊고 못 눌렀어요 · 수면 직접 입력 (시작~종료)</button>';
     h += '</div>';
     return h;
+  }
+
+  /* ---------- v17 키·몸무게 성장 기록 ---------- */
+  var groOpen = false;                       /* 누적 기록 펼침 상태 */
+
+  function growthValid(v){ return v != null && v !== '' && isFinite(Number(v)) && Number(v) > 0; }
+  function growthNum(v){ return Math.round(Number(v) * 10) / 10; }
+  function growthSorted(){                  /* 최신 날짜가 먼저 */
+    return (S.growth || []).slice().sort(function(a, b){
+      if(a.date === b.date) return 0;
+      return a.date < b.date ? 1 : -1;
+    });
+  }
+  function growthLatest(key){               /* 키와 몸무게는 따로 — 각각 가장 최근 유효 값 */
+    var list = growthSorted();
+    for(var i = 0; i < list.length; i++){
+      if(growthValid(list[i][key])) return { v:Number(list[i][key]), date:list[i].date, id:list[i].id };
+    }
+    return null;
+  }
+  function growthPrevVal(key, date){        /* 그 날짜보다 앞선 가장 가까운 기록 */
+    var list = (S.growth || []).filter(function(g){ return g.date < date && growthValid(g[key]); })
+      .sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+    return list.length ? Number(list[0][key]) : null;
+  }
+  function growthMD(date){ return String(date || '').slice(5).replace('-', '.'); }
+  function growthAgo(date){
+    var d = dayDiff(date, todayISO());
+    if(d < 0) return growthMD(date) + ' 입력';
+    if(d === 0) return '오늘 입력 (' + growthMD(date) + ')';
+    return d + '일 전 입력 (' + growthMD(date) + ')';
+  }
+  function growthDelta(key, latest, unit){
+    if(!latest) return { txt:'', down:false };
+    var prev = growthPrevVal(key, latest.date);
+    if(prev == null) return { txt:'첫 기록', down:false };
+    var diff = Math.round((latest.v - prev) * 10) / 10;
+    if(!diff) return { txt:'직전 ' + growthNum(prev).toFixed(1) + unit + ' 그대로', down:false };
+    return { txt:(diff > 0 ? '+' : '') + diff.toFixed(1) + unit, down:diff < 0 };
+  }
+  function growthCell(key, label, unit){
+    var g = growthLatest(key);
+    if(!g){
+      return '<div class="gcell"><span class="gl">' + label + '</span>' +
+        '<div class="gval"><b>—</b><em>' + unit + '</em></div>' +
+        '<div class="gsub old">아직 기록 없음</div></div>';
+    }
+    var d = dayDiff(g.date, todayISO());
+    var dl = growthDelta(key, g, unit);
+    return '<div class="gcell">' +
+      '<span class="gl">' + label + '</span>' +
+      '<div class="gval"><b>' + growthNum(g.v).toFixed(1) + '</b><em>' + unit + '</em></div>' +
+      '<div class="gsub' + (d > 3 ? ' old' : '') + '">' + growthAgo(g.date) + '</div>' +
+      '<div class="gdelta' + (dl.down ? ' down' : '') + (dl.txt === '첫 기록' ? ' none' : '') + '">' + dl.txt + '</div>' +
+      '</div>';
+  }
+  function jkGrowth(){
+    var list = growthSorted(), n = list.length;
+    var h = '<div class="groc">';
+    h += '<div class="groh"><h3>📏 하린이 키 · 몸무게</h3><button class="groadd" data-jk="growth-add">+ 입력</button></div>';
+    h += '<div class="groduo">' + growthCell('weight', '몸무게', 'kg') + growthCell('height', '키', 'cm') + '</div>';
+    if(!n){
+      h += '<div class="groempty">매일 아니어도 돼요 · 생각날 때 한 번씩 남기면 돼요</div>';
+    }else{
+      h += '<button class="grotog" data-jk="growth-toggle"><span>누적 기록 ' + n + '건</span><i>' + (groOpen ? '접기 ▴' : '펼치기 ▾') + '</i></button>';
+      if(groOpen){
+        h += '<div class="grlist">';
+        list.forEach(function(g){
+          var w = growthValid(g.weight) ? growthNum(g.weight).toFixed(1) + 'kg' : '';
+          var ht = growthValid(g.height) ? growthNum(g.height).toFixed(1) + 'cm' : '';
+          var dt = parseDate(g.date);
+          h += '<div class="grorow">' +
+            '<button class="grdate" data-jk="growth-edit" data-id="' + esc(g.id) + '">' + growthMD(g.date) + '<i>' + W[dt.getDay()] + '</i></button>' +
+            '<button class="grvals" data-jk="growth-edit" data-id="' + esc(g.id) + '">' +
+              (w ? '<i class="grv">' + w + '</i>' : '<i class="grv miss">몸무게 —</i>') +
+              (ht ? '<i class="grv">' + ht + '</i>' : '<i class="grv miss">키 —</i>') +
+              (g.note ? '<i class="grnote">' + esc(g.note) + '</i>' : '') +
+            '</button>' +
+            '<button class="grdel" data-jk="growth-del" data-id="' + esc(g.id) + '" aria-label="삭제">✕</button>' +
+            '</div>';
+        });
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* 키·몸무게 입력/수정 시트 */
+  function openGrowthSheet(id){
+    var rec = id ? (S.growth || []).filter(function(g){ return g.id === id; })[0] : null;
+    if(id && !rec){ toast('기록을 찾지 못했어요', 'warn'); return; }
+    shTitle.textContent = rec ? '📏 키·몸무게 수정' : '📏 키·몸무게 입력';
+    shSub.textContent = rec
+      ? growthMD(rec.date) + ' 기록 · 몸무게와 키 중 하나만 고쳐도 돼요'
+      : '매일 아니어도 괜찮아요 · 둘 중 하나만 넣어도 저장돼요';
+    shBody.innerHTML =
+      '<label class="fl" for="grDate">날짜<input id="grDate" type="date" max="' + todayISO() + '" value="' + (rec ? rec.date : todayISO()) + '"></label>' +
+      '<div class="grsheet">' +
+        '<label class="fl" for="grW">몸무게 (kg)<input id="grW" type="number" inputmode="decimal" step="0.1" min="0" placeholder="예: 6.4" value="' + (rec && rec.weight != null ? rec.weight : '') + '"></label>' +
+        '<label class="fl" for="grH">키 (cm)<input id="grH" type="number" inputmode="decimal" step="0.1" min="0" placeholder="예: 58.2" value="' + (rec && rec.height != null ? rec.height : '') + '"></label>' +
+      '</div>' +
+      '<label class="fl" for="grNote">메모 (선택)<input id="grNote" type="text" value="' + esc(rec && rec.note ? rec.note : '') + '" placeholder="예: 소아과 4개월 검진"></label>' +
+      '<p class="fhint">숫자는 소수점 한 자리까지 담아요 · 같은 날짜에 또 저장하면 그날 기록에 이어 담겨요.</p>';
+    shSave.textContent = rec ? '수정 저장' : '저장';
+    if(rec){
+      shDanger.style.display = 'block';
+      shDanger.textContent = '이 기록 삭제';
+      shDanger.onclick = function(){ closeSheet(); setTimeout(function(){ deleteGrowth(rec.id); }, 40); };
+    }else{
+      shDanger.style.display = 'none';
+      shDanger.onclick = null;
+    }
+    sheetSaveFn = function(){
+      var dateEl = document.getElementById('grDate'), wEl = document.getElementById('grW'),
+          hEl = document.getElementById('grH'), nEl = document.getElementById('grNote');
+      var date = dateEl ? dateEl.value : '';
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast('날짜를 골라 주세요.', 'warn'); return false; }
+      if(date > todayISO()){ toast('오늘까지의 기록만 담을 수 있어요.', 'warn'); return false; }
+      var wRaw = wEl ? String(wEl.value).trim() : '', hRaw = hEl ? String(hEl.value).trim() : '';
+      var w = wRaw === '' ? null : Number(wRaw), ht = hRaw === '' ? null : Number(hRaw);
+      if(w != null && (!isFinite(w) || w <= 0 || w > 40)){ toast('몸무게를 확인해 주세요. (0~40kg)', 'warn'); return false; }
+      if(ht != null && (!isFinite(ht) || ht <= 0 || ht > 150)){ toast('키를 확인해 주세요. (0~150cm)', 'warn'); return false; }
+      if(w == null && ht == null){ toast('몸무게나 키 중 하나는 넣어 주세요.', 'warn'); return false; }
+      w = w == null ? null : growthNum(w);
+      ht = ht == null ? null : growthNum(ht);
+      var note = nEl ? String(nEl.value || '').trim().slice(0, 80) : '';
+      var same = null;
+      if(rec){
+        same = (S.growth || []).filter(function(g){ return g.id !== rec.id && g.date === date; })[0] || null;
+      }else{
+        same = (S.growth || []).filter(function(g){ return g.date === date; })[0] || null;
+      }
+      if(same){
+        /* 같은 날짜 기록이 이미 있으면 그 줄에 합쳐요 (중복 행을 만들지 않음) */
+        if(w != null) same.weight = w;
+        if(ht != null) same.height = ht;
+        if(note) same.note = note;
+        if(rec) S.growth = (S.growth || []).filter(function(g){ return g.id !== rec.id; });
+      }else if(rec){
+        rec.date = date;
+        if(w != null) rec.weight = w;
+        if(ht != null) rec.height = ht;
+        rec.note = note;
+      }else{
+        S.growth = S.growth || [];
+        S.growth.push({ id:uid('gr'), date:date, weight:w, height:ht, note:note });
+      }
+      save(); renderCurrent(); updateHeader();
+      toast('📏 ' + growthMD(date) + (same ? ' 기록에 담았어요' : ' 키·몸무게 기록!'), 'good');
+      closeSheet();
+    };
+    sheetEl.classList.add('open');
+  }
+
+  function deleteGrowth(id){
+    var rec = (S.growth || []).filter(function(g){ return g.id === id; })[0];
+    if(!rec) return;
+    if(!confirm('하린이 ' + growthMD(rec.date) + ' 키·몸무게 기록을 지울까요?')) return;
+    S.growth = (S.growth || []).filter(function(g){ return g.id !== id; });
+    save(); renderCurrent(); updateHeader();
+    toast('기록을 지웠어요', 'good');
   }
 
   function dayNav(){
@@ -3574,6 +3790,10 @@
     if(act === 'period'){ jkPeriod = ds.p; renderJobok(); return; }
     if(act === 'week'){ jkWeek = Number(ds.n); renderJobok(); return; }
     if(act === 'sleep-manual'){ openSleepManual(jkDate); return; }
+    if(act === 'growth-add'){ openGrowthSheet(null); return; }
+    if(act === 'growth-edit'){ openGrowthSheet(ds.id); return; }
+    if(act === 'growth-del'){ deleteGrowth(ds.id); return; }
+    if(act === 'growth-toggle'){ groOpen = !groOpen; renderJobok(); return; }
   });
 
   /* ===================== 달력 ===================== */
@@ -4001,7 +4221,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v16</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v17</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4052,7 +4272,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v16 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v17 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -5025,9 +5245,12 @@
     var o;
     try{ o = JSON.parse(JSON.stringify(remote)); }catch(e){ return false; }
     var remoteHasHouse = Array.isArray(o.housework) && o.housework.length > 0;
+    var remoteHasGrowth = Array.isArray(o.growth) && o.growth.length > 0;
     try{ normalize(o); }catch(e){}
     /* 서버에 집안일 목록이 아직 없으면 이 폰 목록을 지켜요(예전 서버 데이터 덮어쓰기 방지) */
     if(!remoteHasHouse && Array.isArray(S.housework) && S.housework.length) o.housework = S.housework;
+    /* v17: 예전 버전을 쓰는 다른 기기가 올린 상태에 키·몸무게가 없으면 이 폰 기록을 지켜요 */
+    if(!remoteHasGrowth && Array.isArray(S.growth) && S.growth.length) o.growth = S.growth;
     if(!o.sampleCleared){ resetBabyLogs(o); o.sampleCleared = true; }
     applyingRemote = true;
     S = o;
