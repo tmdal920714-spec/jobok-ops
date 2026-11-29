@@ -2297,11 +2297,10 @@
     var h = '<div class="tdhero">';
     h += '<div class="tdhead"><div class="ttl">';
     h += '<h2>📋 오늘의 할 일' + (rowsLeft ? '<span class="cnt">' + rowsLeft + '</span>' : '') + '</h2>';
-    h += '<p>' + todayLabel() + ' · 위에서부터 하나씩 체크</p>';
     h += '</div><button class="tdadd" data-act="add-note">+ 추가일정</button></div>';
 
     if(checks.length){
-      h += '<div class="tdprog"><span class="pb"><i style="width:' + pctDone + '%"></i></span><span class="pt">체크 ' + doneCnt + '/' + checks.length + '</span></div>';
+      h += '<div class="tdprog"><span class="pb"><i style="width:' + pctDone + '%"></i></span></div>';
     }
 
     if(totalRows){
