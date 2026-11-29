@@ -2299,7 +2299,7 @@
     h += '<h2>📋 오늘의 할 일' + (rowsLeft ? '<span class="cnt">' + rowsLeft + '</span>' : '') + '</h2>';
     h += '</div><button class="tdadd" data-act="add-note">+ 추가일정</button></div>';
 
-    if(checks.length){
+    if(checks.length && doneCnt > 0){
       h += '<div class="tdprog"><span class="pb"><i style="width:' + pctDone + '%"></i></span></div>';
     }
 
