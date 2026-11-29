@@ -669,7 +669,13 @@
   .tlbody .tt1 em{font-style:normal;font-size:8px;font-weight:800;color:var(--faint);background:var(--soft2);border:1px solid var(--line2);border-radius:4px;padding:1px 5px}
   .tlbody .tt2{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.5}
   .tlbody .tt2 b{color:var(--ink2);font-weight:800;font-variant-numeric:tabular-nums}
-  .tlbody .tt3{display:block;font-size:9px;color:var(--faint);font-weight:700;margin-top:1px}
+  .tlbody .tt3{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:9px;color:var(--faint);font-weight:700;margin-top:3px}
+  /* v20: 기록 타임라인 수면 배지 */
+  .slk{display:inline-flex;align-items:center;justify-content:center;flex:none;height:17px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:900;letter-spacing:-0.03em;border:1px solid;line-height:1;white-space:nowrap}
+  .slk.night{color:#B45309;background:#FEF3C7;border-color:#FCD34D}
+  .slk.nap{color:#1D4ED8;background:#EFF6FF;border-color:#BFDBFE}
+  .slnote{display:inline-flex;align-items:center;gap:3px;max-width:100%;height:17px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:800;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.02em}
+  .slnote em{font-style:normal;font-size:8px;line-height:1}
   .tlgaprow{display:flex;gap:8px;align-items:center;height:20px}
   .tlgaprow .tltime{font-size:8px;color:#CBD5E1;padding-top:0;font-weight:700}
   .tlgaprow .tlmid{width:14px;padding-top:0;justify-content:center}
@@ -720,6 +726,16 @@
   .ivb b{font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
   .ivb s{text-decoration:none;flex:none;font-size:8.5px;font-weight:800;color:#4338CA;background:#EEF2FF;border:1px solid #DDD6FE;border-radius:5px;padding:0 5px;line-height:1.7;white-space:nowrap}
   .ivb s.ivnb{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
+  /* v20: 수면 텀 — 종류(밤잠·낮잠) 배지를 왼쪽으로, 메모는 민트 배지로 */
+  .ivrow.slrow{gap:6px}
+  .ivk{flex:none;width:31px;height:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-size:8.5px;font-weight:900;letter-spacing:-0.03em;border:1px solid;line-height:1;white-space:nowrap}
+  .ivk.night{color:#B45309;background:#FEF3C7;border-color:#FCD34D}
+  .ivk.nap{color:#1D4ED8;background:#EFF6FF;border-color:#BFDBFE}
+  .ivsleepnote{display:inline-flex;align-items:center;gap:3px;max-width:100%;height:18px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:800;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.02em}
+  .ivsleepnote em{font-style:normal;font-size:8px;line-height:1}
+  .ivc.sleep .ivawakerow{padding-left:100px}
+  .ivmeta span.mnap{color:#1D4ED8;background:#EFF6FF;border-color:#BFDBFE}
+  .ivmeta span.mnight{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
   .ivg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;max-width:52%}
   .ivgap{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:8px;font-size:9px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;border:1px solid;letter-spacing:-0.02em}
   .ivgap.ok{color:#047857;background:#ECFDF5;border-color:#A7F3D0}
@@ -728,7 +744,7 @@
   .ivgap.none{color:#94A3B8;background:#F8FAFC;border-color:#EDF1F6}
   .ivg small{font-size:7.5px;font-weight:700;color:var(--faint);white-space:nowrap}
   .ivawakerow{display:flex;align-items:center;gap:6px;padding:4px 0 4px 50px}
-  .ivawakebadge{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 7px;border-radius:9px;background:#EEF2FF;border:1px dashed #C7D2FE;color:#4338CA;font-size:8.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ivawakebadge{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 7px;border-radius:9px;background:#F5F3FF;border:1px dashed #C4B5FD;color:#6D28D9;font-size:8.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
   .ivempty{padding:14px 2px 12px;text-align:center;font-size:10.5px;color:var(--faint);font-weight:700}
   .ivhint{font-size:9px;color:var(--faint);line-height:1.5;font-weight:600;margin:7px 0 3px;word-break:keep-all}
 
@@ -2560,7 +2576,8 @@
       '</div>' +
       '<label class="fl" for="sleepStart">시작 시각<input id="sleepStart" type="time" value="' + nowHM(new Date(rec.t)) + '"></label>' +
       '<label class="fl" for="sleepEnd">종료 시각<input id="sleepEnd" type="time" value="' + (rec.e ? nowHM(new Date(rec.e)) : nowHM(new Date())) + '"></label>' +
-      '<div class="fprev" id="sleepPrev"></div>';
+      '<div class="fprev" id="sleepPrev"></div>' +
+      '<label class="fl" for="sleepNote">메모 (선택)<input id="sleepNote" type="text" value="' + esc(rec.note || '') + '" placeholder="통잠, 쪽쪽이, 칭얼거림 등"></label>';
     shSave.textContent = '저장';
     shDanger.style.display = 'none';
     shDanger.onclick = null;
@@ -2586,6 +2603,8 @@
       if(ne.getTime() <= ns.getTime()){ toast('종료가 시작보다 빨라요. 시각을 다시 골라 주세요.', 'warn'); return false; }
       rec.t = ns.toISOString();
       rec.e = ne.toISOString();
+      var nEl = document.getElementById('sleepNote');
+      rec.note = nEl ? String(nEl.value || '').trim().slice(0, 40) : (rec.note || '');
       save(); renderCurrent();
       toast('수면 ' + fmtDur(durOf(rec)) + ' · 오늘 총 ' + fmtDur(totalSleepMin()), 'good');
       closeSheet();
@@ -3072,9 +3091,9 @@
     }else{
       dot = '#6366F1';
       var e2 = it.e.e ? nowHM(new Date(it.e.e)) : '진행 중';
-      body = '<div class="tt1"><b>' + esc(it.e.kind || '잠') + '</b><em>~' + e2 + '</em></div>' +
+      body = '<div class="tt1"><span class="slk ' + (it.e.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(it.e.kind || '잠') + '</span><em>~' + e2 + '</em></div>' +
         '<div class="tt2"><b>' + fmtDur(durOf(it.e)) + '</b></div>' +
-        (it.e.note ? '<div class="tt3">' + esc(it.e.note) + '</div>' : '');
+        (it.e.note ? '<div class="tt3"><span class="slnote"><em>📝</em>' + esc(it.e.note) + '</span></div>' : '');
     }
     return '<button class="tlrow" ' + ds + '>' +
       '<span class="tltime">' + time + '</span>' +
@@ -3113,7 +3132,7 @@
         if(!open && !e.e) return;              /* 끝난 시간이 없으면 건너뜀 */
         en = st + 60000;
       }
-      out.push({ st: st, en: en, kind: e.kind || '잠', open: !!open });
+      out.push({ st: st, en: en, kind: e.kind || '잠', open: !!open, note: (typeof e.note === 'string' ? e.note : '') });
     });
     return out.sort(function(a, b){ return a.st - b.st; });
   }
@@ -3229,18 +3248,21 @@
       '<div class="ivaw"><span>평균 깨시</span><b>' + (avgAw != null ? fmtDur(avgAw) : '—') + '</b></div>' +
       '</div>';
     h += '<div class="ivmeta"><span>총 수면 ' + fmtDur(durSum) + '</span>' +
-      (nap ? '<span>낮잠 ' + fmtDur(nap) + '</span>' : '') +
-      (night ? '<span>밤잠 ' + fmtDur(night) + '</span>' : '') + '</div>';
+      (nap ? '<span class="mnap">☀️ 낮잠 ' + fmtDur(nap) + '</span>' : '') +
+      (night ? '<span class="mnight">🌙 밤잠 ' + fmtDur(night) + '</span>' : '') + '</div>';
     h += '<div class="ivrows">';
     list.forEach(function(s, k){
       if(k > 0){
         g = ivMin(s.st - list[k - 1].en);
         if(g > 0) h += '<div class="ivawakerow"><span class="ivawakebadge">깨시 ' + fmtDur(g) + '</span></div>';
       }
-      h += '<div class="ivrow">' +
+      h += '<div class="ivrow slrow">' +
+        '<span class="ivk ' + (s.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(s.kind) + '</span>' +
         '<span class="ivt">' + ivHM(s.st) + '<i>~' + (s.open ? '자는 중' : ivHM(s.en)) + '</i></span>' +
         '<span class="ivmid"><i class="ivdot"></i></span>' +
-        '<span class="ivb"><b>' + fmtDur(ivMin(s.en - s.st)) + '</b><s' + (s.kind === '밤잠' ? ' class="ivnb"' : '') + '>' + esc(s.kind) + '</s></span>' +
+        '<span class="ivb"><b>' + fmtDur(ivMin(s.en - s.st)) + '</b>' +
+          (s.note ? '<span class="ivsleepnote"><em>📝</em>' + esc(s.note) + '</span>' : '') +
+        '</span>' +
         '</div>';
     });
     h += '</div>';
@@ -3623,7 +3645,8 @@
       '<input type="hidden" id="slKind" value="낮잠">' +
       '<label class="fl" for="slStart">시작 시각<input id="slStart" type="time" value="' + nowHM(st) + '"></label>' +
       '<label class="fl" for="slEnd">종료 시각<input id="slEnd" type="time" value="' + nowHM(now) + '"></label>' +
-      '<div class="fprev" id="slPrev"></div>';
+      '<div class="fprev" id="slPrev"></div>' +
+      '<label class="fl" for="slNote">메모 (선택)<input id="slNote" type="text" value="" placeholder="통잠, 쪽쪽이, 칭얼거림 등"></label>';
     shSave.textContent = '수면 저장';
     shDanger.style.display = 'none';
     shDanger.onclick = null;
@@ -3643,7 +3666,11 @@
       if(b.getTime() <= a.getTime()){ toast('종료가 시작보다 빨라요.', 'warn'); return false; }
       if(b.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
       var kind = document.getElementById('slKind').value || '낮잠';
-      logsOf(isoDate(a)).sleep.push({ id:uid('s'), t:localISO(a), e:localISO(b), kind:kind });
+      var noteEl = document.getElementById('slNote');
+      var note = noteEl ? String(noteEl.value || '').trim().slice(0, 40) : '';
+      var rec = { id:uid('s'), t:localISO(a), e:localISO(b), kind:kind };
+      if(note) rec.note = note;
+      logsOf(isoDate(a)).sleep.push(rec);
       save(); renderCurrent(); updateHeader();
       toast('🌙 ' + kind + ' ' + fmtDur(Math.round((b-a)/60000)) + ' 저장했어요', 'good');
       closeSheet();
@@ -3749,7 +3776,8 @@
         '</div><input type="hidden" id="slKind2" value="' + esc(rec.kind || '낮잠') + '">' +
         '<label class="fl" for="sk_s">시작 시각<input id="sk_s" type="time" value="' + nowHM(new Date(rec.t)) + '"></label>' +
         '<label class="fl" for="sk_e">종료 시각<input id="sk_e" type="time" value="' + (rec.e ? nowHM(new Date(rec.e)) : nowHM(new Date())) + '"></label>' +
-        '<div class="fprev" id="skPrev"></div>';
+        '<div class="fprev" id="skPrev"></div>' +
+        '<label class="fl" for="sk_note">메모 (선택)<input id="sk_note" type="text" value="' + esc(rec.note || '') + '" placeholder="통잠, 쪽쪽이, 칭얼거림 등"></label>';
       shSave.textContent = '수정 저장';
       shDanger.style.display = 'block';
       shDanger.textContent = '이 기록 삭제';
@@ -3770,6 +3798,8 @@
         if(b.getTime() <= a.getTime()){ toast('종료가 시작보다 빨라요.', 'warn'); return false; }
         rec.t = localISO(a); rec.e = localISO(b);
         rec.kind = document.getElementById('slKind2').value || '낮잠';
+        var skNote = document.getElementById('sk_note');
+        rec.note = skNote ? String(skNote.value || '').trim().slice(0, 40) : (rec.note || '');
         save(); renderCurrent(); updateHeader();
         toast('수면 기록을 수정했어요', 'good');
         closeSheet();
@@ -4230,7 +4260,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v19</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v20</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4281,7 +4311,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v19 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v20 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
