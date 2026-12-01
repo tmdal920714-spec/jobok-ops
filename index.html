@@ -613,7 +613,7 @@
   .jkbtn:active{transform:scale(.96);background:var(--soft2)}
   .jkbtn .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;line-height:1;color:#fff;box-shadow:0 2px 6px rgba(15,23,42,.10)}
   .jkbtn.feed .ic{background:#F59E0B}
-  .jkbtn.diaper .ic{background:#A1785A}
+  .jkbtn.diaper .ic{background:#5C89AB}
   .jkbtn.sleep .ic{background:#6366F1}
   .jkbtn.bath .ic{background:#38BDF8}
   .jkbtn.sleeping{background:var(--accent-soft);border-color:var(--accent-line)}
@@ -806,12 +806,12 @@
   .ivempty{padding:14px 2px 12px;text-align:center;font-size:10.5px;color:var(--faint);font-weight:700}
   .ivhint{font-size:9px;color:var(--faint);line-height:1.5;font-weight:600;margin:7px 0 3px;word-break:keep-all}
 
-  /* ---------- v24: 기저귀 SVG 아이콘 (핀 🧷 → 기저귀 모양) ---------- */
+  /* ---------- v25: 기저귀 3D 컬러 아이콘 (2D 선 → 입체 컬러) ---------- */
   .diaic{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:0;flex:none;vertical-align:-.1em}
-  .diaic svg{display:block;width:100%;height:100%}
+  .diaic svg{display:block;width:100%;height:100%;overflow:visible}
   .ivh .ivic .diaic{width:16px;height:16px}
-  .jkbtn .ic .diaic{width:24px;height:24px;color:#fff}
-  .iic .diaic{width:20px;height:20px}
+  .jkbtn .ic .diaic{width:27px;height:27px;color:#fff}
+  .iic .diaic{width:21px;height:21px}
   .ivchips .diaic{width:12px;height:12px;vertical-align:-.22em;margin-right:2px}
   .sharechip .diaic{width:12px;height:12px;vertical-align:-.2em}
   .hint .diaic{width:11px;height:11px;vertical-align:-.16em}
@@ -982,6 +982,7 @@
 </style>
 </head>
 <body>
+
 
 <header class="topbar">
   <div class="in">
@@ -1740,14 +1741,40 @@
   function diaEmoji(type){ var k = diaKind(type); return k === '대변' ? '💩' : (k === '소변+대변' ? '🧻' : '💧'); }
   function diaColor(type){ var k = diaKind(type); return k === '대변' ? '#A16207' : (k === '소변+대변' ? '#8A5A34' : '#A1785A'); }
 
-  /* ---------- v24: 기저귀 SVG 아이콘 (핀 🧷 → 누가 봐도 기저귀 모양) ---------- */
-  /* Tabler Icons 'diaper'(MIT)를 그대로 쓰고, 놓이는 자리 색(currentColor)을 따라가게 했어요. */
-  var DIA_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M3 8.32c0-.58 0-.87.04-1.11a2.7 2.7 0 0 1 2.17-2.17C5.45 5 5.74 5 6.32 5h11.36c.58 0 .87 0 1.11.04a2.7 2.7 0 0 1 2.17 2.17c.04.24.04.53.04 1.11V11a9 9 0 0 1-18 0z"/>' +
-    '<path d="M17 9h4M3 9h4"/>' +
-    '<path d="M14.25 19.7v-1.4a6.3 6.3 0 0 1 6.3-6.3m-10.8 7.7v-1.4a6.3 6.3 0 0 0-6.3-6.3"/>' +
-    '</svg>';
-  function diaIcon(){ return '<span class="diaic">' + DIA_SVG + '</span>'; }
+  /* ---------- v25: 기저귀 SVG 아이콘 (2D 선 → 입체 컬러 3D 기저귀) ---------- */
+  /* 옆의 🍼·🛁·🌙 이모지와 같은 결: 흰 천 그라데이션 + 민트/스카이 허리밴드 + 찍찍이 탭 + 별 프린트.
+     아이콘마다 <defs> 그라데이션 id에 번호를 붙여(diaB1·diaB2…) 서로 겹치지 않게 했어요. */
+  var diaSeq = 0;
+  function diaIcon(){
+    diaSeq++;
+    var n = String(diaSeq);
+    var bd = 'diaB' + n, sh = 'diaS' + n, bw = 'diaW' + n, tb = 'diaT' + n;
+    return '<span class="diaic"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">' +
+      '<defs>' +
+        '<linearGradient id="' + bd + '" x1="20" y1="15" x2="46" y2="52" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0" stop-color="#FFFFFF"/><stop offset=".38" stop-color="#FDFEFF"/><stop offset=".72" stop-color="#EDF6FD"/><stop offset="1" stop-color="#CFE5F6"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="' + sh + '" cx=".5" cy=".95" r=".65">' +
+          '<stop offset="0" stop-color="#9EC6E5" stop-opacity=".45"/><stop offset=".55" stop-color="#C8E0F2" stop-opacity=".16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="' + bw + '" x1="32" y1="9.6" x2="32" y2="20" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0" stop-color="#D6FCF2"/><stop offset=".28" stop-color="#96EBE6"/><stop offset=".72" stop-color="#4CC0DB"/><stop offset="1" stop-color="#2B9DC7"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + tb + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#C6F4FD"/><stop offset=".5" stop-color="#6BC9EA"/><stop offset="1" stop-color="#2E96BE"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<path d="M12.2 15.6h39.6c1.8 0 2.8 1.1 2.9 3 .3 6-.1 11.2-1.8 16-1.7 4.7-4.3 8.6-7.3 11.2-1.6 1.4-3.6 2.1-5.6 2.1-2.8 0-4.8-2.3-5.5-5.7-.5-2.2-1.2-3.5-2.4-3.5s-1.9 1.3-2.4 3.5c-.7 3.4-2.7 5.7-5.5 5.7-2 0-4-.7-5.6-2.1-3-2.6-5.6-6.5-7.3-11.2-1.7-4.8-2.1-10-1.8-16 .1-1.9 1.1-3 2.9-3z" fill="url(#' + bd + ')" stroke="#6E93B0" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<path d="M11.4 27.6c1 9.8 6.3 17.8 13.2 20.3 1.9.6 3.4-.2 3.9-2.3.3-1.3 1.2-2 2.5-2h2c1.3 0 2.2.7 2.5 2 .5 2.1 2 2.9 3.9 2.3 6.9-2.5 12.2-10.5 13.2-20.3 0 12.6-6.9 22.4-20.6 22.4S11.4 40.2 11.4 27.6z" fill="url(#' + sh + ')"/>' +
+      '<path d="M32 24.6l1 2.3 2.4.2-1.8 1.6.6 2.4-2.2-1.4-2.2 1.4.6-2.4-1.8-1.6 2.4-.2z" fill="#79CFC8" opacity=".7"/>' +
+      '<circle cx="41.8" cy="30.6" r="1.6" fill="#79CFC8" opacity=".62"/>' +
+      '<circle cx="22.2" cy="30.8" r="1.4" fill="#79CFC8" opacity=".58"/>' +
+      '<rect x="9.2" y="9.8" width="45.6" height="10.2" rx="5" fill="url(#' + bw + ')" stroke="#2691B8" stroke-width="1.3"/>' +
+      '<path d="M13.2 11.5h37.6c1 0 1.7.5 2 1.3-5 1.3-10.7 1.9-16.8 1.9h-8c-6.1 0-11.8-.6-16.8-1.9.3-.8 1-1.3 2-1.3z" fill="#FFFFFF" opacity=".66"/>' +
+      '<rect x="4.4" y="11.6" width="9.6" height="6.2" rx="2.9" fill="url(#' + tb + ')" stroke="#1F86AE" stroke-width="1.2" transform="rotate(-9 9.2 14.7)"/>' +
+      '<rect x="50" y="11.6" width="9.6" height="6.2" rx="2.9" fill="url(#' + tb + ')" stroke="#1F86AE" stroke-width="1.2" transform="rotate(9 54.8 14.7)"/>' +
+      '</svg></span>';
+  }
 
   /* ---------- v24: 아기 잠 '엄마도 같이 / 아빠도 같이' ---------- */
   function swOf(o){ return { mom: !!(o && o.withMom), dad: !!(o && o.withDad) }; }
@@ -4550,7 +4577,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v24</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v25</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4601,7 +4628,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v24 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v25 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
