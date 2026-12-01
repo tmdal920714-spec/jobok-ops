@@ -806,6 +806,48 @@
   .ivempty{padding:14px 2px 12px;text-align:center;font-size:10.5px;color:var(--faint);font-weight:700}
   .ivhint{font-size:9px;color:var(--faint);line-height:1.5;font-weight:600;margin:7px 0 3px;word-break:keep-all}
 
+  /* ---------- v24: 기저귀 SVG 아이콘 (핀 🧷 → 기저귀 모양) ---------- */
+  .diaic{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:0;flex:none;vertical-align:-.1em}
+  .diaic svg{display:block;width:100%;height:100%}
+  .ivh .ivic .diaic{width:16px;height:16px}
+  .jkbtn .ic .diaic{width:24px;height:24px;color:#fff}
+  .iic .diaic{width:20px;height:20px}
+  .ivchips .diaic{width:12px;height:12px;vertical-align:-.22em;margin-right:2px}
+  .sharechip .diaic{width:12px;height:12px;vertical-align:-.2em}
+  .hint .diaic{width:11px;height:11px;vertical-align:-.16em}
+
+  /* ---------- v24: 아기 잠 '엄마도 같이 / 아빠도 같이' ---------- */
+  .swrow{display:flex;gap:6px;align-items:stretch}
+  .swchip{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;border-radius:8px;border:1px solid var(--line3);background:#fff;font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:-0.03em;white-space:nowrap}
+  .swchip:active{background:var(--soft)}
+  .swchip.mom.on{background:#EEF2FF;border-color:#A5B4FC;color:#3730A3;box-shadow:inset 0 0 0 1px rgba(99,102,241,.14)}
+  .swchip.dad.on{background:#F0F9FF;border-color:#7DD3FC;color:#075985;box-shadow:inset 0 0 0 1px rgba(14,165,233,.14)}
+  .swchip .swemo{font-size:12.5px;line-height:1}
+  /* 자는 중 강조 배지 — 홈·하린이 탭 */
+  .momnow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;padding:8px 9px;border-radius:10px;background:linear-gradient(135deg,#312E81 0%,#4338CA 52%,#1D4ED8 100%);box-shadow:0 3px 10px rgba(49,46,129,.26)}
+  .momnow .mndot{flex:none;width:6px;height:6px;border-radius:50%;background:#A5F3FC;animation:mnPulse 1.9s infinite}
+  .momnow .mnlbl{flex:none;font-size:9.5px;font-weight:900;color:#C7D2FE;letter-spacing:-0.02em;white-space:nowrap}
+  .momnow .mnb{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:-0.03em;white-space:nowrap}
+  .momnow .mnb .swemo{font-size:11px;line-height:1}
+  @keyframes mnPulse{0%{box-shadow:0 0 0 0 rgba(165,243,252,.65)}70%{box-shadow:0 0 0 7px rgba(165,243,252,0)}100%{box-shadow:0 0 0 0 rgba(165,243,252,0)}}
+  /* 자는 중 칸(마지막 잠) 안의 작은 표시 */
+  .swminirow{display:flex;justify-content:center;gap:3px;margin-top:3px;flex-wrap:wrap}
+  .swmini{display:inline-flex;align-items:center;gap:2px;height:14px;padding:0 4px;border-radius:4px;font-size:8px;font-weight:900;letter-spacing:-0.03em;white-space:nowrap;border:1px solid}
+  .swmini.mom{color:#3730A3;background:#EEF2FF;border-color:#C7D2FE}
+  .swmini.dad{color:#075985;background:#F0F9FF;border-color:#BAE6FD}
+  /* 기록 배지 */
+  .swb{display:inline-flex;align-items:center;gap:3px;height:18px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:800;white-space:nowrap;letter-spacing:-0.02em;border:1px solid}
+  .swb.mom{color:#3730A3;background:#EEF2FF;border-color:#C7D2FE}
+  .swb.dad{color:#075985;background:#F0F9FF;border-color:#BAE6FD}
+  .swb .swemo{font-size:8px;line-height:1}
+  /* 하루 동안 같이 잔 시간 요약 */
+  .swsum{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px dashed #DDE2FB}
+  .swsum .swslbl{flex:none;font-size:8.5px;font-weight:800;color:#4338CA;letter-spacing:-0.02em;white-space:nowrap}
+  .swsum .sws{display:inline-flex;align-items:baseline;gap:3px;padding:2px 6px;border-radius:6px;font-size:8.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;border:1px solid}
+  .swsum .sws.mom{color:#3730A3;background:#EEF2FF;border-color:#C7D2FE}
+  .swsum .sws.dad{color:#075985;background:#F0F9FF;border-color:#BAE6FD}
+  .swsum .sws b{font-size:9.5px;font-weight:900}
+
   /* stats */
   .seg{display:flex;gap:3px;background:var(--soft);border:1px solid var(--line2);border-radius:9px;padding:3px;margin-bottom:10px}
   .seg button{flex:1;height:27px;border-radius:7px;font-size:10px;font-weight:800;color:var(--muted)}
@@ -1183,9 +1225,20 @@
           var hh = new Date(e.t).getHours();
           e.kind = (hh >= 19 || hh < 7) ? '밤잠' : '낮잠';
         }
+        /* v24: 엄마도/아빠도 같이 — 예전 기록에는 이 필드가 없어도 그냥 '같이 안 잔 잠'으로 읽혀요 */
+        if(e.withMom) e.withMom = true; else delete e.withMom;
+        if(e.withDad) e.withDad = true; else delete e.withDad;
         return e;
       }).filter(Boolean);
     });
+    /* v24: 자는 중인 잠에도 같이 자는 표시가 붙어요 (예전 버전 상태에는 없음) */
+    if(o.sleepRun && typeof o.sleepRun === 'object' && o.sleepRun.t){
+      if(o.sleepRun.withMom) o.sleepRun.withMom = true; else delete o.sleepRun.withMom;
+      if(o.sleepRun.withDad) o.sleepRun.withDad = true; else delete o.sleepRun.withDad;
+      if(!o.sleepRun.kind) o.sleepRun.kind = autoKind(new Date(o.sleepRun.t));
+    }else if(o.sleepRun){
+      delete o.sleepRun;
+    }
     normalizeLedger(o);
     normalizeNotes(o);
     normalizeHouse(o);
@@ -1366,7 +1419,7 @@
   }
   function shareEmoji(it){
     var k = invKind(it);
-    return k === 'formula' ? '🍼' : (k === 'diaper' ? '🧷' : '📦');
+    return k === 'formula' ? '🍼' : (k === 'diaper' ? '' : '📦');
   }
   function shareShortName(it){
     return String(it.name || '')
@@ -1387,7 +1440,7 @@
         '분유 사주세요 🥺🙏';
     }
     if(k === 'diaper'){
-      return '🧷 ' + BABY_NAME + ' 기저귀가 다 떨어져가고 있어요!\n' +
+      return BABY_NAME + ' 기저귀가 다 떨어져가고 있어요!\n' +
         '지금 ' + it.name + '이(가) ' + p + '% (' + q + ') 남았어요.\n' +
         BABY_NAME + ' 기저귀는 ' + it.name + '이에요\n' +
         '기저귀 사주세요 🥺🙏';
@@ -1686,6 +1739,91 @@
   }
   function diaEmoji(type){ var k = diaKind(type); return k === '대변' ? '💩' : (k === '소변+대변' ? '🧻' : '💧'); }
   function diaColor(type){ var k = diaKind(type); return k === '대변' ? '#A16207' : (k === '소변+대변' ? '#8A5A34' : '#A1785A'); }
+
+  /* ---------- v24: 기저귀 SVG 아이콘 (핀 🧷 → 누가 봐도 기저귀 모양) ---------- */
+  /* Tabler Icons 'diaper'(MIT)를 그대로 쓰고, 놓이는 자리 색(currentColor)을 따라가게 했어요. */
+  var DIA_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M3 8.32c0-.58 0-.87.04-1.11a2.7 2.7 0 0 1 2.17-2.17C5.45 5 5.74 5 6.32 5h11.36c.58 0 .87 0 1.11.04a2.7 2.7 0 0 1 2.17 2.17c.04.24.04.53.04 1.11V11a9 9 0 0 1-18 0z"/>' +
+    '<path d="M17 9h4M3 9h4"/>' +
+    '<path d="M14.25 19.7v-1.4a6.3 6.3 0 0 1 6.3-6.3m-10.8 7.7v-1.4a6.3 6.3 0 0 0-6.3-6.3"/>' +
+    '</svg>';
+  function diaIcon(){ return '<span class="diaic">' + DIA_SVG + '</span>'; }
+
+  /* ---------- v24: 아기 잠 '엄마도 같이 / 아빠도 같이' ---------- */
+  function swOf(o){ return { mom: !!(o && o.withMom), dad: !!(o && o.withDad) }; }
+  function swAny(o){ var w = swOf(o); return w.mom || w.dad; }
+  function swNames(o){
+    var w = swOf(o), a = [];
+    if(w.mom) a.push('엄마');
+    if(w.dad) a.push('아빠');
+    return a;
+  }
+  /* 기록 카드·타임라인 배지 */
+  function swChipsHTML(o){
+    var w = swOf(o), h = '';
+    if(w.mom) h += '<span class="swb mom"><em class="swemo">🤱</em>엄마도 같이</span>';
+    if(w.dad) h += '<span class="swb dad"><em class="swemo">👨</em>아빠도 같이</span>';
+    return h;
+  }
+  /* '마지막 잠' 칸 안의 작은 표시 */
+  function swMiniHTML(o){
+    var w = swOf(o), h = '';
+    if(w.mom) h += '<span class="swmini mom">🤱 엄마</span>';
+    if(w.dad) h += '<span class="swmini dad">👨 아빠</span>';
+    return h ? '<div class="swminirow">' + h + '</div>' : '';
+  }
+  /* 자는 중 — 눈에 띄는 강조 배지 (홈·하린이 탭) */
+  function sleepingBadgeHTML(run){
+    if(!run || !swAny(run)) return '';
+    var w = swOf(run);
+    var h = '<div class="momnow"><span class="mndot"></span><span class="mnlbl">자는 중</span>';
+    if(w.mom) h += '<span class="mnb"><em class="swemo">🤱</em>엄마도 같이 자는 중</span>';
+    if(w.dad) h += '<span class="mnb"><em class="swemo">👨</em>아빠도 같이 자는 중</span>';
+    return h + '</div>';
+  }
+  /* 자는 중 상태에서 바로 켜고 끄는 칩 */
+  function swToggleChipsHTML(run){
+    var w = swOf(run);
+    return '<div class="swrow">' +
+      '<button class="swchip mom' + (w.mom ? ' on' : '') + '" data-act="sleep-with" data-who="mom" aria-pressed="' + (w.mom ? 'true' : 'false') + '"><span class="swemo">🤱</span>엄마도 같이</button>' +
+      '<button class="swchip dad' + (w.dad ? ' on' : '') + '" data-act="sleep-with" data-who="dad" aria-pressed="' + (w.dad ? 'true' : 'false') + '"><span class="swemo">👨</span>아빠도 같이</button>' +
+      '</div>';
+  }
+  /* 입력 시트 안의 켜고 끄는 칩 (저장 전 폼 상태) */
+  function swSheetChipsHTML(p, o){
+    var w = swOf(o);
+    return '<div class="swrow" style="margin-top:7px">' +
+      '<button type="button" class="swchip mom' + (w.mom ? ' on' : '') + '" data-mchip="' + p + 'Mom" aria-pressed="' + (w.mom ? 'true' : 'false') + '"><span class="swemo">🤱</span>엄마도 같이</button>' +
+      '<button type="button" class="swchip dad' + (w.dad ? ' on' : '') + '" data-mchip="' + p + 'Dad" aria-pressed="' + (w.dad ? 'true' : 'false') + '"><span class="swemo">👨</span>아빠도 같이</button>' +
+      '<input type="hidden" id="' + p + 'Mom" value="' + (w.mom ? '1' : '0') + '">' +
+      '<input type="hidden" id="' + p + 'Dad" value="' + (w.dad ? '1' : '0') + '">' +
+      '</div>';
+  }
+  function swSheetRead(p){
+    var m = document.getElementById(p + 'Mom'), d = document.getElementById(p + 'Dad');
+    return { withMom: !!(m && m.value === '1'), withDad: !!(d && d.value === '1') };
+  }
+  function setSleepWithFlag(rec, f){
+    if(!rec) return rec;
+    var mom = !!(f && (f.withMom || f.mom));
+    var dad = !!(f && (f.withDad || f.dad));
+    if(mom) rec.withMom = true; else delete rec.withMom;
+    if(dad) rec.withDad = true; else delete rec.withDad;
+    return rec;
+  }
+  function toggleSleepWith(who){
+    if(!S.sleepRun) return;
+    if(who === 'mom') S.sleepRun.withMom = !S.sleepRun.withMom;
+    else S.sleepRun.withDad = !S.sleepRun.withDad;
+    save(); renderCurrent(); updateHeader();
+    var names = swNames(S.sleepRun);
+    if(names.length){
+      var emo = (S.sleepRun.withMom ? '🤱 ' : '👨 ') + names.join('·');
+      toast(emo + '도 같이 자는 중으로 표시했어요', 'good');
+    }else{
+      toast('같이 자는 표시를 껐어요');
+    }
+  }
 
   /* ---------- 수면 타이머 ---------- */
   var justEnded = null;
@@ -2059,6 +2197,17 @@
       if(inp){ inp.value = mlv.getAttribute('data-mlv'); inp.dispatchEvent(new Event('input')); }
       return;
     }
+    var mc = t.closest('[data-mchip]');
+    if(mc){
+      var mci = document.getElementById(mc.getAttribute('data-mchip'));
+      if(mci){
+        var mOn = mci.value !== '1';
+        mci.value = mOn ? '1' : '0';
+        mc.classList.toggle('on', mOn);
+        mc.setAttribute('aria-pressed', mOn ? 'true' : 'false');
+      }
+      return;
+    }
     var chip = t.closest('[data-chip]');
     if(chip){
       var target = document.getElementById(chip.getAttribute('data-chip'));
@@ -2158,6 +2307,7 @@
     h += '  <div><div class="fl1">🍼 오늘 총 수유</div><div class="fbig"><b>' + fmtN(ml) + '</b><span>ml</span></div><div class="fsub2">' + cnt + '회' + (per ? ' · 1회 평균 ' + per + 'ml' : '') + '</div></div>';
     h += '  <div class="fcol2"><div class="fl1">🌙 오늘 총 수면</div><div class="fsleep"><b>' + (smin > 0 ? fmtDur(smin) : '—') + '</b></div><div class="fsub2">' + sl + '</div></div>';
     h += '</div>';
+    h += sleepingBadgeHTML(run);
     h += '<div class="fbar' + (ml >= FEED_GOAL ? ' full' : '') + '"><i style="width:' + w + '%"></i></div>';
     h += '<div class="fmeta sub"><span>수유 목표 ' + wReal + '%</span><span>마지막 ' + (lastT || '—') + (lastM ? ' · ' + lastM + 'ml' : '') + '</span><span>분유 ' + Math.round(g) + 'g 사용</span><span>남은 분유 약 ' + (it ? fmtN(leftMl) : 0) + 'ml</span></div>';
     h += '</div>';
@@ -2170,7 +2320,7 @@
     var smin = totalSleepMin();
     var defs = [
       { k:'feed',   e:'🍼', l:'분유 추가', v: fmtN(todayMl()) + '<i class="qu">ml</i>', s:'오늘 ' + L.feed.length + '회' + (lastFeedTime() ? ' · 마지막 ' + lastFeedTime() : ''), big:true },
-      { k:'diaper', e:'🧷', l:'기저귀 추가', v: L.diaper.length + '회', s:'누르면 1개 차감' },
+      { k:'diaper', e:diaIcon(), l:'기저귀 추가', v: L.diaper.length + '회', s:'누르면 1개 차감' },
       { k:'bath',   e:'🛁', l:'목욕 추가', v: L.bath.length + '회', s: (lastTimeOf('bath') ? '마지막 ' + lastTimeOf('bath') + ' · ' : '') + '기저귀 1장 차감' },
       { k:'sleep',  e: run ? '☀️' : '🌙', l: run ? '지금 깸' : '수면 추가',
         v: run ? '<span id="sleepClock">' + clockStr(sleepElapsedMs()) + '</span>' : (smin > 0 ? fmtDur(smin) : '0분'),
@@ -2186,6 +2336,8 @@
   function sleepBar(){
     if(S.sleepRun){
       return '<div class="sleepbar"><div class="sbt">🌙 수면 중 · <b id="sleepClock2">' + clockStr(sleepElapsedMs()) + '</b> · ' + hmOf(S.sleepRun.t) + ' 시작</div>' +
+        sleepingBadgeHTML(S.sleepRun) +
+        '<div style="margin-top:7px">' + swToggleChipsHTML(S.sleepRun) + '</div>' +
         '<div class="sbb">' +
           '<button data-act="sleep-shift" data-min="5">-5분</button>' +
           '<button data-act="sleep-shift" data-min="10">-10분</button>' +
@@ -2196,6 +2348,7 @@
     }
     if(justEnded){
       return '<div class="sleepbar done"><div class="sbt">☀️ 방금 ' + (durOf(justEnded) < 1 ? '1분 미만' : fmtDur(durOf(justEnded))) + ' 잤어요 · 오늘 총 ' + fmtDur(totalSleepMin()) + '</div>' +
+        (swAny(justEnded) ? '<div class="tt3" style="margin-top:4px">' + swChipsHTML(justEnded) + '</div>' : '') +
         '<div class="sbb"><button data-act="sleep-edit-last">시작·종료 시각 수정</button></div></div>';
     }
     return '';
@@ -2208,7 +2361,7 @@
     var h = '<div class="jklast">';
     h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
     h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(diaKind(ld.e.type)) : '기록 없음') + '</div></div>';
-    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
+    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div>' + (run ? swMiniHTML(run) : '') + '</div>';
     h += '</div>';
     return h;
   }
@@ -2453,7 +2606,7 @@
         if(low.length){
           h += '<div class="sharechips">';
           low.slice(0, 3).forEach(function(x){
-            h += '<button class="sharechip" data-act="share-item" data-id="' + x.id + '">' + esc(shareEmoji(x)) + ' ' + esc(shareShortName(x)) + ' 부탁</button>';
+            h += '<button class="sharechip" data-act="share-item" data-id="' + x.id + '">' + (invKind(x) === 'diaper' ? diaIcon() : esc(shareEmoji(x))) + ' ' + esc(shareShortName(x)) + ' 부탁</button>';
           });
           if(low.length > 1) h += '<button class="sharechip all" data-act="share-all">📢 ' + low.length + '개 한꺼번에</button>';
           h += '</div>';
@@ -2555,7 +2708,7 @@
     var L = logsOf(), now = new Date(), date = todayISO();
     var rec = { id: uid(kind === 'diaper' ? 'd' : 'b'), t: localISO(now) };
     var name = { diaper:'기저귀', bath:'목욕' }[kind];
-    var emo = { diaper:'🧷', bath:'🛁' }[kind];
+    var emo = { diaper:'', bath:'🛁' }[kind];
     if(kind === 'diaper'){
       rec.type = '소변';
       L.diaper.push(rec);
@@ -2566,7 +2719,7 @@
       L.bath.push(rec);
       adjustDiaper(-1);
     }
-    var msg = emo + ' ' + name + ' 1회 기록! (오늘 ' + L[kind].length + '회 · ' + nowHM(now) + ')';
+    var msg = (emo ? emo + ' ' : '') + name + ' 1회 기록! (오늘 ' + L[kind].length + '회 · ' + nowHM(now) + ')';
     var warnMsg = '';
     if(kind === 'diaper'){
       var it = item('diaper');
@@ -2613,13 +2766,16 @@
     if(!S.sleepRun) return;
     var st = S.sleepRun.t;
     var kind = S.sleepRun.kind || autoKind(new Date(st));
+    var flags = swOf(S.sleepRun);
     var en = new Date();
     S.sleepRun = null;
     var rec = { id: uid('s'), t: st, e: localISO(en), kind: kind };
+    setSleepWithFlag(rec, flags);
     logsOf(isoDate(new Date(st))).sleep.push(rec);
     justEnded = rec;
     save(); renderCurrent(); updateHeader();
-    toast('☀️ ' + (durOf(rec) < 1 ? '1분 미만' : fmtDur(durOf(rec))) + ' 잤어요 · 오늘 총 ' + fmtDur(totalSleepMin()), 'good');
+    var na = swNames(rec);
+    toast('☀️ ' + (durOf(rec) < 1 ? '1분 미만' : fmtDur(durOf(rec))) + ' 잤어요' + (na.length ? ' · ' + na.join('·') + '도 같이' : '') + ' · 오늘 총 ' + fmtDur(totalSleepMin()), 'good');
   }
 
   function openSleepStartSheet(){
@@ -2837,7 +2993,7 @@
     var p = pct(it);
     var low = p < 20;
     var h = '<div class="item' + (low ? ' low' : '') + '">';
-    h += '  <div class="ihead"><div class="iic">' + esc(it.emoji || '📦') + '</div>';
+    h += '  <div class="ihead"><div class="iic">' + (invKind(it) === 'diaper' ? diaIcon() : esc(it.emoji || '📦')) + '</div>';
     h += '    <div class="iinfo"><button class="iname" data-act="edit-item" data-id="' + it.id + '">' + esc(it.name) + '</button><div class="ispec">' + esc(it.spec || '') + '</div></div>';
     h += '    <span class="ipill ' + (it.order ? 'ord' : (low ? '' : 'ok')) + '">' + (it.order ? '주문 요청됨' : (low ? '주문 필요' : '충분')) + '</span>';
     h += '  </div>';
@@ -2930,14 +3086,14 @@
     h += growthSlimHTML();
     h += '<div class="jkbtns">';
     h += '<button class="jkbtn feed" data-jk="add" data-kind="feed"><span class="ic">🍼</span><b>분유</b><span>' + (tot.feed ? fmtN(tot.ml) + 'ml' : '기록') + '</span></button>';
-    h += '<button class="jkbtn diaper" data-jk="add" data-kind="diaper"><span class="ic">🧷</span><b>기저귀</b><span>' + tot.diaper + '회</span></button>';
+    h += '<button class="jkbtn diaper" data-jk="add" data-kind="diaper"><span class="ic">' + diaIcon() + '</span><b>기저귀</b><span>' + tot.diaper + '회</span></button>';
     h += '<button class="jkbtn sleep' + (run ? ' sleeping' : '') + '" data-jk="add" data-kind="sleep"><span class="ic">' + (run ? '☀️' : '🌙') + '</span><b>' + (run ? '잠 종료' : '잠') + '</b><span' + (run ? ' id="jkSleepClock"' : '') + '>' + sleepSub + '</span></button>';
     h += '<button class="jkbtn bath" data-jk="add" data-kind="bath"><span class="ic">🛁</span><b>목욕</b><span>' + (tot.bath ? tot.bath + '회' : '기록') + '</span></button>';
     h += '</div>';
     h += '<div class="jklast">';
     h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(diaKind(ld.e.type)) : '기록 없음') + '</div></div>';
     h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
-    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div></div>';
+    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div>' + (run ? swMiniHTML(run) : '') + '</div>';
     h += '</div>';
     h += sleepBar();
     h += '<button class="hintlink" data-jk="sleep-manual">잊고 못 눌렀어요 · 수면 직접 입력 (시작~종료)</button>';
@@ -3200,7 +3356,7 @@
       var e2 = it.e.e ? nowHM(new Date(it.e.e)) : '진행 중';
       body = '<div class="tt1"><span class="slk ' + (it.e.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(it.e.kind || '잠') + '</span><em>~' + e2 + '</em></div>' +
         '<div class="tt2"><b>' + fmtDur(durOf(it.e)) + '</b></div>' +
-        (it.e.note ? '<div class="tt3"><span class="slnote"><em>📝</em>' + esc(it.e.note) + '</span></div>' : '');
+        ((swAny(it.e) || it.e.note) ? '<div class="tt3">' + swChipsHTML(it.e) + (it.e.note ? '<span class="slnote"><em>📝</em>' + esc(it.e.note) + '</span>' : '') + '</div>' : '');
     }
     return '<button class="tlrow" ' + ds + '>' +
       '<span class="tltime">' + time + '</span>' +
@@ -3239,7 +3395,7 @@
         if(!open && !e.e) return;              /* 끝난 시간이 없으면 건너뜀 */
         en = st + 60000;
       }
-      out.push({ st: st, en: en, kind: e.kind || '잠', open: !!open, note: (typeof e.note === 'string' ? e.note : '') });
+      out.push({ st: st, en: en, kind: e.kind || '잠', open: !!open, note: (typeof e.note === 'string' ? e.note : ''), withMom: !!e.withMom, withDad: !!e.withDad });
     });
     return out.sort(function(a, b){ return a.st - b.st; });
   }
@@ -3284,7 +3440,7 @@
     }).join('') + '</div>';
   }
   function ivChips(){
-    var defs = [['all', '전체'], ['feed', '🍼 분유'], ['sleep', '🌙 수면'], ['diaper', '🧷 기저귀']];
+    var defs = [['all', '전체'], ['feed', '🍼 분유'], ['sleep', '🌙 수면'], ['diaper', diaIcon() + ' 기저귀']];
     return '<div class="ivchips">' + defs.map(function(d){
       return '<button class="' + (jkIv === d[0] ? 'on' : '') + '" data-jk="iv" data-v="' + d[0] + '">' + d[1] + '</button>';
     }).join('') + '</div>';
@@ -3337,10 +3493,13 @@
       return h + '<div class="ivempty">이 날은 수면 기록이 없어요.</div></div>';
     }
     var durSum = 0, nap = 0, night = 0;
+    var momMin = 0, momN = 0, momNap = 0, momNight = 0, dadMin = 0, dadN = 0;
     list.forEach(function(s){
       var d = ivMin(s.en - s.st);
       durSum += d;
       if(s.kind === '밤잠') night += d; else nap += d;
+      if(s.withMom){ momMin += d; momN++; if(s.kind === '밤잠') momNight += d; else momNap += d; }
+      if(s.withDad){ dadMin += d; dadN++; }
     });
     var avgSleep = Math.round(durSum / list.length);
     var aw = [], i, g;
@@ -3357,6 +3516,13 @@
     h += '<div class="ivmeta"><span>총 수면 ' + fmtDur(durSum) + '</span>' +
       (nap ? '<span class="mnap">☀️ 낮잠 ' + fmtDur(nap) + '</span>' : '') +
       (night ? '<span class="mnight">🌙 밤잠 ' + fmtDur(night) + '</span>' : '') + '</div>';
+    if(momN || dadN){
+      h += '<div class="swsum"><span class="swslbl">같이 잔 시간</span>';
+      if(momN) h += '<span class="sws mom">🤱 엄마 <b>' + fmtDur(momMin) + '</b> · ' + momN + '번' +
+        (momNap && momNight ? ' (낮잠 ' + fmtDur(momNap) + ' · 밤잠 ' + fmtDur(momNight) + ')' : '') + '</span>';
+      if(dadN) h += '<span class="sws dad">👨 아빠 <b>' + fmtDur(dadMin) + '</b> · ' + dadN + '번</span>';
+      h += '</div>';
+    }
     h += '<div class="ivrows slrows">';
     list.forEach(function(s, k){
       g = (k < list.length - 1) ? ivMin(list[k + 1].st - s.en) : 0;
@@ -3368,6 +3534,7 @@
         '</div>' +
         '<div class="slbadges">' +
         '<span class="ivk ' + (s.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(s.kind) + '</span>' +
+        swChipsHTML(s) +
         ((g > 0) ? '<span class="ivawakebadge">깨시 ' + fmtDur(g) + '</span>' : '') +
         (s.note ? '<span class="ivsleepnote"><em>📝</em>' + esc(s.note) + '</span>' : '') +
         '</div>' +
@@ -3395,7 +3562,7 @@
     });
 
     var h = '<div class="ivc diaper">';
-    h += '<div class="ivh"><span class="ivic">🧷</span><b>기저귀 텀</b><em>' + list.length + '회</em></div>';
+    h += '<div class="ivh"><span class="ivic">' + diaIcon() + '</span><b>기저귀 텀</b><em>' + list.length + '회</em></div>';
     if(!list.length){
       return h + '<div class="ivempty">이 날은 기저귀 기록이 없어요.</div></div>';
     }
@@ -3628,8 +3795,10 @@
       '</div><input type="hidden" id="slKind3" value="' + kind0 + '">' +
       '<label class="fl" for="slStart3">시작 시각<input id="slStart3" type="time" value="' + startHM + '"></label>' +
       timeChipsHTML('slStart3') +
+      '<div class="fl" style="margin-top:9px">같이 잤어요?<span style="font-weight:600;color:var(--faint);font-size:10px"> (해당되면 눌러 두세요)</span></div>' +
+      swSheetChipsHTML('swS3', run || {}) +
       (run ? '' :
-        '<div class="fchips" style="grid-template-columns:1fr 1fr">' +
+        '<div class="fchips" style="grid-template-columns:1fr 1fr;margin-top:9px">' +
           '<button type="button" class="fchip2 on" data-chip="slMode" data-val="timer">⏱ 지금부터 재기</button>' +
           '<button type="button" class="fchip2" data-chip="slMode" data-val="manual">☑ 이미 끝났어요</button>' +
         '</div><input type="hidden" id="slMode" value="timer">' +
@@ -3664,11 +3833,14 @@
 
     sheetSaveFn = function(){
       var kind = document.getElementById('slKind3').value || '낮잠';
+      var flags = swSheetRead('swS3');
       var a = hmToDate(date, sEl.value);
       if(isNaN(a.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
       if(a.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
       if(run){
-        S.sleepRun = { t: localISO(a), kind: kind };
+        S.sleepRun.t = localISO(a);
+        S.sleepRun.kind = kind;
+        setSleepWithFlag(S.sleepRun, flags);
         save(); renderCurrent(); updateHeader();
         toast('🌙 시작을 ' + nowHM(a) + '로 바꿨어요', 'good');
         closeSheet();
@@ -3677,15 +3849,18 @@
       var mode = document.getElementById('slMode').value || 'timer';
       if(mode === 'timer'){
         S.sleepRun = { t: localISO(a), kind: kind };
+        setSleepWithFlag(S.sleepRun, flags);
         justEnded = null;
         save(); renderCurrent(); updateHeader();
-        toast('🌙 ' + kind + ' 시작 ' + nowHM(a) + ' · 깨면 잠 버튼으로 종료', 'good');
+        toast('🌙 ' + kind + ' 시작 ' + nowHM(a) + (swNames(flags).length ? ' · ' + swNames(flags).join('·') + '도 같이' : '') + ' · 깨면 잠 버튼으로 종료', 'good');
       }else{
         var b = hmToDate(date, eEl.value);
         if(isNaN(b.getTime())){ toast('종료 시각을 골라 주세요.', 'warn'); return false; }
         if(b.getTime() <= a.getTime()){ toast('종료가 시작보다 빨라요.', 'warn'); return false; }
         if(b.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
-        logsOf(isoDate(a)).sleep.push({ id:uid('s'), t:localISO(a), e:localISO(b), kind:kind });
+        var rec = { id:uid('s'), t:localISO(a), e:localISO(b), kind:kind };
+        setSleepWithFlag(rec, flags);
+        logsOf(isoDate(a)).sleep.push(rec);
         save(); renderCurrent(); updateHeader();
         toast('🌙 ' + kind + ' ' + fmtDur(Math.round((b - a) / 60000)) + ' 저장했어요', 'good');
       }
@@ -3698,7 +3873,7 @@
     date = date || jkDate || todayISO();
     logsOf(date);
     var dObj = parseDate(date);
-    shTitle.textContent = '🧷 기저귀 기록';
+    shTitle.textContent = '기저귀 기록';
     shSub.textContent = (dObj.getMonth()+1) + '월 ' + dObj.getDate() + '일(' + W[dObj.getDay()] + ') · 종류와 시각을 고르세요';
     shBody.innerHTML =
       '<div class="fchips" style="grid-template-columns:repeat(3,1fr)">' +
@@ -3723,7 +3898,7 @@
       L.diaper.push({ id:uid('d'), t:localISO(when), type:type });
       adjustDiaper(-1);
       save(); renderCurrent(); updateHeader();
-      toast('🧷 ' + type + ' 기록! 오늘 ' + logsOf().diaper.length + '회', 'good');
+      toast(type + ' 기록! 오늘 ' + logsOf().diaper.length + '회', 'good');
       closeSheet();
     };
     sheetEl.classList.add('open');
@@ -3754,7 +3929,9 @@
       '<label class="fl" for="slStart">시작 시각<input id="slStart" type="time" value="' + nowHM(st) + '"></label>' +
       '<label class="fl" for="slEnd">종료 시각<input id="slEnd" type="time" value="' + nowHM(now) + '"></label>' +
       '<div class="fprev" id="slPrev"></div>' +
-      '<label class="fl" for="slNote">메모 (선택)<input id="slNote" type="text" value="" placeholder="통잠, 쪽쪽이, 칭얼거림 등"></label>';
+      '<div class="fl" style="margin-top:9px">같이 잤어요?</div>' +
+      swSheetChipsHTML('swM', {}) +
+      '<label class="fl" for="slNote" style="margin-top:9px">메모 (선택)<input id="slNote" type="text" value="" placeholder="통잠, 쪽쪽이, 칭얼거림 등"></label>';
     shSave.textContent = '수면 저장';
     shDanger.style.display = 'none';
     shDanger.onclick = null;
@@ -3778,6 +3955,7 @@
       var note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
       var rec = { id:uid('s'), t:localISO(a), e:localISO(b), kind:kind };
       if(note) rec.note = note;
+      setSleepWithFlag(rec, swSheetRead('swM'));
       logsOf(isoDate(a)).sleep.push(rec);
       save(); renderCurrent(); updateHeader();
       toast('🌙 ' + kind + ' ' + fmtDur(Math.round((b-a)/60000)) + ' 저장했어요', 'good');
@@ -3831,7 +4009,7 @@
         closeSheet();
       };
     }else if(kind === 'diaper'){
-      shTitle.textContent = '🧷 기저귀 기록 수정';
+      shTitle.textContent = '기저귀 기록 수정';
       var curKind = diaKind(rec.type);
       shSub.textContent = dateTxt + ' · ' + nowHM(tObj) + ' · ' + curKind;
       shBody.innerHTML =
@@ -3885,7 +4063,9 @@
         '<label class="fl" for="sk_s">시작 시각<input id="sk_s" type="time" value="' + nowHM(new Date(rec.t)) + '"></label>' +
         '<label class="fl" for="sk_e">종료 시각<input id="sk_e" type="time" value="' + (rec.e ? nowHM(new Date(rec.e)) : nowHM(new Date())) + '"></label>' +
         '<div class="fprev" id="skPrev"></div>' +
-        '<label class="fl" for="sk_note">메모 (선택)<input id="sk_note" type="text" value="' + esc(rec.note || '') + '" placeholder="통잠, 쪽쪽이, 칭얼거림 등"></label>';
+        '<div class="fl" style="margin-top:9px">같이 잤어요?</div>' +
+        swSheetChipsHTML('swE', rec) +
+        '<label class="fl" for="sk_note" style="margin-top:9px">메모 (선택)<input id="sk_note" type="text" value="' + esc(rec.note || '') + '" placeholder="통잠, 쪽쪽이, 칭얼거림 등"></label>';
       shSave.textContent = '수정 저장';
       shDanger.style.display = 'block';
       shDanger.textContent = '이 기록 삭제';
@@ -3906,6 +4086,7 @@
         if(b.getTime() <= a.getTime()){ toast('종료가 시작보다 빨라요.', 'warn'); return false; }
         rec.t = localISO(a); rec.e = localISO(b);
         rec.kind = document.getElementById('slKind2').value || '낮잠';
+        setSleepWithFlag(rec, swSheetRead('swE'));
         var skNote = document.getElementById('sk_note');
         rec.note = skNote ? String(skNote.value || '').trim().slice(0, 60) : (rec.note || '');
         save(); renderCurrent(); updateHeader();
@@ -4369,7 +4550,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v23</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v24</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4405,7 +4586,7 @@
     h += '<div class="card" style="padding:11px 12px">';
     h += '<p class="hint" style="margin:0 0 6px">호스팅 주소 뒤에 아래 주소를 붙여 단축어나 홈 화면 아이콘으로 열면, 열자마자 기록되고 토스트가 떠요.</p>';
     h += '<p class="hint" style="margin:0 0 3px">🍼 분유 <b>?quick=formula&ml=130</b> (ml 생략 시 마지막 수유량)</p>';
-    h += '<p class="hint" style="margin:0 0 3px">🧷 기저귀 <b>?quick=diaper</b></p>';
+    h += '<p class="hint" style="margin:0 0 3px">' + diaIcon() + ' 기저귀 <b>?quick=diaper</b></p>';
     h += '<p class="hint" style="margin:0 0 3px">🛁 목욕 <b>?quick=bath</b></p>';
     h += '<p class="hint" style="margin:0 0 3px">🌙 수면 <b>?quick=sleep</b> (누를 때마다 시작/종료)</p>';
     h += '</div>';
@@ -4420,7 +4601,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v23 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v24 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -4673,6 +4854,7 @@
       return;
     }
     if(act === 'sleep-shift'){ shiftSleepStart(Number(ds.min) || 10); return; }
+    if(act === 'sleep-with'){ toggleSleepWith(ds.who === 'dad' ? 'dad' : 'mom'); return; }
     if(act === 'sleep-start-edit'){ openSleepStartSheet(); return; }
     if(act === 'sleep-edit-last'){ if(justEnded) openSleepEditSheet(justEnded); return; }
 
