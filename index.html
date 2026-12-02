@@ -1049,13 +1049,13 @@
   var GRAM_CAN = 800;              /* 1통 800g */
   var FEED_PRESETS = [100, 130, 160, 170];
   var FEED_GOAL = 780;             /* 2개월 표 기준 6회 × 130ml */
-  var LABELS = { '아기':'#D9822B', '나':'#BE185D', '신랑':'#0F766E', '가족':'#6D28D9', '체험단·블로그':'#B45309' };
+  var LABELS = { '아기':'#D9822B', '나':'#BE185D', '신랑':'#0F766E', '가족':'#6D28D9', '체험단·블로그':'#2563EB' };
   var TINT = {
     '아기':        { bg:'#FEF1E6', fg:'#A05A1C' },
     '나':          { bg:'#FDF2F8', fg:'#9D3E5B' },
     '신랑':        { bg:'#ECFDF5', fg:'#2F6B6C' },
     '가족':        { bg:'#F5F3FF', fg:'#5B4BA0' },
-    '체험단·블로그': { bg:'#FEF7E6', fg:'#8A6414' }
+    '체험단·블로그': { bg:'#EFF6FF', fg:'#1D4ED8' }
   };
   var LABEL_LIST = ['아기','나','신랑','가족','체험단·블로그'];
   var STATUS = ['후보','신청완료','당첨','리뷰완료'];
@@ -1123,15 +1123,9 @@
       dayDone: {},
       events: [
         { id:'e1', date:t, label:'아기', title:'분유·기저귀 재고 체크', memo:'20% 미만이면 주문 요청' },
-        { id:'e2', date:t, label:'체험단·블로그', title:'체험단 후보 2곳 신청하기', memo:'화가랑아구찜 포장 · 모녀진 감자탕' },
         { id:'e3', date:'2026-11-28', label:'가족', title:'신랑 휴무 · 아기 목욕', memo:'' },
-        { id:'e4', date:'2026-11-29', label:'체험단·블로그', title:'베이직 젖병 180ml 모집 마감', memo:'D-2' },
-        { id:'e5', date:'2026-11-30', label:'체험단·블로그', title:'🎁 베이직 젖병 180ml 발표', memo:'리뷰 기간 12.01~12.15' },
-        { id:'e6', date:'2026-12-01', label:'체험단·블로그', title:'🎁 군 기저귀 3단계 발표', memo:'' },
         { id:'e7', date:'2026-12-01', label:'아기', title:'아기 예방접종 2차', memo:'폐렴구균 · 소아과 예약' },
-        { id:'e8', date:'2026-12-02', label:'체험단·블로그', title:'🎁 70어담 숙성회 6만원권 발표', memo:'' },
         { id:'e9', date:'2026-12-05', label:'나', title:'11월 부부 가계부 결산', memo:'생활비 사용 내역 확인' },
-        { id:'e10', date:'2026-12-15', label:'체험단·블로그', title:'베이직 젖병 리뷰 등록 마감', memo:'사진 10장 + 후기' },
         { id:'e11', date:'2026-12-25', label:'가족', title:'성탄절 · 가족 모임', memo:'' },
         { id:'e12', date:'2027-01-08', label:'아기', title:'하린이 100일', memo:'촬영 예약 · 상차림' },
         { id:'e13', date:'2027-10-01', label:'가족', title:'하린이 첫돌', memo:'' }
@@ -4590,7 +4584,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v27</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v28</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4641,7 +4635,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v27 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v28 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
