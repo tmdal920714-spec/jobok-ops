@@ -1597,6 +1597,12 @@
     });
     return best;
   }
+  /* v27: 목욕하면 기저귀도 같이 갈기 때문에 마지막 기저귀 시각은 목욕이 더 최근이면 목욕 시각으로 봐요 */
+  function lastDiaperRec(){
+    var ld = lastRec('diaper'), lb = lastRec('bath');
+    if(lb && (!ld || lb.t > ld.t)) return { t: lb.t, e: { type: '목욕' }, date: lb.date, isBath: true };
+    return ld;
+  }
   /* ---------- 추가일정(할 일) ---------- */
   function notesArr(){ if(!Array.isArray(S.notes)) S.notes = []; return S.notes; }
   function openNotes(){ return notesArr().filter(function(n){ return !n.done; }); }
@@ -1738,8 +1744,9 @@
     t = (typeof t === 'string' && t) ? t : '소변';
     return t === '혼합' ? '소변+대변' : t;
   }
-  function diaEmoji(type){ var k = diaKind(type); return k === '대변' ? '💩' : (k === '소변+대변' ? '🧻' : '💧'); }
-  function diaColor(type){ var k = diaKind(type); return k === '대변' ? '#A16207' : (k === '소변+대변' ? '#8A5A34' : '#A1785A'); }
+  /* v27: '목욕'도 기저귀 교체 기록처럼 다뤄요 (목욕하면 기저귀 1장 차감) */
+  function diaEmoji(type){ var k = diaKind(type); return k === '목욕' ? '🛁' : (k === '대변' ? '💩' : (k === '소변+대변' ? '🧻' : '💧')); }
+  function diaColor(type){ var k = diaKind(type); return k === '목욕' ? '#38BDF8' : (k === '대변' ? '#A16207' : (k === '소변+대변' ? '#8A5A34' : '#A1785A')); }
 
   /* ---------- v25: 기저귀 SVG 아이콘 (2D 선 → 입체 컬러 3D 기저귀) ---------- */
   /* 옆의 🍼·🛁·🌙 이모지와 같은 결: 흰 천 그라데이션 + 민트/스카이 허리밴드 + 찍찍이 탭 + 별 프린트.
@@ -2382,11 +2389,11 @@
   }
 
   /* ===================== 홈 ===================== */
-  /* ---------- v26: 마지막 수유 · 마지막 기저귀 · 마지막 잠 스트립 ----------
+  /* ---------- v26: 마지막 수유 · 마지막 기저귀 · 마지막 잠 스트립 (v27: 목욕도 마지막 기저귀에 반영) ----------
      홈(하린이 오늘)과 하린이 탭이 이 함수 하나를 같이 써서 순서가 절대 갈라지지 않아요.
      순서는 하린이 탭 위쪽 원터치 버튼(분유 → 기저귀 → 잠 → 목욕)과 같게 수유 → 기저귀 → 잠. */
   function babyLastStrip(){
-    var lf = lastRec('feed'), ld = lastRec('diaper'), ls = lastRec('sleep');
+    var lf = lastRec('feed'), ld = lastDiaperRec(), ls = lastRec('sleep');
     var run = S.sleepRun;
     var h = '<div class="jklast">';
     h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
@@ -3432,6 +3439,12 @@
       if(!isFinite(t) || !t) return;
       out.push({ t: t, type: diaKind(e && e.type) });
     });
+    /* v27: 목욕도 기저귀 갈이로 같이 세요 */
+    (logsOf(date).bath || []).forEach(function(e){
+      var t = new Date(entryTime(e)).getTime();
+      if(!isFinite(t) || !t) return;
+      out.push({ t: t, type: '목욕' });
+    });
     return out.sort(function(a, b){ return a.t - b.t; });
   }
 
@@ -3579,10 +3592,11 @@
     var gaps = ivGaps(list, prevT, 't');
     var good = gaps.filter(function(g){ return g != null; });
     var avg = good.length ? Math.round(ivSum(good) / good.length) : null;
-    var pee = 0, poo = 0, both = 0, lastPoo = null;
+    var pee = 0, poo = 0, both = 0, bath = 0, lastPoo = null;
     list.forEach(function(d){
       var k = diaKind(d.type);
-      if(k === '대변'){ poo++; lastPoo = d; }
+      if(k === '목욕'){ bath++; }
+      else if(k === '대변'){ poo++; lastPoo = d; }
       else if(k === '소변+대변'){ both++; lastPoo = d; }
       else pee++;
     });
@@ -3594,7 +3608,7 @@
     }
     h += '<div class="ivbig"><span>평균 텀</span><b>' + (avg != null ? fmtDur(avg) : '—') + '</b></div>';
     h += '<div class="ivmeta"><span>총 ' + list.length + '회</span><span>소변 ' + pee + '</span><span>대변 ' + poo + '</span>' +
-      (both ? '<span>소변+대변 ' + both + '</span>' : '') + '</div>';
+      (both ? '<span>소변+대변 ' + both + '</span>' : '') + (bath ? '<span>목욕 ' + bath + '</span>' : '') + '</div>';
     h += ivBars(good);
     h += '<div class="ivpoo">' + (lastPoo
       ? '💩 마지막 대변 ' + ivHM(lastPoo.t) + (date === todayISO() ? ' · ' + minsAgo(lastPoo.t) : '')
@@ -4576,7 +4590,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v26</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v27</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4627,7 +4641,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v26 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v27 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
