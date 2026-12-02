@@ -2382,7 +2382,10 @@
   }
 
   /* ===================== 홈 ===================== */
-  function homeLastStrip(){
+  /* ---------- v26: 마지막 수유 · 마지막 기저귀 · 마지막 잠 스트립 ----------
+     홈(하린이 오늘)과 하린이 탭이 이 함수 하나를 같이 써서 순서가 절대 갈라지지 않아요.
+     순서는 하린이 탭 위쪽 원터치 버튼(분유 → 기저귀 → 잠 → 목욕)과 같게 수유 → 기저귀 → 잠. */
+  function babyLastStrip(){
     var lf = lastRec('feed'), ld = lastRec('diaper'), ls = lastRec('sleep');
     var run = S.sleepRun;
     var h = '<div class="jklast">';
@@ -2392,6 +2395,7 @@
     h += '</div>';
     return h;
   }
+  function homeLastStrip(){ return babyLastStrip(); }
 
   /* ---------- 오늘의 할 일 카드 (홈 맨 위 · v6 우선순위 체크리스트) ---------- */
   /* 하루만 유지되는 체크 상태 (달력 일정 · 체험단) */
@@ -3106,7 +3110,6 @@
     var a = babyAge();
     var tot = jkTotals(todayISO());
     var run = S.sleepRun;
-    var lf = lastRec('feed'), ld = lastRec('diaper'), ls = lastRec('sleep');
     var sleepSub = run ? clockStr(sleepElapsedMs()) : (tot.sleep ? fmtDur(tot.sleep) : '0분');
     var h = '<div class="jkhead">';
     h += '<div class="jkage"><span>👶 하린이</span><b>' + ageText() + '</b><em>D+' + a.dday + '</em><small>' + S.baby.birth.replace(/-/g,'.') + ' 태어남</small></div>';
@@ -3117,11 +3120,7 @@
     h += '<button class="jkbtn sleep' + (run ? ' sleeping' : '') + '" data-jk="add" data-kind="sleep"><span class="ic">' + (run ? '☀️' : '🌙') + '</span><b>' + (run ? '잠 종료' : '잠') + '</b><span' + (run ? ' id="jkSleepClock"' : '') + '>' + sleepSub + '</span></button>';
     h += '<button class="jkbtn bath" data-jk="add" data-kind="bath"><span class="ic">🛁</span><b>목욕</b><span>' + (tot.bath ? tot.bath + '회' : '기록') + '</span></button>';
     h += '</div>';
-    h += '<div class="jklast">';
-    h += '<div class="jl-diaper"><div class="l">마지막 기저귀</div><div class="v">' + (ld ? jkAgoHTML(minsAgo(ld.t)) : '—') + '</div><div class="s">' + (ld ? esc(diaKind(ld.e.type)) : '기록 없음') + '</div></div>';
-    h += '<div class="jl-feed"><div class="l">마지막 수유</div><div class="v">' + (lf ? jkAgoHTML(minsAgo(lf.t)) : '—') + '</div><div class="s">' + (lf ? entryMl(lf.e) + 'ml' : '기록 없음') + '</div></div>';
-    h += '<div class="jl-sleep"><div class="l">마지막 잠</div><div class="v">' + (run ? '자는 중' : (ls ? jkAgoHTML(minsAgo(endOfRec(ls.e))) : '—')) + '</div><div class="s">' + (run ? clockStr(sleepElapsedMs()) : (ls ? (ls.e.kind || '잠') : '기록 없음')) + '</div>' + (run ? swMiniHTML(run) : '') + '</div>';
-    h += '</div>';
+    h += babyLastStrip();   /* v26: 홈과 같은 순서(수유 → 기저귀 → 잠) */
     h += sleepBar();
     h += '<button class="hintlink" data-jk="sleep-manual">잊고 못 눌렀어요 · 수면 직접 입력 (시작~종료)</button>';
     h += '</div>';
@@ -4577,7 +4576,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v25</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v26</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4628,7 +4627,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v25 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v26 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
