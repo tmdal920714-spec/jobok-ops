@@ -2135,7 +2135,8 @@
     });
     return { h:h, m:m, total:h + m };
   }
-  /* 배지용 짧은 금액 — 250000 → 25만, 20500000 → 2,050만 */
+  /* 배지용 짧은 금액 — 250000 → 25만, 20500000 → 2,050만
+     v32: 빚 월 상환액은 절삭·반올림하지 않고 만원 단위 올림 (451817 → 46만, 856566 → 86만) */
   function wonShort(n){
     n = Math.round(Math.abs(Number(n) || 0));
     if(!n) return '0';
@@ -2143,7 +2144,7 @@
       var e = Math.round(n / 100000000 * 10) / 10;
       return String(e).replace(/\.0$/, '') + '억';
     }
-    if(n >= 10000) return fmtN(Math.round(n / 10000)) + '만';
+    if(n >= 10000) return fmtN(Math.ceil(n / 10000)) + '만';
     return fmtN(n);
   }
   function dueShort(key){
@@ -4752,7 +4753,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v31</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v32</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4803,7 +4804,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v31 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v32 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
