@@ -1745,11 +1745,6 @@
     if(!s || !e) return e;
     return (e.getTime() > s.getTime()) ? e : new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1, e.getHours(), e.getMinutes(), 0, 0);
   }
-  function diffMinRoll(a, b){
-    if(!a || !b) return 0;
-    var diff = Math.round((b.getTime() - a.getTime()) / 60000);
-    return diff <= 0 ? diff + 1440 : diff;
-  }
 
   /* ---------- 재고 자동 조정 ---------- */
   function adjustFormula(deltaGrams){
@@ -2877,7 +2872,7 @@
       if(nd.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
       S.sleepRun.t = localISO(nd);
       save(); renderCurrent(); updateHeader();
-      toast('수면 시작을 ' + dayWord(isoDate(nd)) + nowHM(nd) + '로 바꿨어요', 'good');
+      toast('수면 시작을 ' + dayWord(isoDate(nd)) + nowHM(nd) + '으로 바꿨어요', 'good');
       closeSheet();
     };
     sheetEl.classList.add('open');
@@ -3921,7 +3916,7 @@
         S.sleepRun.kind = kind;
         setSleepWithFlag(S.sleepRun, flags);
         save(); renderCurrent(); updateHeader();
-        toast('🌙 시작을 ' + dayWord(isoDate(a)) + nowHM(a) + '로 바꿨어요', 'good');
+        toast('🌙 시작을 ' + dayWord(isoDate(a)) + nowHM(a) + '으로 바꿨어요', 'good');
         closeSheet();
         return;
       }
