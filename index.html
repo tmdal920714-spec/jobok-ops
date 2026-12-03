@@ -1720,6 +1720,37 @@
     return new Date(d.getFullYear(), d.getMonth(), d.getDate(), p.h, p.m, 0, 0);
   }
 
+  /* ---------- 시각 수정 창 전용 (자정을 넘겨도 어젯밤 시각을 고를 수 있게) ---------- */
+  /* 고른 HH:MM 중 '가장 최근에 지나간' 그 시각 — 오늘로 만들면 아직 안 온 시각이면 어제로 본다 */
+  function recentPastTime(hm){
+    var p = hmParts(hm);
+    if(!hm || isNaN(p.h) || isNaN(p.m)) return null;
+    var n = new Date();
+    var d = new Date(n.getFullYear(), n.getMonth(), n.getDate(), p.h, p.m, 0, 0);
+    if(d.getTime() > Date.now() + 60000){
+      d = new Date(n.getFullYear(), n.getMonth(), n.getDate() - 1, p.h, p.m, 0, 0);
+    }
+    return d;
+  }
+  /* 날짜 말머리: 오늘은 '', 어제는 '어제 ', 그 전은 'M월 D일 ' */
+  function dayWord(iso){
+    var n = dayDiff(iso, todayISO());
+    if(!isFinite(n) || n === 0) return '';
+    if(n === 1) return '어제 ';
+    var d = parseDate(iso);
+    return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ';
+  }
+  /* 기록 수정: 종료가 시작보다 이르면 자정을 넘겨 끝난 잠으로 보고 다음 날로 넘긴다 */
+  function endAfterStart(s, e){
+    if(!s || !e) return e;
+    return (e.getTime() > s.getTime()) ? e : new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1, e.getHours(), e.getMinutes(), 0, 0);
+  }
+  function diffMinRoll(a, b){
+    if(!a || !b) return 0;
+    var diff = Math.round((b.getTime() - a.getTime()) / 60000);
+    return diff <= 0 ? diff + 1440 : diff;
+  }
+
   /* ---------- 재고 자동 조정 ---------- */
   function adjustFormula(deltaGrams){
     var it = item('formula');
@@ -2814,28 +2845,39 @@
     if(!S.sleepRun) return;
     var cur = new Date(S.sleepRun.t);
     shTitle.textContent = '🌙 수면 시작 시각';
-    shSub.textContent = '지금 ' + clockStr(sleepElapsedMs()) + ' 경과 · 시작 ' + nowHM(cur);
+    shSub.textContent = '지금 ' + clockStr(sleepElapsedMs()) + ' 경과 · 시작 ' + dayWord(isoDate(cur)) + nowHM(cur);
     shBody.innerHTML =
       '<div class="fchips" style="grid-template-columns:repeat(3,1fr)">' +
         ['10','20','30'].map(function(v){ return '<button type="button" class="fchip2" data-sst="' + v + '">-' + v + '분</button>'; }).join('') +
       '</div>' +
       '<label class="fl" for="sleepStart">시작 시각<input id="sleepStart" type="time" value="' + nowHM(cur) + '"></label>' +
-      '<p class="fhint">잊고 못 누르셨다면 -10/-20/-30분 버튼으로 바로 당기거나, 시각을 직접 고를 수 있어요.</p>';
+      '<div class="fprev" id="sstPrev"></div>' +
+      '<p class="fhint">잊고 못 누르셨다면 -10/-20/-30분 버튼으로 바로 당기거나, 시각을 직접 고를 수 있어요. 자정을 넘겼어도 23:10처럼 어젯밤 시각으로 저장돼요.</p>';
     shSave.textContent = '이 시각으로 저장';
     shDanger.style.display = 'none';
     shDanger.onclick = null;
 
     var inp = document.getElementById('sleepStart');
 
+    function sstPrev(){
+      var box = document.getElementById('sstPrev');
+      if(!box) return;
+      var nd = recentPastTime(inp.value);
+      if(!nd){ box.innerHTML = '<span>시각을 골라 주세요</span>'; return; }
+      var el = Math.max(0, Math.round((Date.now() - nd.getTime()) / 60000));
+      box.innerHTML = '<b>' + dayWord(isoDate(nd)) + nowHM(nd) + '</b><span>지금 ' + fmtDur(el) + ' 경과 · 이 시각으로 저장돼요</span>';
+    }
+    inp.addEventListener('input', sstPrev);
+    sstPrev();
+
     sheetSaveFn = function(){
-      var p = hmParts(inp.value);
-      var now = new Date();
-      var nd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), p.h, p.m, 0, 0);
-      if(!inp.value || isNaN(nd.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
+      /* 자정을 넘겨 '23:10'을 골랐으면 오늘 날짜로 만들면 미래라 저장이 막힌다 → 가장 최근에 지난 그 시각으로 */
+      var nd = recentPastTime(inp.value);
+      if(!nd || isNaN(nd.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
       if(nd.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
-      S.sleepRun.t = nd.toISOString();
-      save(); renderCurrent();
-      toast('수면 시작을 ' + nowHM(nd) + '로 바꿨어요', 'good');
+      S.sleepRun.t = localISO(nd);
+      save(); renderCurrent(); updateHeader();
+      toast('수면 시작을 ' + dayWord(isoDate(nd)) + nowHM(nd) + '로 바꿨어요', 'good');
       closeSheet();
     };
     sheetEl.classList.add('open');
@@ -2865,7 +2907,7 @@
       var a = sp.h * 60 + sp.m, b = ep.h * 60 + ep.m;
       var diff = b - a;
       var box = document.getElementById('sleepPrev');
-      if(box) box.innerHTML = '<b>' + fmtDur(diff) + '</b><span>' + (diff <= 0 ? '종료가 시작보다 빨라요' : '이 시간으로 저장돼요') + '</span>';
+      if(box) box.innerHTML = '<b>' + fmtDur(diff <= 0 ? diff + 1440 : diff) + '</b><span>' + (diff <= 0 ? '자정을 넘겨 다음 날 끝난 잠으로 저장돼요' : '이 시간으로 저장돼요') + '</span>';
     }
     sEl.addEventListener('input', upd);
     eEl.addEventListener('input', upd);
@@ -2875,10 +2917,11 @@
       var sp = hmParts(sEl.value), ep = hmParts(eEl.value);
       var base = parseDate(day);
       var ns = new Date(base.getFullYear(), base.getMonth(), base.getDate(), sp.h, sp.m, 0, 0);
-      var ne = new Date(base.getFullYear(), base.getMonth(), base.getDate(), ep.h, ep.m, 0, 0);
+      var ne = endAfterStart(ns, new Date(base.getFullYear(), base.getMonth(), base.getDate(), ep.h, ep.m, 0, 0));
+      if(ns.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
       if(ne.getTime() <= ns.getTime()){ toast('종료가 시작보다 빨라요. 시각을 다시 골라 주세요.', 'warn'); return false; }
-      rec.t = ns.toISOString();
-      rec.e = ne.toISOString();
+      rec.t = localISO(ns);
+      rec.e = localISO(ne);
       var nEl = document.getElementById('sleepNote');
       rec.note = nEl ? String(nEl.value || '').trim().slice(0, 60) : (rec.note || '');
       save(); renderCurrent();
@@ -3853,8 +3896,9 @@
       var a = hmParts(sEl.value);
       var mode = run ? 'timer' : (document.getElementById('slMode').value || 'timer');
       if(mode === 'timer'){
-        var mins = (now.getHours() * 60 + now.getMinutes()) - (a.h * 60 + a.m);
-        box.innerHTML = '<b>' + (mins > 0 ? fmtDur(mins) : '0분') + ' 지난 상태</b><span>지금부터 이어서 재요</span>';
+        var ad = run ? recentPastTime(sEl.value) : hmToDate(date, sEl.value);
+        var mins = ad ? Math.round((now.getTime() - ad.getTime()) / 60000) : 0;
+        box.innerHTML = '<b>' + (mins > 0 ? fmtDur(mins) : '0분') + ' 지난 상태</b><span>' + (ad ? dayWord(isoDate(ad)) + nowHM(ad) + ' 시작' : '시각을 골라 주세요') + ' · 지금부터 이어서 재요</span>';
       }else if(eEl){
         var b = hmParts(eEl.value);
         var diff = (b.h * 60 + b.m) - (a.h * 60 + a.m);
@@ -3868,15 +3912,16 @@
     sheetSaveFn = function(){
       var kind = document.getElementById('slKind3').value || '낮잠';
       var flags = swSheetRead('swS3');
-      var a = hmToDate(date, sEl.value);
-      if(isNaN(a.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
+      /* 자는 중인 잠의 시작 시각을 고치는 경우만 '가장 최근에 지난 시각'으로 — 자정을 넘겼으면 어젯밤 시각 */
+      var a = run ? recentPastTime(sEl.value) : hmToDate(date, sEl.value);
+      if(!a || isNaN(a.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
       if(a.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
       if(run){
         S.sleepRun.t = localISO(a);
         S.sleepRun.kind = kind;
         setSleepWithFlag(S.sleepRun, flags);
         save(); renderCurrent(); updateHeader();
-        toast('🌙 시작을 ' + nowHM(a) + '로 바꿨어요', 'good');
+        toast('🌙 시작을 ' + dayWord(isoDate(a)) + nowHM(a) + '로 바꿨어요', 'good');
         closeSheet();
         return;
       }
@@ -4109,14 +4154,16 @@
         var a = hmParts(sEl2.value), b = hmParts(eEl2.value);
         var diff = (b.h * 60 + b.m) - (a.h * 60 + a.m);
         var box = document.getElementById('skPrev');
-        if(box) box.innerHTML = '<b>' + (diff > 0 ? fmtDur(diff) : '0분') + '</b>';
+        if(box) box.innerHTML = '<b>' + (diff > 0 ? fmtDur(diff) : fmtDur(diff + 1440)) + '</b><span>' + (diff <= 0 ? '자정을 넘겨 다음 날 끝난 잠으로 저장돼요' : '이 시간으로 저장돼요') + '</span>';
       }
       sEl2.addEventListener('input', upd2);
       eEl2.addEventListener('input', upd2);
       upd2();
       sheetSaveFn = function(){
-        var a = hmToDate(date, sEl2.value), b = hmToDate(date, eEl2.value);
+        var a = hmToDate(date, sEl2.value);
+        var b = endAfterStart(a, hmToDate(date, eEl2.value));
         if(isNaN(a.getTime()) || isNaN(b.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
+        if(a.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
         if(b.getTime() <= a.getTime()){ toast('종료가 시작보다 빨라요.', 'warn'); return false; }
         rec.t = localISO(a); rec.e = localISO(b);
         rec.kind = document.getElementById('slKind2').value || '낮잠';
@@ -4584,7 +4631,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v28</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v29</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4635,7 +4682,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v28 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v29 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
