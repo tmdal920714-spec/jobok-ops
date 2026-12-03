@@ -792,6 +792,10 @@
   .ivc.sleep .slitem:first-child{border-top:0;padding-top:1px}
   .ivc.sleep .slitem .ivrow.slrow{padding:0;border-top:0}
   .ivc.sleep .slbadges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 0 1px 64px}
+  /* v30: 자정 분할 배지 · 수면 줄을 누르면 원래 잠 기록을 고쳐요 */
+  .slsplit{flex:none;display:inline-flex;align-items:center;max-width:100%;height:17px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:800;color:#3730A3;background:#EEF2FF;border:1px solid #C7D2FE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .slsplit.next{color:#312E81;background:#F5F3FF;border-color:#DDD6FE}
+  .ivc.sleep button.slitem{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--line2);padding:6px 0;font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
   .ivmeta span.mnap{color:#1D4ED8;background:#EFF6FF;border-color:#BFDBFE}
   .ivmeta span.mnight{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
   .ivg{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;max-width:52%}
@@ -1516,6 +1520,75 @@
   }
   function entryTime(e){ return typeof e === 'string' ? e : ((e && e.t) || ''); }
   function entryMl(e){ return typeof e === 'string' ? 0 : Number((e && e.ml) || 0); }
+
+  /* ---------- v30: 자정 분할 ----------
+     자정을 넘긴 잠을 하루씩 잘라서 셈해요.
+     예) 12/03 23:10 ~ 12/04 04:00 (4시간 50분)
+         → 12/03 은 23:10~24:00(50분), 12/04 는 00:00~04:00(4시간).
+     자는 중인 잠도 같은 규칙으로 양쪽 날짜에 나뉘어 보이고,
+     타임라인·수면 텀·오늘 총 수면·일·주 누적이 전부 이 조각 목록 하나를 써서 숫자가 갈라지지 않아요. */
+  var RUN_ID = '__sleep_run__';
+  function logsRaw(date){
+    var L = S.logs && S.logs[date || todayISO()];
+    return L || { feed:[], diaper:[], bath:[], sleep:[] };
+  }
+  function dayStartMs(date){ return parseDate(date).getTime(); }
+  function dayEndMs(date){ return addDays(parseDate(date), 1).getTime(); }
+  function sleepSlices(date){
+    date = date || todayISO();
+    var ds = dayStartMs(date), de = dayEndMs(date), out = [];
+    function push(rec, ownDate, st0, en0, open){
+      if(!isFinite(st0) || !isFinite(en0) || en0 <= st0) return;
+      if(st0 >= de || en0 <= ds) return;
+      var st = Math.max(st0, ds), en = Math.min(en0, de);
+      if(en <= st) return;
+      out.push({
+        id: rec.id, rec: rec, ownDate: ownDate,
+        st: st, en: en, open: !!open,
+        fullSt: st0, fullEn: en0,
+        fromPrev: st0 < ds,          /* 전날 밤에서 이어온 뒷부분 */
+        toNext: en0 > de,            /* 자정을 넘겨 다음 날로 이어지는 앞부분 */
+        endsDay: en0 >= de,          /* 이 날 24:00에 끝나서 24:00으로 보여줘요 */
+        kind: rec.kind || '잠',
+        note: (typeof rec.note === 'string' ? rec.note : ''),
+        withMom: !!rec.withMom, withDad: !!rec.withDad
+      });
+    }
+    /* 어제 시작해 자정을 넘긴 잠 + 그 날 시작한 잠 */
+    [ivPrevISO(date), date].forEach(function(own){
+      (logsRaw(own).sleep || []).forEach(function(e){
+        if(!e || typeof e === 'string') return;
+        var st0 = new Date(e.t).getTime();
+        var en0 = e.e ? new Date(e.e).getTime() : 0;   /* 아직 끝난 시각이 없으면 조각을 만들지 않아요 */
+        push(e, own, st0, en0, false);
+      });
+    });
+    /* 지금 자는 중인 잠 — 기록 목록에는 아직 없으니 가상 기록으로 넣어요 */
+    if(S.sleepRun){
+      var rst = new Date(S.sleepRun.t).getTime();
+      if(isFinite(rst)){
+        push({ id:RUN_ID, t:S.sleepRun.t, kind:S.sleepRun.kind || '잠', withMom:S.sleepRun.withMom, withDad:S.sleepRun.withDad },
+          isoDate(new Date(rst)), rst, Math.max(rst, Date.now()), true);
+      }
+    }
+    return out.sort(function(a, b){ return a.st - b.st; });
+  }
+  function sliceMin(s){ return Math.max(0, Math.round((s.en - s.st) / 60000)); }
+  function daySleepMin(date){
+    var tot = 0;
+    sleepSlices(date).forEach(function(s){ tot += sliceMin(s); });
+    return tot;
+  }
+  /* 자정 분할 배지 — 이 줄이 어느 쪽 조각인지, 원래 잠은 얼마였는지 */
+  function sleepSplitChipHTML(s){
+    if(!s || (!s.fromPrev && !s.toNext)) return '';
+    var fullMin = s.open ? Math.round(sleepElapsedMs() / 60000) : Math.round((s.fullEn - s.fullSt) / 60000);
+    var tot = fmtDur(fullMin);
+    if(s.fromPrev){
+      return '<span class="slsplit">전날 ' + ivHM(s.fullSt) + ' 시작 · ' + (s.open ? '총 ' + tot + '째' : '이어서 총 ' + tot) + '</span>';
+    }
+    return '<span class="slsplit next">자정 넘김 · ' + (s.open ? '지금도 자는 중' : '총 ' + tot) + '</span>';
+  }
   function todayMl(){ return logsOf().feed.reduce(function(a,e){ return a + entryMl(e); }, 0); }
   function lastFeedMl(){ var f = logsOf().feed; return f.length ? entryMl(f[f.length-1]) : 0; }
   function lastFeedTime(){
@@ -1558,8 +1631,8 @@
   function jkTotals(date){
     var L = logsOf(date);
     var ml = L.feed.reduce(function(a,e){ return a + entryMl(e); }, 0);
-    var sm = L.sleep.reduce(function(a,e){ return a + sleepMinutes(e); }, 0);
-    if(date === todayISO() && S.sleepRun) sm += Math.floor(sleepElapsedMs() / 60000);
+    /* v30: 수면은 자정에서 자른 조각으로 — 자는 중인 잠도 그 날(오늘) 몫만 들어가요 */
+    var sm = daySleepMin(date);
     return {
       ml: ml, feed: L.feed.length, avg: L.feed.length ? Math.round(ml / L.feed.length) : 0,
       sleep: sm, diaper: L.diaper.length, bath: L.bath.length
@@ -1896,12 +1969,7 @@
     if(typeof e === 'string') return 0;
     return durOf(e);
   }
-  function totalSleepMin(){
-    var tot = 0;
-    (logsOf().sleep || []).forEach(function(e){ tot += sleepMinutes(e); });
-    if(S.sleepRun) tot += Math.floor(sleepElapsedMs() / 60000);
-    return tot;
-  }
+  function totalSleepMin(){ return daySleepMin(todayISO()); }
   function fmtDur(min){
     min = Math.max(0, Math.round(min));
     var h = Math.floor(min / 60), m = min % 60;
@@ -1910,9 +1978,10 @@
     return m + '분';
   }
   function lastSleepEnd(){
-    var a = logsOf().sleep || [];
+    /* v30: 오늘 몫으로 잘린 조각 중 마지막으로 끝난 시각 */
+    var a = sleepSlices(todayISO());
     for(var i = a.length - 1; i >= 0; i--){
-      if(typeof a[i] !== 'string' && a[i].e) return nowHM(new Date(a[i].e));
+      if(!a[i].open) return nowHM(new Date(a[i].en));
     }
     return '';
   }
@@ -2354,7 +2423,7 @@
     var lastM = lastFeedMl(), lastT = lastFeedTime();
     var smin = totalSleepMin();
     var run = S.sleepRun;
-    var sl = run ? ('자는 중 · ' + clockStr(sleepElapsedMs())) : (lastSleepEnd() ? '마지막 깸 ' + lastSleepEnd() : '기록 없음');
+    var sl = run ? ('자는 중 · ' + dayWord(isoDate(new Date(S.sleepRun.t))) + hmOf(S.sleepRun.t) + ' 시작') : (lastSleepEnd() ? '마지막 깸 ' + lastSleepEnd() : '기록 없음');
 
     var h = '<div class="feedpanel">';
     h += '<div class="fgrid">';
@@ -2389,7 +2458,7 @@
 
   function sleepBar(){
     if(S.sleepRun){
-      return '<div class="sleepbar"><div class="sbt">🌙 수면 중 · <b id="sleepClock2">' + clockStr(sleepElapsedMs()) + '</b> · ' + hmOf(S.sleepRun.t) + ' 시작</div>' +
+      return '<div class="sleepbar"><div class="sbt">🌙 수면 중 · <b id="sleepClock2">' + clockStr(sleepElapsedMs()) + '</b> · ' + dayWord(isoDate(new Date(S.sleepRun.t))) + hmOf(S.sleepRun.t) + ' 시작</div>' +
         sleepingBadgeHTML(S.sleepRun) +
         '<div style="margin-top:7px">' + swToggleChipsHTML(S.sleepRun) + '</div>' +
         '<div class="sbb">' +
@@ -3390,7 +3459,7 @@
   }
 
   function endOfItem(it){
-    if(it.kind === 'sleep') return new Date(it.e.e || it.e.t).getTime();
+    if(it.kind === 'sleep') return it.s ? it.s.en : new Date(it.e.e || it.e.t).getTime();
     return it.t.getTime();
   }
 
@@ -3399,13 +3468,19 @@
     L.feed.forEach(function(e){ items.push({ kind:'feed', t:new Date(e.t), e:e }); });
     L.diaper.forEach(function(e){ items.push({ kind:'diaper', t:new Date(e.t), e:e }); });
     L.bath.forEach(function(e){ items.push({ kind:'bath', t:new Date(e.t), e:e }); });
-    L.sleep.forEach(function(e){ items.push({ kind:'sleep', t:new Date(e.t), e:e }); });
+    /* v30: 잠은 자정에서 자른 조각으로 — 그 날 시작한 잠의 앞부분 + 전날 밤에서 이어온 뒷부분 */
+    sleepSlices(date).forEach(function(s){
+      items.push({ kind:'sleep', t:new Date(s.st), s:s, e:s.rec, date:s.ownDate });
+    });
     items.sort(function(a,b){ return b.t - a.t; });
     return items;
   }
 
   function jkRow(it){
-    var ds = 'data-jk="open" data-kind="' + it.kind + '" data-id="' + esc(it.e.id) + '" data-date="' + jkDate + '"';
+    var recId = it.s ? it.s.id : it.e.id;
+    var ownDate = it.s ? it.s.ownDate : jkDate;
+    var ds = 'data-jk="open" data-kind="' + it.kind + '" data-id="' + esc(recId) + '" data-date="' + esc(ownDate) + '"' +
+      (recId === RUN_ID ? ' data-run="1"' : '');
     var time = nowHM(it.t), dot, body;
     if(it.kind === 'feed'){
       dot = '#F59E0B';
@@ -3418,10 +3493,11 @@
       body = '<div class="tt1"><b>목욕</b></div>' + (it.e.note ? '<div class="tt2">' + esc(it.e.note) + '</div>' : '<div class="tt2">원터치 기록</div>');
     }else{
       dot = '#6366F1';
-      var e2 = it.e.e ? nowHM(new Date(it.e.e)) : '진행 중';
-      body = '<div class="tt1"><span class="slk ' + (it.e.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(it.e.kind || '잠') + '</span><em>~' + e2 + '</em></div>' +
-        '<div class="tt2"><b>' + fmtDur(durOf(it.e)) + '</b></div>' +
-        ((swAny(it.e) || it.e.note) ? '<div class="tt3">' + swChipsHTML(it.e) + (it.e.note ? '<span class="slnote"><em>📝</em>' + esc(it.e.note) + '</span>' : '') + '</div>' : '');
+      var s = it.s;
+      var e2 = s.endsDay ? '24:00' : (s.open ? '자는 중' : nowHM(new Date(s.en)));
+      body = '<div class="tt1"><span class="slk ' + (s.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(s.kind) + '</span><em>~' + e2 + '</em></div>' +
+        '<div class="tt2"><b>' + fmtDur(sliceMin(s)) + '</b></div>' +
+        ((swAny(s) || s.note || s.fromPrev || s.toNext) ? '<div class="tt3">' + swChipsHTML(s) + sleepSplitChipHTML(s) + (s.note ? '<span class="slnote"><em>📝</em>' + esc(s.note) + '</span>' : '') + '</div>' : '');
     }
     return '<button class="tlrow" ' + ds + '>' +
       '<span class="tltime">' + time + '</span>' +
@@ -3447,23 +3523,8 @@
     });
     return out.sort(function(a, b){ return a.t - b.t; });
   }
-  function ivSleepList(date){
-    var out = [];
-    var runSt = (date === todayISO() && S.sleepRun) ? new Date(S.sleepRun.t).getTime() : 0;
-    (logsOf(date).sleep || []).forEach(function(e){
-      if(!e || typeof e === 'string') return;
-      var st = new Date(e.t).getTime();
-      if(!isFinite(st) || !st) return;
-      var open = !e.e && runSt && Math.abs(st - runSt) < 60000;
-      var en = e.e ? new Date(e.e).getTime() : (open ? Date.now() : 0);
-      if(!isFinite(en) || en <= st){
-        if(!open && !e.e) return;              /* 끝난 시간이 없으면 건너뜀 */
-        en = st + 60000;
-      }
-      out.push({ st: st, en: en, kind: e.kind || '잠', open: !!open, note: (typeof e.note === 'string' ? e.note : ''), withMom: !!e.withMom, withDad: !!e.withDad });
-    });
-    return out.sort(function(a, b){ return a.st - b.st; });
-  }
+  /* v30: 자정을 넘긴 잠을 하루씩 자른 조각 목록 (타임라인과 같은 목록을 써요) */
+  function ivSleepList(date){ return sleepSlices(date); }
   function ivDiaperList(date){
     var out = [];
     (logsOf(date).diaper || []).forEach(function(e){
@@ -3555,7 +3616,7 @@
     return h + '</div>';
   }
 
-  /* 🌙 수면 텀 */
+  /* 🌙 수면 텀 (v30: 자정을 넘긴 잠은 하루씩 잘라 50분 / 4시간처럼 따로 세요) */
   function ivSleepCard(date){
     var list = ivSleepList(date);
     var h = '<div class="ivc sleep">';
@@ -3566,7 +3627,7 @@
     var durSum = 0, nap = 0, night = 0;
     var momMin = 0, momN = 0, momNap = 0, momNight = 0, dadMin = 0, dadN = 0;
     list.forEach(function(s){
-      var d = ivMin(s.en - s.st);
+      var d = sliceMin(s);
       durSum += d;
       if(s.kind === '밤잠') night += d; else nap += d;
       if(s.withMom){ momMin += d; momN++; if(s.kind === '밤잠') momNight += d; else momNap += d; }
@@ -3597,22 +3658,25 @@
     h += '<div class="ivrows slrows">';
     list.forEach(function(s, k){
       g = (k < list.length - 1) ? ivMin(list[k + 1].st - s.en) : 0;
-      h += '<div class="slitem">' +
+      var endTxt = s.endsDay ? '24:00' : (s.open ? '자는 중' : ivHM(s.en));
+      h += '<button class="slitem" data-jk="open" data-kind="sleep" data-date="' + esc(s.ownDate) + '" data-id="' + esc(s.id) + '"' +
+        (s.id === RUN_ID ? ' data-run="1"' : '') + '>' +
         '<div class="ivrow slrow">' +
-        '<span class="ivt">' + ivHM(s.st) + '<i>~' + (s.open ? '자는 중' : ivHM(s.en)) + '</i></span>' +
+        '<span class="ivt">' + ivHM(s.st) + '<i>~' + endTxt + '</i></span>' +
         '<span class="ivmid"><i class="ivdot"></i></span>' +
-        '<span class="ivb"><b>' + fmtDur(ivMin(s.en - s.st)) + '</b></span>' +
+        '<span class="ivb"><b>' + fmtDur(sliceMin(s)) + '</b></span>' +
         '</div>' +
         '<div class="slbadges">' +
         '<span class="ivk ' + (s.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(s.kind) + '</span>' +
         swChipsHTML(s) +
+        sleepSplitChipHTML(s) +
         ((g > 0) ? '<span class="ivawakebadge">깨시 ' + fmtDur(g) + '</span>' : '') +
         (s.note ? '<span class="ivsleepnote"><em>📝</em>' + esc(s.note) + '</span>' : '') +
         '</div>' +
-        '</div>';
+        '</button>';
     });
     h += '</div>';
-    h += '<p class="ivhint">잠과 잠 사이 보라 배지가 깨어 있던 시간(깨시)이에요. 깨시가 짧을수록 잠이 이어진 날이에요.</p>';
+    h += '<p class="ivhint">잠과 잠 사이 보라 배지가 깨어 있던 시간(깨시)이에요. 깨시가 짧을수록 잠이 이어진 날이에요. 자정을 넘긴 잠은 하루씩 잘라서 세고, 줄을 누르면 원래 잠 기록을 고칠 수 있어요.</p>';
     return h + '</div>';
   }
 
@@ -4189,7 +4253,10 @@
     if(act === 'shift'){ jkDate = isoDate(addDays(parseDate(jkDate), Number(ds.n))); renderJobok(); return; }
     if(act === 'day'){ jkDate = ds.date; renderJobok(); return; }
     if(act === 'today'){ jkDate = todayISO(); renderJobok(); return; }
-    if(act === 'open'){ openJKEntry(ds.kind, ds.date, ds.id); return; }
+    if(act === 'open'){
+      if(ds.run){ openSleepStartSheet(); return; }
+      openJKEntry(ds.kind, ds.date, ds.id); return;
+    }
     if(act === 'iv'){ jkIv = ds.v; renderJobok(); return; }
     if(act === 'period'){ jkPeriod = ds.p; renderJobok(); return; }
     if(act === 'week'){ jkWeek = Number(ds.n); renderJobok(); return; }
@@ -4626,7 +4693,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v29</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v30</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4677,7 +4744,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v29 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v30 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
