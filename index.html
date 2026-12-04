@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=36">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=36">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=37">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=37">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -785,6 +785,19 @@
   .tlgaprow .tltime{font-size:8px;color:#CBD5E1;padding-top:0;font-weight:700}
   .tlgaprow .tlmid{width:14px;padding-top:0;justify-content:center}
   .tlgap{display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 5px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:8px;font-weight:800;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+  /* ---------- v37: 외출 시작·종료 두 줄 + 외출 구간 음영 ---------- */
+  .tlrow.inout,.tlgaprow.inout{background:rgba(92,137,171,0.085)}
+  .tlrow.inout .tlbody{border-bottom-color:rgba(92,137,171,0.16)}
+  .tlrow.inout .tltime{color:#49687F}
+  .tlrow.inout .tlline,.tlgaprow.inout .tlline{background:rgba(92,137,171,0.26)}
+  .tlrow.inout:active .tlbody{background:rgba(92,137,171,0.17)}
+  .tlgaprow.inout .tlgap{border-color:rgba(92,137,171,0.3);color:#587E99}
+  .inout.btop{border-radius:9px 9px 0 0}
+  .inout.bbot{border-radius:0 0 9px 9px}
+  .inout.btop.bbot{border-radius:9px}
+  .inout.bbot .tlbody{border-bottom-color:transparent}
+  .tlrow.tlout .tldot{box-shadow:0 0 0 2.5px #EAF2F9}
+  .tlrow.tlout .tt1 b{color:#2F5B78}
 
   /* ---------- v14 시간 텀 ---------- */
   .ivchips{display:flex;gap:4px;margin:0 0 10px}
@@ -2376,13 +2389,16 @@
         var st = new Date(o.t).getTime(), en = new Date(o.e).getTime();
         if(!isFinite(st) || !isFinite(en) || en <= st) return;
         if(st >= de || en <= ds) return;
-        out.push({ id:o.id, rec:o, ownDate:src, st:Math.max(st, ds), en:Math.min(en, de), open:false });
+        /* v37: 자정을 넘어 잘린 조각인지 (tail=전날에서 이어짐 · head=다음 날로 이어짐) */
+        out.push({ id:o.id, rec:o, ownDate:src, st:Math.max(st, ds), en:Math.min(en, de), open:false,
+                   tail: st < ds, head: en > de });
       });
     });
     if(S.outRun && S.outRun.t){
       var rs = new Date(S.outRun.t).getTime(), nowMs = Date.now();
       if(isFinite(rs) && rs < de && nowMs > ds && nowMs > rs){
-        out.push({ id:OUT_RUN_ID, rec:S.outRun, ownDate:date, st:Math.max(rs, ds), en:nowMs, open:true });
+        out.push({ id:OUT_RUN_ID, rec:S.outRun, ownDate:date, st:Math.max(rs, ds), en:nowMs, open:true,
+                   tail: rs < ds, head:false });
       }
     }
     return out.sort(function(a, b){ return a.st - b.st; });
@@ -3709,24 +3725,44 @@
       return h;
     }
 
-    h += '<div class="tl">';
+    /* v37: 외출 구간(시작~종료)에 들어가는 줄은 연한 쿨톤 음영으로 이어 붙여요 */
+    var outs = outList(jkDate);
+    function inOutBand(ms){
+      for(var k = 0; k < outs.length; k++){
+        if(ms >= outs[k].st && ms <= outs[k].en) return true;
+      }
+      return false;
+    }
+    var rows = [];
     items.forEach(function(it, i){
       if(i > 0){
-        var gap = Math.round((items[i-1].t - endOfItem(items[i])) / 60000);
+        var from = endOfItem(items[i]), to = items[i-1].t.getTime();
+        var gap = Math.round((to - from) / 60000);
         if(gap >= 10){
-          h += '<div class="tlgaprow"><span class="tltime"></span><span class="tlmid"><i class="tlgap">' + gap + '분</i></span></div>';
+          rows.push({ gap: gap, inout: inOutBand((from + to) / 2) });
         }
       }
-      h += jkRow(it);
+      rows.push({ it: it, inout: inOutBand(it.t.getTime()) });
+    });
+    h += '<div class="tl">';
+    rows.forEach(function(r, i){
+      /* 음영이 이어지는 구간의 위·아래 끝만 둥글게 (하루에 외출이 여러 번이어도) */
+      var prevIn = i > 0 && rows[i-1].inout, nextIn = i < rows.length - 1 && rows[i+1].inout;
+      var cls = r.inout ? (' inout' + (!prevIn ? ' btop' : '') + (!nextIn ? ' bbot' : '')) : '';
+      if(r.gap != null){
+        h += '<div class="tlgaprow' + cls + '"><span class="tltime"></span><span class="tlmid"><i class="tlgap">' + r.gap + '분</i></span></div>';
+      }else{
+        h += jkRow(r.it, cls);
+      }
     });
     h += '</div>';
-    h += '<p class="hint">시간·아이콘을 누르면 그 기록을 수정하거나 지울 수 있어요. 기록 사이 숫자는 간격이에요.</p>';
+    h += '<p class="hint">시간·아이콘을 누르면 그 기록을 수정하거나 지울 수 있어요. 기록 사이 숫자는 간격이에요. 외출은 <b>시작·종료</b> 두 줄로 나오고, 그 사이 구간은 연하게 칠해져요.</p>';
     return h;
   }
 
   function endOfItem(it){
     if(it.kind === 'sleep') return it.s ? it.s.en : new Date(it.e.e || it.e.t).getTime();
-    if(it.kind === 'out') return it.o ? it.o.en : it.t.getTime();
+    /* v37: 외출은 시작·종료 두 줄로 나뉘어 각 줄이 한 시점이에요 */
     return it.t.getTime();
   }
 
@@ -3741,15 +3777,17 @@
     sleepSlices(date).forEach(function(s){
       items.push({ kind:'sleep', t:new Date(s.st), s:s, e:s.rec, date:s.ownDate });
     });
-    /* v36: 외출 — 수면 텀에만 있던 외출을 기록 타임라인에도 시간순으로 (분유·기저귀 텀에는 넣지 않아요) */
+    /* v36: 외출 — 수면 텀에만 있던 외출을 기록 타임라인에도 시간순으로 (분유·기저귀 텀에는 넣지 않아요)
+       v37: 시작 시각엔 `외출 시작`, 종료 시각엔 `외출 종료` 두 줄로 나눠 놓아요 (진행 중이면 시작 줄만) */
     outList(date).forEach(function(o){
-      items.push({ kind:'out', t:new Date(o.st), o:o, date:o.ownDate });
+      if(!o.tail || o.open) items.push({ kind:'out', part:'start', t:new Date(o.st), o:o, date:o.ownDate });
+      if(!o.open && !o.head) items.push({ kind:'out', part:'end', t:new Date(o.en), o:o, date:o.ownDate });
     });
     items.sort(function(a,b){ return b.t - a.t; });
     return items;
   }
 
-  function jkRow(it){
+  function jkRow(it, cls){
     var recId = it.kind === 'out' ? it.o.id : (it.s ? it.s.id : it.e.id);
     var ownDate = it.kind === 'out' ? it.o.ownDate : (it.s ? it.s.ownDate : jkDate);
     var ds = (it.kind === 'out')
@@ -3773,11 +3811,18 @@
       body = '<div class="tt1"><b>' + Number(it.e.c).toFixed(1) + '℃</b><span class="tstat ' + tst.k + '">' + tst.label + '</span></div>' +
         '<div class="tt2">체온' + (it.e.note ? ' · ' + esc(it.e.note) : ' · 열 체크') + '</div>';
     }else if(it.kind === 'out'){
+      /* v37: 시작 시각엔 `외출 시작`, 종료 시각엔 `외출 종료` — 둘 다 두 줄로 같은 기간을 보여 줘요 */
       var o = it.o;
+      var oEnd = o.open ? '진행 중' : (o.head ? '24:00' : nowHM(new Date(o.en)));
       dot = '#5C89AB';
-      body = '<div class="tt1"><b>외출</b></div>' +
-        '<div class="tt2"><b>' + nowHM(new Date(o.st)) + ' ~ ' + (o.open ? '진행 중' : nowHM(new Date(o.en))) + '</b> · ' + fmtDur(outDurM(o)) + '</div>' +
-        (o.rec && o.rec.note ? '<div class="tt3"><span class="ivoutnote"><em>📝</em>' + esc(o.rec.note) + '</span></div>' : '');
+      body = '<div class="tt1"><b>' + (it.part === 'end' ? '외출 종료' : '외출 시작') + '</b></div>' +
+        '<div class="tt2"><b>' + nowHM(new Date(o.st)) + ' ~ ' + oEnd + '</b> · ' + fmtDur(outDurM(o)) + '</div>' +
+        ((o.tail || o.head || (o.rec && o.rec.note))
+          ? '<div class="tt3">' +
+            (o.tail ? '<span class="ivoutnote">🌙 전날 ' + nowHM(new Date(o.rec.t)) + ' 시작</span>' : '') +
+            (o.head ? '<span class="ivoutnote">🌙 자정에 이어져요</span>' : '') +
+            (o.rec && o.rec.note ? '<span class="ivoutnote"><em>📝</em>' + esc(o.rec.note) + '</span>' : '') +
+            '</div>' : '');
     }else{
       dot = '#6366F1';
       var s = it.s;
@@ -3787,7 +3832,7 @@
         '<div class="tt2"><b>' + fmtDur(sliceMin(s)) + '</b></div>' +
         ((swAny(s) || s.note || s.fromPrev || s.toNext) ? '<div class="tt3">' + swChipsHTML(s) + sleepSplitChipHTML(s) + (s.note ? '<span class="slnote"><em>📝</em>' + esc(s.note) + '</span>' : '') + '</div>' : '');
     }
-    return '<button class="tlrow" ' + ds + '>' +
+    return '<button class="tlrow' + (it.kind === 'out' ? ' tlout' : '') + (cls || '') + '" ' + ds + '>' +
       '<span class="tltime">' + time + '</span>' +
       '<span class="tlmid"><i class="tldot" style="background:' + dot + '"></i><i class="tlline"></i></span>' +
       '<div class="tlbody">' + body + '</div></button>';
@@ -5252,7 +5297,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v36</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v37</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5303,7 +5348,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v36 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v37 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
