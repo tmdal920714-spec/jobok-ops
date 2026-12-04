@@ -631,8 +631,8 @@
   .jkx .tv.normal{color:#047857}
   .jkx .tv.mild{color:#B45309}
   .jkx .tv.fever{color:#B42318}
-  .jkx.running{background:var(--accent-soft);border-color:var(--accent-line)}
-  .jkx.running span{color:var(--accent-deep)}
+  .jkx.running{background:#EFF6FA;border-color:#BFD7EA}
+  .jkx.running span{color:#155E85}
   .outbar{margin-top:7px;background:linear-gradient(180deg,#F3F9FD,#EAF3FA);border:1px solid #BFD7EA;border-radius:var(--r-sm);padding:9px 10px}
   .outbar .sbt{color:#155E85}
   .outbar .sbt b{color:#0F4C6E}
@@ -2439,7 +2439,8 @@
     var t = lastTempRec(), tTxt = '기록', tCls = '';
     if(t){
       var stt = tempStatus(t.c);
-      tTxt = Number(t.c).toFixed(1) + '℃ · ' + stt.label;
+      var tAgo = dayDiff(isoDate(new Date(t.t)), todayISO());
+      tTxt = (tAgo ? (tAgo === 1 ? '어제 ' : tempDayWord(t.t) + ' ') : '') + Number(t.c).toFixed(1) + '℃' + (tAgo ? '' : ' · ' + stt.label);
       tCls = ' ' + stt.k;
     }
     return '<div class="jkxrow">' +
