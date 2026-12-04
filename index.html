@@ -621,6 +621,55 @@
   .jkbtn b{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;white-space:nowrap}
   .jkbtn span{font-size:8.5px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .jkbtn.sleeping span{color:var(--accent-deep)}
+  /* ---------- v33: 3대장 아래 보조 아이콘 줄 (외출 · 체온) ---------- */
+  .jkxrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+  .jkx{display:flex;align-items:center;gap:5px;height:32px;padding:0 8px 0 6px;border-radius:10px;border:1px solid var(--line);background:#fff;text-align:left;min-width:0;transition:transform .1s,background .12s}
+  .jkx:active{transform:scale(.98);background:var(--soft2)}
+  .jkx .xe{flex:none;width:21px;height:21px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;line-height:1;background:linear-gradient(180deg,#FFFFFF,#EDF2F8);border:1px solid var(--line3);box-shadow:0 1px 2px rgba(15,23,42,.06)}
+  .jkx b{flex:none;font-size:10px;font-weight:800;color:var(--ink);letter-spacing:-0.03em;white-space:nowrap}
+  .jkx span{flex:1;min-width:0;text-align:right;font-size:9px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;font-style:normal}
+  .jkx .tv.normal{color:#047857}
+  .jkx .tv.mild{color:#B45309}
+  .jkx .tv.fever{color:#B42318}
+  .jkx.running{background:#EFF6FA;border-color:#BFD7EA}
+  .jkx.running span{color:#155E85}
+  .outbar{margin-top:7px;background:linear-gradient(180deg,#F3F9FD,#EAF3FA);border:1px solid #BFD7EA;border-radius:var(--r-sm);padding:9px 10px}
+  .outbar .sbt{color:#155E85}
+  .outbar .sbt b{color:#0F4C6E}
+  .outbar .sbb button{border-color:#BFD7EA;color:#155E85;background:#fff}
+  .ivoutline{display:flex;align-items:center;gap:5px;margin-top:8px;padding:5px 7px;border-radius:8px;background:#F4F9FC;border:1px solid #D8E6F0}
+  .ivoutline .oil{flex:none;font-size:8.5px;font-weight:900;color:#155E85;letter-spacing:-0.02em;white-space:nowrap}
+  .ivoutline .ois{flex:1;min-width:0;font-size:9px;font-weight:800;color:#3E6C86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .ivoutline .oiadd{flex:none;height:22px;padding:0 7px;border-radius:6px;background:#fff;border:1px solid #BFD7EA;color:#155E85;font-size:8.5px;font-weight:800;white-space:nowrap}
+  .ivc.sleep .ivdot.out{background:#5C89AB}
+  .ivb s.ivout{color:#155E85;background:#EFF6FA;border-color:#BFD7EA}
+  .ivc.sleep button.outitem{border-left:2px solid #BFD7EA;padding-left:6px}
+  .ivoutnote{flex:none;display:inline-flex;align-items:center;max-width:100%;height:18px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:800;color:#155E85;background:#EFF6FA;border:1px solid #BFD7EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+  .ivawakebadge.out{background:#EFF6FA;border-color:#BFD7EA;color:#155E85;border-style:solid}
+  /* v33: 체온 상태 배지 · 입력 시트 */
+  .tstat{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:6px;font-size:8.5px;font-weight:900;letter-spacing:-0.02em;border:1px solid;line-height:1;font-style:normal;white-space:nowrap}
+  .tstat.normal{color:#047857;background:#ECFDF5;border-color:#A7F3D0}
+  .tstat.mild{color:#B45309;background:#FEF3C7;border-color:#FDE68A}
+  .tstat.fever{color:#B42318;background:#FEF3F2;border-color:#FECDCA}
+  .tstatbig{background:var(--soft2);border:1px solid var(--line2);border-radius:var(--r-tag);padding:9px 11px;margin:0 0 10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tstatbig b{font-size:20px;font-weight:900;letter-spacing:-0.05em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+  .tstatbig span{flex:1 1 100%;font-size:9px;font-weight:600;color:var(--muted);line-height:1.45}
+  .tstatbig.normal{background:#F3FBF7;border-color:var(--green-line)}
+  .tstatbig.mild{background:#FFFBF0;border-color:#F3E3C0}
+  .tstatbig.fever{background:#FEF6F5;border-color:var(--red-line)}
+  .tstatbig.normal b{color:#047857}
+  .tstatbig.mild b{color:#B45309}
+  .tstatbig.fever b{color:#B42318}
+  .tstep{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:-5px 0 10px}
+  .tstep button{height:32px;border-radius:var(--r-tag);border:1px solid var(--line3);background:#fff;font-size:11px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .tstep button:active{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep)}
+  .tlist{margin-top:6px;border-top:1px solid var(--line2);padding-top:6px}
+  .tlist .tlh{font-size:8.5px;font-weight:800;color:var(--faint);letter-spacing:-0.02em;margin-bottom:1px}
+  .trow{display:flex;align-items:center;gap:5px;width:100%;text-align:left;padding:6px 0;border-top:1px dashed var(--line2)}
+  .trow:first-of-type{border-top:0}
+  .trow .td{flex:none;width:56px;font-size:8px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .trow .tvv{flex:none;font-size:10px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .trow .tnote{flex:1;min-width:0;font-size:8px;font-weight:700;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* ---------- v12 마지막 시간 크게·선명하게 ---------- */
   .jklast{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;background:transparent;border:0;border-radius:0;overflow:visible}
   .jklast>div{padding:9px 3px 8px;text-align:center;min-width:0;border-radius:12px;border:1.5px solid #E2E8F0;background:#fff}
@@ -1058,6 +1107,7 @@
   var POWDER = 0.138;              /* 압타밀 1단계: 100ml = 3스푼 = 13.8g → 1ml당 0.138g */
   var GRAM_CAN = 800;              /* 1통 800g */
   var FEED_PRESETS = [100, 130, 160, 170];
+  var TEMP_PRESETS = [36.5, 37.0, 37.5, 38.0];   /* v33 체온 빠른 선택 */
   var FEED_GOAL = 780;             /* 2개월 표 기준 6회 × 130ml */
   var LABELS = { '아기':'#D9822B', '나':'#BE185D', '신랑':'#0F766E', '가족':'#6D28D9', '체험단·블로그':'#2563EB' };
   var TINT = {
@@ -1193,6 +1243,7 @@
   function resetBabyLogs(o){
     o.logs = {};
     delete o.sleepRun;
+    delete o.outRun;   /* v33 */
   }
 
   /* v3 기록을 v4 구조로 변환 (문자열 기록 → 객체, 수면 낮잠/밤잨) */
@@ -1203,7 +1254,7 @@
     Object.keys(o.logs).forEach(function(k){
       var L = o.logs[k];
       if(!L || typeof L !== 'object'){ delete o.logs[k]; return; }
-      ['feed','diaper','bath','sleep'].forEach(function(x){ if(!Array.isArray(L[x])) L[x] = []; });
+      ['feed','diaper','bath','sleep','out','temp'].forEach(function(x){ if(!Array.isArray(L[x])) L[x] = []; });
       L.feed = L.feed.map(function(e){
         if(typeof e === 'string') return { id:uid('f'), t:localISO(new Date(e)), ml:130 };
         e.id = e.id || uid('f');
@@ -1235,7 +1286,36 @@
         if(e.withDad) e.withDad = true; else delete e.withDad;
         return e;
       }).filter(Boolean);
+      /* v33: 외출 — 시작~종료가 다 있는 기록만 남겨요 (진행 중인 외출은 S.outRun) */
+      L.out = L.out.map(function(e){
+        if(!e || typeof e !== 'object' || !e.t) return null;
+        var st = new Date(e.t), en = e.e ? new Date(e.e) : null;
+        if(isNaN(st.getTime()) || !en || isNaN(en.getTime()) || en.getTime() <= st.getTime()) return null;
+        e.id = e.id || uid('o');
+        e.t = localISO(st);
+        e.e = localISO(en);
+        e.note = (typeof e.note === 'string') ? e.note.slice(0, 60) : '';
+        return e;
+      }).filter(Boolean);
+      /* v33: 체온 — 33~43℃ 사이 숫자 기록만 남겨요 */
+      L.temp = L.temp.map(function(e){
+        if(!e || typeof e !== 'object' || !e.t) return null;
+        var tt = new Date(e.t), c = Number(e.c);
+        if(isNaN(tt.getTime()) || !isFinite(c) || c < 33 || c > 43) return null;
+        e.id = e.id || uid('tm');
+        e.t = localISO(tt);
+        e.c = Math.round(c * 10) / 10;
+        e.note = (typeof e.note === 'string') ? e.note.slice(0, 60) : '';
+        return e;
+      }).filter(Boolean);
     });
+    /* v33: 외출 중 배너 — 시각이 망가졌으면 지워요 */
+    if(o.outRun && typeof o.outRun === 'object' && o.outRun.t && !isNaN(new Date(o.outRun.t).getTime())){
+      o.outRun.t = localISO(new Date(o.outRun.t));
+      if(typeof o.outRun.note !== 'string') delete o.outRun.note;
+    }else if(o.outRun){
+      delete o.outRun;
+    }
     /* v24: 자는 중인 잠에도 같이 자는 표시가 붙어요 (예전 버전 상태에는 없음) */
     if(o.sleepRun && typeof o.sleepRun === 'object' && o.sleepRun.t){
       if(o.sleepRun.withMom) o.sleepRun.withMom = true; else delete o.sleepRun.withMom;
@@ -1534,9 +1614,9 @@
   function logsOf(date){
     var k = date || todayISO();
     if(!S.logs) S.logs = {};
-    if(!S.logs[k]) S.logs[k] = { feed:[], diaper:[], bath:[], sleep:[] };
+    if(!S.logs[k]) S.logs[k] = { feed:[], diaper:[], bath:[], sleep:[], out:[], temp:[] };
     var L = S.logs[k];
-    ['feed','diaper','bath','sleep'].forEach(function(x){ if(!Array.isArray(L[x])) L[x] = []; });
+    ['feed','diaper','bath','sleep','out','temp'].forEach(function(x){ if(!Array.isArray(L[x])) L[x] = []; });
     return L;
   }
   function entryTime(e){ return typeof e === 'string' ? e : ((e && e.t) || ''); }
@@ -1551,7 +1631,7 @@
   var RUN_ID = '__sleep_run__';
   function logsRaw(date){
     var L = S.logs && S.logs[date || todayISO()];
-    return L || { feed:[], diaper:[], bath:[], sleep:[] };
+    return L || { feed:[], diaper:[], bath:[], sleep:[], out:[], temp:[] };
   }
   function dayStartMs(date){ return parseDate(date).getTime(); }
   function dayEndMs(date){ return addDays(parseDate(date), 1).getTime(); }
@@ -2279,6 +2359,107 @@
     }).join('');
   }
 
+  /* ===================== v33: 외출 · 체온 ===================== */
+  var OUT_RUN_ID = '__out_run__';
+
+  /* 그 날 저장된 외출 목록 (없으면 빈 배열) */
+  function outOf(date){
+    var L = S.logs && S.logs[date || todayISO()];
+    return (L && Array.isArray(L.out)) ? L.out : [];
+  }
+  /* 화면에 보여 줄 외출 목록 — 자정을 넘긴 외출은 수면처럼 날마다 잘라요 */
+  function outList(date){
+    date = date || todayISO();
+    var ds = dayStartMs(date), de = dayEndMs(date), out = [];
+    outOf(date).forEach(function(o){
+      var st = new Date(o.t).getTime(), en = new Date(o.e).getTime();
+      if(!isFinite(st) || !isFinite(en) || en <= st) return;
+      if(st >= de || en <= ds) return;
+      out.push({ id:o.id, rec:o, ownDate:date, st:Math.max(st, ds), en:Math.min(en, de), open:false });
+    });
+    if(S.outRun && S.outRun.t){
+      var rs = new Date(S.outRun.t).getTime(), nowMs = Date.now();
+      if(isFinite(rs) && rs < de && nowMs > ds && nowMs > rs){
+        out.push({ id:OUT_RUN_ID, rec:S.outRun, ownDate:date, st:Math.max(rs, ds), en:nowMs, open:true });
+      }
+    }
+    return out.sort(function(a, b){ return a.st - b.st; });
+  }
+  function outDurM(o){ return Math.max(0, Math.round((o.en - o.st) / 60000)); }
+  function outTotalMin(date){
+    return outList(date).reduce(function(a, o){ return a + outDurM(o); }, 0);
+  }
+  /* 잠과 잠 사이(깨시)에 겹친 외출이 있는지 */
+  function outInGap(date, st, en){
+    var list = outList(date);
+    for(var i = 0; i < list.length; i++){
+      if(list[i].st < en && list[i].en > st) return list[i];
+    }
+    return null;
+  }
+
+  /* 체온 상태 — 2026-12 기준 사용자가 정한 구간 */
+  function tempStatus(c){
+    var v = Number(c) || 0;
+    if(v >= 38) return { k:'fever', label:'발열', dot:'#DC2626', guide:'38.0℃ 부터 발열이에요 · 해열제와 소아과 상담을 챙겨 보세요' };
+    if(v >= 37.5) return { k:'mild', label:'미열', dot:'#D97706', guide:'37.5~37.9℃ 미열 구간이에요 · 수분을 챙기고 조금 뒤에 한 번 더 재 보세요' };
+    return { k:'normal', label:'정상', dot:'#059669', guide:'37.5℃ 미만 정상 범위예요' };
+  }
+  function tempOf(date){
+    var L = S.logs && S.logs[date || todayISO()];
+    return (L && Array.isArray(L.temp)) ? L.temp : [];
+  }
+  /* 가장 최근 체온 기록 (날짜 상관없이) */
+  function lastTempRec(){
+    var best = null, logs = S.logs || {};
+    Object.keys(logs).forEach(function(d){
+      (logs[d].temp || []).forEach(function(e){
+        if(!best || String(e.t) > String(best.t)) best = e;
+      });
+    });
+    return best;
+  }
+  function tempDayWord(iso){
+    var ago = dayDiff(isoDate(new Date(iso)), todayISO());
+    if(ago === 0) return '오늘';
+    if(ago === 1) return '어제';
+    return String(iso).slice(5, 10).replace('-', '.');
+  }
+
+  /* 하린이 헤더 아래 보조 아이콘 줄 — 외출 · 체온 */
+  function outTempRowHTML(){
+    var run = S.outRun, outs = outList(todayISO());
+    var oTxt = '기록', oCls = '';
+    if(run){
+      oTxt = nowHM(new Date(run.t)) + '~ · 외출 중';
+      oCls = ' running';
+    }else if(outs.length){
+      oTxt = fmtDur(outDurM(outs[outs.length - 1])) + ' · ' + outs.length + '회';
+    }
+    var t = lastTempRec(), tTxt = '기록', tCls = '';
+    if(t){
+      var stt = tempStatus(t.c);
+      var tAgo = dayDiff(isoDate(new Date(t.t)), todayISO());
+      tTxt = (tAgo ? (tAgo === 1 ? '어제 ' : tempDayWord(t.t) + ' ') : '') + Number(t.c).toFixed(1) + '℃' + (tAgo ? '' : ' · ' + stt.label);
+      tCls = ' ' + stt.k;
+    }
+    return '<div class="jkxrow">' +
+      '<button class="jkx out' + oCls + '" data-jk="out"><i class="xe">🚗</i><b>외출</b><span>' + oTxt + '</span></button>' +
+      '<button class="jkx temp" data-jk="temp"><i class="xe">🌡️</i><b>체온</b><span class="tv' + tCls + '">' + tTxt + '</span></button>' +
+      '</div>';
+  }
+
+  /* 외출 중 배너 */
+  function outBar(){
+    if(!S.outRun) return '';
+    var st = new Date(S.outRun.t);
+    return '<div class="outbar"><div class="sbt">🚗 외출 중 · <b id="outClock">' + clockStr(Math.max(0, Date.now() - st.getTime())) + '</b> · ' + dayWord(isoDate(st)) + nowHM(st) + ' 시작</div>' +
+      '<div class="sbb">' +
+        '<button data-jk="out-edit-run">시작 시각 수정</button>' +
+        '<button data-jk="out-finish">외출 종료</button>' +
+      '</div></div>';
+  }
+
   /* ===================== 토스트 / 시트 ===================== */
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
@@ -2413,6 +2594,33 @@
         tel.value = pad(Math.floor(mins / 60) % 24) + ':' + pad(mins % 60);
         tel.dispatchEvent(new Event('input'));
       }
+      return;
+    }
+    /* v33: 체온 빠른 선택 · 0.1℃ 스텝 · 최근 기록에서 고치기 */
+    var tt = t.closest('[data-ttemp]');
+    if(tt){
+      var ti = document.getElementById('tpVal');
+      if(ti){ ti.value = tt.getAttribute('data-ttemp'); ti.dispatchEvent(new Event('input')); }
+      var tset = tt.parentNode ? tt.parentNode.querySelectorAll('[data-ttemp]') : [];
+      Array.prototype.forEach.call(tset, function(b){ b.classList.toggle('on', b === tt); });
+      return;
+    }
+    var ts = t.closest('[data-tstep]');
+    if(ts){
+      var vi = document.getElementById('tpVal');
+      if(vi){
+        var nv = (Number(vi.value) || 36.8) + Number(ts.getAttribute('data-tstep'));
+        nv = Math.min(43, Math.max(33, Math.round(nv * 10) / 10));
+        vi.value = nv.toFixed(1);
+        vi.dispatchEvent(new Event('input'));
+      }
+      return;
+    }
+    var te = t.closest('[data-tedit]');
+    if(te){
+      var tdd = te.getAttribute('data-tedit'), tid = te.getAttribute('data-tid');
+      closeSheet();
+      setTimeout(function(){ openTempSheet(tdd, tid); }, 40);
       return;
     }
     var sst = t.closest('[data-sst]');
@@ -3282,6 +3490,8 @@
     h += '<button class="jkbtn sleep' + (run ? ' sleeping' : '') + '" data-jk="add" data-kind="sleep"><span class="ic">' + (run ? '☀️' : '🌙') + '</span><b>' + (run ? '잠 종료' : '잠') + '</b><span' + (run ? ' id="jkSleepClock"' : '') + '>' + sleepSub + '</span></button>';
     h += '<button class="jkbtn bath" data-jk="add" data-kind="bath"><span class="ic">🛁</span><b>목욕</b><span>' + (tot.bath ? tot.bath + '회' : '기록') + '</span></button>';
     h += '</div>';
+    h += outTempRowHTML();   /* v33: 3대장은 그대로 두고, 그 아래 작은 보조 줄 (외출 · 체온) */
+    h += outBar();
     h += babyLastStrip();   /* v26: 홈과 같은 순서(수유 → 기저귀 → 잠) */
     h += sleepBar();
     h += '<button class="hintlink" data-jk="sleep-manual">잊고 못 눌렀어요 · 수면 직접 입력 (시작~종료)</button>';
@@ -3522,6 +3732,8 @@
     L.feed.forEach(function(e){ items.push({ kind:'feed', t:new Date(e.t), e:e }); });
     L.diaper.forEach(function(e){ items.push({ kind:'diaper', t:new Date(e.t), e:e }); });
     L.bath.forEach(function(e){ items.push({ kind:'bath', t:new Date(e.t), e:e }); });
+    /* v33: 체온 — 분유·기저귀·잠과 같은 타임라인에 나란히 */
+    (L.temp || []).forEach(function(e){ items.push({ kind:'temp', t:new Date(e.t), e:e }); });
     /* v30: 잠은 자정에서 자른 조각으로 — 그 날 시작한 잠의 앞부분 + 전날 밤에서 이어온 뒷부분 */
     sleepSlices(date).forEach(function(s){
       items.push({ kind:'sleep', t:new Date(s.st), s:s, e:s.rec, date:s.ownDate });
@@ -3545,6 +3757,11 @@
     }else if(it.kind === 'bath'){
       dot = '#38BDF8';
       body = '<div class="tt1"><b>목욕</b></div>' + (it.e.note ? '<div class="tt2">' + esc(it.e.note) + '</div>' : '<div class="tt2">원터치 기록</div>');
+    }else if(it.kind === 'temp'){
+      var tst = tempStatus(it.e.c);
+      dot = tst.dot;
+      body = '<div class="tt1"><b>' + Number(it.e.c).toFixed(1) + '℃</b><span class="tstat ' + tst.k + '">' + tst.label + '</span></div>' +
+        '<div class="tt2">체온' + (it.e.note ? ' · ' + esc(it.e.note) : ' · 열 체크') + '</div>';
     }else{
       dot = '#6366F1';
       var s = it.s;
@@ -3670,12 +3887,29 @@
     return h + '</div>';
   }
 
-  /* 🌙 수면 텀 (v30: 자정을 넘긴 잠은 하루씩 잘라 50분 / 4시간처럼 따로 세요) */
+  /* 🌙 수면 텀 (v30: 자정을 넘긴 잠은 하루씩 잘라 50분 / 4시간처럼 따로 세요 · v33: 외출도 시간순으로) */
+  function outLineHTML(date, outs){
+    outs = outs || outList(date);
+    var txt = '이 날 외출 기록 없음';
+    if(outs.length === 1){
+      var o = outs[0];
+      txt = ivHM(o.st) + ' ~ ' + (o.open ? '진행 중' : ivHM(o.en)) + ' · ' + fmtDur(outDurM(o));
+    }else if(outs.length > 1){
+      txt = outs.length + '회 · 총 ' + fmtDur(outTotalMin(date));
+    }
+    return '<div class="ivoutline">' +
+      '<span class="oil">🚗 외출</span>' +
+      '<span class="ois">' + txt + '</span>' +
+      '<button class="oiadd" data-jk="out-manual" data-date="' + esc(date) + '">+ 직접 입력</button>' +
+      '</div>';
+  }
+
   function ivSleepCard(date){
     var list = ivSleepList(date);
+    var outs = outList(date);
     var h = '<div class="ivc sleep">';
     h += '<div class="ivh"><span class="ivic">🌙</span><b>수면 텀</b><em>' + list.length + '번</em></div>';
-    if(!list.length){
+    if(!list.length && !outs.length){
       return h + '<div class="ivempty">이 날은 수면 기록이 없어요.</div></div>';
     }
     var durSum = 0, nap = 0, night = 0;
@@ -3687,7 +3921,7 @@
       if(s.withMom){ momMin += d; momN++; if(s.kind === '밤잠') momNight += d; else momNap += d; }
       if(s.withDad){ dadMin += d; dadN++; }
     });
-    var avgSleep = Math.round(durSum / list.length);
+    var avgSleep = list.length ? Math.round(durSum / list.length) : 0;
     var aw = [], i, g;
     for(i = 1; i < list.length; i++){
       g = ivMin(list[i].st - list[i - 1].en);
@@ -3696,7 +3930,7 @@
     var avgAw = aw.length ? Math.round(ivSum(aw) / aw.length) : null;
 
     h += '<div class="ivduo">' +
-      '<div class="ivsl"><span>평균 수면</span><b>' + fmtDur(avgSleep) + '</b></div>' +
+      '<div class="ivsl"><span>평균 수면</span><b>' + (list.length ? fmtDur(avgSleep) : '—') + '</b></div>' +
       '<div class="ivaw"><span>평균 깨시</span><b>' + (avgAw != null ? fmtDur(avgAw) : '—') + '</b></div>' +
       '</div>';
     h += '<div class="ivmeta"><span>총 수면 ' + fmtDur(durSum) + '</span>' +
@@ -3709,9 +3943,32 @@
       if(dadN) h += '<span class="sws dad">👨 아빠 <b>' + fmtDur(dadMin) + '</b> · ' + dadN + '번</span>';
       h += '</div>';
     }
+    h += outLineHTML(date, outs);
+    /* 잠과 외출을 시간순으로 나란히 — 외출 시간은 수면 합계·깨시 계산에 넣지 않아요 */
+    var rows = [];
+    list.forEach(function(s){ rows.push({ t0:s.st, k:'sleep', s:s }); });
+    outs.forEach(function(o){ rows.push({ t0:o.st, k:'out', o:o }); });
+    rows.sort(function(a, b){ return a.t0 - b.t0; });
+
     h += '<div class="ivrows slrows">';
-    list.forEach(function(s, k){
-      g = (k < list.length - 1) ? ivMin(list[k + 1].st - s.en) : 0;
+    rows.forEach(function(r){
+      if(r.k === 'out'){
+        var o = r.o, od = outDurM(o);
+        h += '<button class="slitem outitem" data-jk="out-edit" data-date="' + esc(o.ownDate) + '" data-id="' + esc(o.id) + '"' +
+          (o.open ? ' data-run="1"' : '') + '>' +
+          '<div class="ivrow slrow">' +
+          '<span class="ivt">' + ivHM(o.st) + '<i>~' + (o.open ? '진행 중' : ivHM(o.en)) + '</i></span>' +
+          '<span class="ivmid"><i class="ivdot out"></i></span>' +
+          '<span class="ivb"><b>🚗 외출</b><s class="ivout">' + fmtDur(od) + '</s></span>' +
+          '</div>' +
+          (o.rec.note ? '<div class="slbadges"><span class="ivoutnote"><em>📝</em>' + esc(o.rec.note) + '</span></div>' : '') +
+          '</button>';
+        return;
+      }
+      var s = r.s, k = list.indexOf(s);
+      var nextS = list[k + 1];
+      g = nextS ? ivMin(nextS.st - s.en) : 0;
+      var ov = (nextS && g > 0) ? outInGap(date, s.en, nextS.st) : null;
       var endTxt = s.endsDay ? '24:00' : (s.open ? '자는 중' : ivHM(s.en));
       h += '<button class="slitem" data-jk="open" data-kind="sleep" data-date="' + esc(s.ownDate) + '" data-id="' + esc(s.id) + '"' +
         (s.id === RUN_ID ? ' data-run="1"' : '') + '>' +
@@ -3724,13 +3981,13 @@
         '<span class="ivk ' + (s.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(s.kind) + '</span>' +
         swChipsHTML(s) +
         sleepSplitChipHTML(s) +
-        ((g > 0) ? '<span class="ivawakebadge">깨시 ' + fmtDur(g) + '</span>' : '') +
+        ((g > 0) ? '<span class="ivawakebadge' + (ov ? ' out' : '') + '">깨시 ' + fmtDur(g) + (ov ? ' · 🚗 외출' : '') + '</span>' : '') +
         (s.note ? '<span class="ivsleepnote"><em>📝</em>' + esc(s.note) + '</span>' : '') +
         '</div>' +
         '</button>';
     });
     h += '</div>';
-    h += '<p class="ivhint">잠과 잠 사이 보라 배지가 깨어 있던 시간(깨시)이에요. 깨시가 짧을수록 잠이 이어진 날이에요. 자정을 넘긴 잠은 하루씩 잘라서 세고, 줄을 누르면 원래 잠 기록을 고칠 수 있어요.</p>';
+    h += '<p class="ivhint">잠과 잠 사이 보라 배지가 깨어 있던 시간(깨시)이에요. 깨시가 짧을수록 잠이 이어진 날이에요. 자정을 넘긴 잠은 하루씩 잘라서 세고, 줄을 누르면 원래 잠 기록을 고칠 수 있어요. <b>외출 시간은 수면 합계·평균 깨시에 넣지 않고, 여기서만 시간순으로 보여 드려요.</b></p>';
     return h + '</div>';
   }
 
@@ -4156,6 +4413,219 @@
     sheetEl.classList.add('open');
   }
 
+  /* ---------- v33: 외출 기록 ---------- */
+  function toggleOut(date){
+    date = date || jkDate || todayISO();
+    if(S.outRun){ finishOut(); return; }
+    if(date !== todayISO()){ openOutManual(date); return; }
+    startOut();
+  }
+  function startOut(iso){
+    var d = iso ? new Date(iso) : new Date();
+    S.outRun = { t: localISO(d) };
+    save(); renderCurrent(); updateHeader();
+    toast('🚗 ' + nowHM(d) + ' 외출 시작 · 다녀와서 외출 버튼을 다시 누르면 기록돼요', 'good');
+  }
+  function finishOut(endISO){
+    if(!S.outRun) return false;
+    var st = new Date(S.outRun.t);
+    var en = endISO ? new Date(endISO) : new Date();
+    if(en.getTime() <= st.getTime()){ toast('종료가 시작보다 빨라요.', 'warn'); return false; }
+    var rec = { id:uid('o'), t:localISO(st), e:localISO(en), note:(S.outRun.note || '') };
+    logsOf(isoDate(st)).out.push(rec);
+    S.outRun = null;
+    save(); renderCurrent(); updateHeader();
+    toast('🚗 외출 ' + nowHM(st) + ' ~ ' + nowHM(en) + ' · ' + fmtDur(Math.round((en - st) / 60000)) + ' 저장했어요', 'good');
+    return rec;
+  }
+  /* 외출 중일 때 시작 시각 수정 */
+  function openOutRunSheet(){
+    if(!S.outRun) return;
+    var cur = new Date(S.outRun.t);
+    shTitle.textContent = '🚗 외출 중 · 시작 시각';
+    shSub.textContent = '지금 ' + clockStr(Math.max(0, Date.now() - cur.getTime())) + ' 지났어요 · 시작을 조금 더 당길 수 있어요';
+    shBody.innerHTML =
+      '<label class="fl" for="outStartRun">시작 시각<input id="outStartRun" type="time" value="' + nowHM(cur) + '"></label>' +
+      timeChipsHTML('outStartRun') +
+      '<div class="fprev" id="outRunPrev"></div>';
+    shSave.textContent = '시작 시각 저장';
+    shDanger.style.display = 'none';
+    shDanger.onclick = null;
+    var el = document.getElementById('outStartRun');
+    function upd(){
+      var a = recentPastTime(el.value);
+      var box = document.getElementById('outRunPrev');
+      if(box && a) box.innerHTML = '<b>' + fmtDur(Math.max(0, Math.round((Date.now() - a.getTime()) / 60000))) + ' 지났어요</b><span>' + dayWord(isoDate(a)) + nowHM(a) + ' 출발</span>';
+    }
+    el.addEventListener('input', upd);
+    upd();
+    sheetSaveFn = function(){
+      var a = recentPastTime(el.value);
+      if(!a || isNaN(a.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
+      S.outRun.t = localISO(a);
+      save(); renderCurrent(); updateHeader();
+      toast('🚗 외출 시작을 ' + nowHM(a) + '으로 바꿨어요', 'good');
+      closeSheet();
+    };
+    sheetEl.classList.add('open');
+  }
+  /* 다녀온 외출 직접 입력 · 기존 외출 수정 */
+  function openOutManual(date, id){
+    date = date || jkDate || todayISO();
+    var rec = id ? (outOf(date).filter(function(o){ return o.id === id; })[0] || null) : null;
+    var dObj = parseDate(date), now = new Date();
+    var startHM = rec ? nowHM(new Date(rec.t)) : nowHM(new Date(now.getTime() - 60 * 60000));
+    var endHM = rec ? nowHM(new Date(rec.e)) : nowHM(now);
+    shTitle.textContent = rec ? '🚗 외출 수정' : '🚗 외출 직접 입력';
+    shSub.textContent = (dObj.getMonth()+1) + '월 ' + dObj.getDate() + '일(' + W[dObj.getDay()] + ') · 다녀온 외출을 시작~종료로 남겨요';
+    shBody.innerHTML =
+      '<label class="fl" for="outStart">시작 시각<input id="outStart" type="time" value="' + startHM + '"></label>' +
+      '<label class="fl" for="outEnd">종료 시각<input id="outEnd" type="time" value="' + endHM + '"></label>' +
+      '<div class="fprev" id="outPrev"></div>' +
+      '<label class="fl" for="outNote">메모 (선택)<input id="outNote" type="text" value="' + esc(rec && rec.note ? rec.note : '') + '" placeholder="예: 예방접종 · 소아과 대기"></label>' +
+      '<p class="fhint">외출 시간은 수면 탭에만 보이고, 수면 총합·평균 깨시 계산에는 넣지 않아요.</p>';
+    shSave.textContent = rec ? '수정 저장' : '외출 저장';
+    if(rec){
+      shDanger.style.display = 'block';
+      shDanger.textContent = '이 외출 삭제';
+      shDanger.onclick = function(){ closeSheet(); setTimeout(function(){ deleteOut(date, rec.id); }, 40); };
+    }else{
+      shDanger.style.display = 'none';
+      shDanger.onclick = null;
+    }
+    var sEl = document.getElementById('outStart'), eEl = document.getElementById('outEnd');
+    function upd(){
+      var a = hmParts(sEl.value), b = hmParts(eEl.value);
+      var diff = (b.h * 60 + b.m) - (a.h * 60 + a.m);
+      var box = document.getElementById('outPrev');
+      if(box) box.innerHTML = '<b>' + (diff > 0 ? fmtDur(diff) : fmtDur(diff + 1440)) + '</b><span>' + (diff <= 0 ? '자정을 넘긴 외출로 저장돼요' : '이 시간으로 저장돼요') + '</span>';
+    }
+    sEl.addEventListener('input', upd);
+    eEl.addEventListener('input', upd);
+    upd();
+    sheetSaveFn = function(){
+      var a = hmToDate(date, sEl.value);
+      var b = endAfterStart(a, hmToDate(date, eEl.value));
+      if(isNaN(a.getTime()) || isNaN(b.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
+      if(b.getTime() <= a.getTime()){ toast('종료가 시작보다 빨라요.', 'warn'); return false; }
+      if(b.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
+      var noteEl = document.getElementById('outNote');
+      var note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
+      var newDate = isoDate(a);
+      if(rec){
+        if(newDate !== date){
+          logsOf(date).out = outOf(date).filter(function(o){ return o.id !== rec.id; });
+          logsOf(newDate).out.push(rec);
+        }
+        rec.t = localISO(a); rec.e = localISO(b); rec.note = note;
+      }else{
+        logsOf(newDate).out.push({ id:uid('o'), t:localISO(a), e:localISO(b), note:note });
+      }
+      save(); renderCurrent(); updateHeader();
+      toast('🚗 외출 ' + nowHM(a) + ' ~ ' + nowHM(b) + ' · ' + fmtDur(Math.round((b - a) / 60000)) + ' 저장했어요', 'good');
+      closeSheet();
+    };
+    sheetEl.classList.add('open');
+  }
+  function deleteOut(date, id){
+    var rec = outOf(date).filter(function(o){ return o.id === id; })[0];
+    if(!rec) return;
+    if(!confirm('이 외출 기록을 지울까요? (' + nowHM(new Date(rec.t)) + ' ~ ' + nowHM(new Date(rec.e)) + ')')) return;
+    logsOf(date).out = outOf(date).filter(function(o){ return o.id !== id; });
+    save(); renderCurrent(); updateHeader();
+    toast('외출 기록을 지웠어요');
+  }
+
+  /* ---------- v33: 체온(열 체크) ---------- */
+  function openTempSheet(date, id){
+    date = date || jkDate || todayISO();
+    var rec = id ? (tempOf(date).filter(function(e){ return e.id === id; })[0] || null) : null;
+    var dObj = parseDate(date);
+    var last = lastTempRec();
+    var val = rec ? rec.c : (last ? last.c : 36.8);
+    shTitle.textContent = rec ? '🌡️ 체온 수정' : '🌡️ 체온 · 열 체크';
+    shSub.textContent = (dObj.getMonth()+1) + '월 ' + dObj.getDate() + '일(' + W[dObj.getDay()] + ') · 체온을 남기면 정상/미열/발열을 바로 알려드려요';
+    var h = '<label class="fl" for="tpVal">체온 (℃)<input id="tpVal" type="number" inputmode="decimal" step="0.1" min="33" max="43" value="' + Number(val).toFixed(1) + '"></label>' +
+      '<div class="tstep">' +
+        '<button type="button" data-tstep="-0.1">− 0.1℃</button>' +
+        '<button type="button" data-tstep="0.1">+ 0.1℃</button>' +
+      '</div>' +
+      '<div class="fchips" style="grid-template-columns:repeat(4,1fr)">' +
+        TEMP_PRESETS.map(function(v){ return '<button type="button" class="fchip2' + (Number(val) === v ? ' on' : '') + '" data-ttemp="' + v.toFixed(1) + '">' + v.toFixed(1) + '</button>'; }).join('') +
+      '</div>' +
+      '<div class="tstatbig" id="tpStat"></div>' +
+      '<label class="fl" for="tpTime">잰 시각<input id="tpTime" type="time" value="' + (rec ? nowHM(new Date(rec.t)) : jkSheetTime(date)) + '"></label>' +
+      timeChipsHTML('tpTime') +
+      '<label class="fl" for="tpNote">메모 (선택)<input id="tpNote" type="text" value="' + esc(rec && rec.note ? rec.note : '') + '" placeholder="예: 예방접종 후 · 이마체온"></label>';
+
+    /* 하린이 탭에서 체온 기록을 한 번에 모아 보기 */
+    var recent = [];
+    Object.keys(S.logs || {}).forEach(function(d){
+      (S.logs[d].temp || []).forEach(function(e){ recent.push({ d:d, e:e }); });
+    });
+    recent.sort(function(a, b){ return String(b.e.t).localeCompare(String(a.e.t)); });
+    if(recent.length){
+      h += '<div class="tlist"><div class="tlh">최근 체온 기록 · 누르면 고칠 수 있어요</div>';
+      recent.slice(0, 10).forEach(function(x){
+        var stt = tempStatus(x.e.c);
+        h += '<button class="trow" data-tedit="' + esc(x.d) + '" data-tid="' + esc(x.e.id) + '">' +
+          '<span class="td">' + tempDayWord(x.e.t) + ' ' + nowHM(new Date(x.e.t)) + '</span>' +
+          '<span class="tvv">' + Number(x.e.c).toFixed(1) + '℃</span>' +
+          '<span class="tstat ' + stt.k + '">' + stt.label + '</span>' +
+          (x.e.note ? '<span class="tnote">' + esc(x.e.note) + '</span>' : '') +
+          '</button>';
+      });
+      h += '</div>';
+    }
+    shBody.innerHTML = h;
+    shSave.textContent = rec ? '수정 저장' : '체온 저장';
+    if(rec){
+      shDanger.style.display = 'block';
+      shDanger.textContent = '이 체온 기록 삭제';
+      shDanger.onclick = function(){ closeSheet(); setTimeout(function(){ deleteTemp(date, rec.id); }, 40); };
+    }else{
+      shDanger.style.display = 'none';
+      shDanger.onclick = null;
+    }
+    var valEl = document.getElementById('tpVal');
+    function updStat(){
+      var box = document.getElementById('tpStat');
+      if(!box) return;
+      var c = Number(valEl.value);
+      if(!isFinite(c) || c <= 0){ box.className = 'tstatbig'; box.innerHTML = '<b>—</b><span>체온을 넣어 주세요</span>'; return; }
+      var stt = tempStatus(c);
+      box.className = 'tstatbig ' + stt.k;
+      box.innerHTML = '<b>' + Number(c).toFixed(1) + '℃</b><em class="tstat ' + stt.k + '">' + stt.label + '</em><span>' + stt.guide + '</span>';
+    }
+    valEl.addEventListener('input', updStat);
+    updStat();
+    sheetSaveFn = function(){
+      var c = Math.round(Number(valEl.value) * 10) / 10;
+      if(!isFinite(c) || c < 33 || c > 43){ toast('체온을 확인해 주세요. (33~43℃)', 'warn'); return false; }
+      var tEl = document.getElementById('tpTime');
+      var when = hmToDate(date, tEl.value);
+      if(isNaN(when.getTime())){ toast('시각을 골라 주세요.', 'warn'); return false; }
+      if(when.getTime() > Date.now() + 60000){ toast('지금보다 이른 시각을 골라 주세요.', 'warn'); return false; }
+      var noteEl = document.getElementById('tpNote');
+      var note = noteEl ? String(noteEl.value || '').trim().slice(0, 60) : '';
+      var stt = tempStatus(c);
+      if(rec){ rec.c = c; rec.t = localISO(when); rec.note = note; }
+      else{ logsOf(isoDate(when)).temp.push({ id:uid('tm'), t:localISO(when), c:c, note:note }); }
+      save(); renderCurrent(); updateHeader();
+      toast('🌡️ ' + c.toFixed(1) + '℃ · ' + stt.label + (note ? ' · ' + note : ''), 'good');
+      closeSheet();
+    };
+    sheetEl.classList.add('open');
+  }
+  function deleteTemp(date, id){
+    var rec = tempOf(date).filter(function(e){ return e.id === id; })[0];
+    if(!rec) return;
+    if(!confirm('체온 ' + Number(rec.c).toFixed(1) + '℃ 기록을 지울까요?')) return;
+    logsOf(date).temp = tempOf(date).filter(function(e){ return e.id !== id; });
+    save(); renderCurrent(); updateHeader();
+    toast('체온 기록을 지웠어요');
+  }
+
   function openJKEntry(kind, date, id){
     var L = logsOf(date);
     var arr = L[kind] || [];
@@ -4309,8 +4779,20 @@
     if(act === 'today'){ jkDate = todayISO(); renderJobok(); return; }
     if(act === 'open'){
       if(ds.run){ openSleepStartSheet(); return; }
+      if(ds.kind === 'temp'){ openTempSheet(ds.date, ds.id); return; }
       openJKEntry(ds.kind, ds.date, ds.id); return;
     }
+    /* v33: 외출 · 체온 */
+    if(act === 'out'){ toggleOut(jkDate); return; }
+    if(act === 'out-finish'){ finishOut(); return; }
+    if(act === 'out-manual'){ openOutManual(ds.date || jkDate); return; }
+    if(act === 'out-edit'){
+      if(ds.run){ openOutRunSheet(); return; }
+      openOutManual(ds.date, ds.id); return;
+    }
+    if(act === 'out-edit-run'){ openOutRunSheet(); return; }
+    if(act === 'temp'){ openTempSheet(jkDate); return; }
+    if(act === 'temp-edit'){ openTempSheet(ds.date, ds.id); return; }
     if(act === 'iv'){ jkIv = ds.v; renderJobok(); return; }
     if(act === 'period'){ jkPeriod = ds.p; renderJobok(); return; }
     if(act === 'week'){ jkWeek = Number(ds.n); renderJobok(); return; }
@@ -4753,7 +5235,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v32</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v33</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -4804,7 +5286,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v32 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v33 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -5996,6 +6478,10 @@
   bootSync();
 
   setInterval(function(){
+    if(S.outRun){
+      var oc = document.getElementById('outClock');
+      if(oc) oc.textContent = clockStr(Math.max(0, Date.now() - new Date(S.outRun.t).getTime()));
+    }
     if(!S.sleepRun) return;
     var s = clockStr(sleepElapsedMs());
     var c1 = document.getElementById('sleepClock');
