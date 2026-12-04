@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=35">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=35">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=36">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=36">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -2367,15 +2367,17 @@
     var L = S.logs && S.logs[date || todayISO()];
     return (L && Array.isArray(L.out)) ? L.out : [];
   }
-  /* 화면에 보여 줄 외출 목록 — 자정을 넘긴 외출은 수면처럼 날마다 잘라요 */
+  /* 화면에 보여 줄 외출 목록 — 자정을 넘긴 외출은 수면처럼 날마다 잘라요 (v36: 앞날 꼬리도 이어서) */
   function outList(date){
     date = date || todayISO();
-    var ds = dayStartMs(date), de = dayEndMs(date), out = [];
-    outOf(date).forEach(function(o){
-      var st = new Date(o.t).getTime(), en = new Date(o.e).getTime();
-      if(!isFinite(st) || !isFinite(en) || en <= st) return;
-      if(st >= de || en <= ds) return;
-      out.push({ id:o.id, rec:o, ownDate:date, st:Math.max(st, ds), en:Math.min(en, de), open:false });
+    var ds = dayStartMs(date), de = dayEndMs(date), out = [], prev = ivPrevISO(date);
+    [prev, date].forEach(function(src){
+      outOf(src).forEach(function(o){
+        var st = new Date(o.t).getTime(), en = new Date(o.e).getTime();
+        if(!isFinite(st) || !isFinite(en) || en <= st) return;
+        if(st >= de || en <= ds) return;
+        out.push({ id:o.id, rec:o, ownDate:src, st:Math.max(st, ds), en:Math.min(en, de), open:false });
+      });
     });
     if(S.outRun && S.outRun.t){
       var rs = new Date(S.outRun.t).getTime(), nowMs = Date.now();
@@ -2428,7 +2430,7 @@
 
   /* 하린이 헤더 아래 보조 아이콘 줄 — 외출 · 체온 */
   function outTempRowHTML(){
-    var run = S.outRun, outs = outList(todayISO());
+    var run = S.outRun, outs = outList(todayISO()).filter(function(o){ return o.ownDate === todayISO(); });
     var oTxt = '기록', oCls = '';
     if(run){
       oTxt = nowHM(new Date(run.t)) + '~ · 외출 중';
@@ -3724,6 +3726,7 @@
 
   function endOfItem(it){
     if(it.kind === 'sleep') return it.s ? it.s.en : new Date(it.e.e || it.e.t).getTime();
+    if(it.kind === 'out') return it.o ? it.o.en : it.t.getTime();
     return it.t.getTime();
   }
 
@@ -3738,15 +3741,22 @@
     sleepSlices(date).forEach(function(s){
       items.push({ kind:'sleep', t:new Date(s.st), s:s, e:s.rec, date:s.ownDate });
     });
+    /* v36: 외출 — 수면 텀에만 있던 외출을 기록 타임라인에도 시간순으로 (분유·기저귀 텀에는 넣지 않아요) */
+    outList(date).forEach(function(o){
+      items.push({ kind:'out', t:new Date(o.st), o:o, date:o.ownDate });
+    });
     items.sort(function(a,b){ return b.t - a.t; });
     return items;
   }
 
   function jkRow(it){
-    var recId = it.s ? it.s.id : it.e.id;
-    var ownDate = it.s ? it.s.ownDate : jkDate;
-    var ds = 'data-jk="open" data-kind="' + it.kind + '" data-id="' + esc(recId) + '" data-date="' + esc(ownDate) + '"' +
-      (recId === RUN_ID ? ' data-run="1"' : '');
+    var recId = it.kind === 'out' ? it.o.id : (it.s ? it.s.id : it.e.id);
+    var ownDate = it.kind === 'out' ? it.o.ownDate : (it.s ? it.s.ownDate : jkDate);
+    var ds = (it.kind === 'out')
+      ? 'data-jk="out-edit" data-date="' + esc(it.o.ownDate) + '" data-id="' + esc(it.o.id) + '"' +
+        (it.o.open ? ' data-run="1"' : '')
+      : 'data-jk="open" data-kind="' + it.kind + '" data-id="' + esc(recId) + '" data-date="' + esc(ownDate) + '"' +
+        (recId === RUN_ID ? ' data-run="1"' : '');
     var time = nowHM(it.t), dot, body;
     if(it.kind === 'feed'){
       dot = '#F59E0B';
@@ -3762,11 +3772,18 @@
       dot = tst.dot;
       body = '<div class="tt1"><b>' + Number(it.e.c).toFixed(1) + '℃</b><span class="tstat ' + tst.k + '">' + tst.label + '</span></div>' +
         '<div class="tt2">체온' + (it.e.note ? ' · ' + esc(it.e.note) : ' · 열 체크') + '</div>';
+    }else if(it.kind === 'out'){
+      var o = it.o;
+      dot = '#5C89AB';
+      body = '<div class="tt1"><b>외출</b></div>' +
+        '<div class="tt2"><b>' + nowHM(new Date(o.st)) + ' ~ ' + (o.open ? '진행 중' : nowHM(new Date(o.en))) + '</b> · ' + fmtDur(outDurM(o)) + '</div>' +
+        (o.rec && o.rec.note ? '<div class="tt3"><span class="ivoutnote"><em>📝</em>' + esc(o.rec.note) + '</span></div>' : '');
     }else{
       dot = '#6366F1';
       var s = it.s;
       var e2 = s.endsDay ? '24:00' : (s.open ? '자는 중' : nowHM(new Date(s.en)));
-      body = '<div class="tt1"><span class="slk ' + (s.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(s.kind) + '</span><em>~' + e2 + '</em></div>' +
+      /* v36: 제목은 분유·소변·체온처럼 `수면`, 낮잠/밤잠은 그 옆 배지로 */
+      body = '<div class="tt1"><b>수면</b><span class="slk ' + (s.kind === '밤잠' ? 'night' : 'nap') + '">' + esc(s.kind) + '</span><em>~' + e2 + '</em></div>' +
         '<div class="tt2"><b>' + fmtDur(sliceMin(s)) + '</b></div>' +
         ((swAny(s) || s.note || s.fromPrev || s.toNext) ? '<div class="tt3">' + swChipsHTML(s) + sleepSplitChipHTML(s) + (s.note ? '<span class="slnote"><em>📝</em>' + esc(s.note) + '</span>' : '') + '</div>' : '');
     }
@@ -3987,7 +4004,7 @@
         '</button>';
     });
     h += '</div>';
-    h += '<p class="ivhint">잠과 잠 사이 보라 배지가 깨어 있던 시간(깨시)이에요. 깨시가 짧을수록 잠이 이어진 날이에요. 자정을 넘긴 잠은 하루씩 잘라서 세고, 줄을 누르면 원래 잠 기록을 고칠 수 있어요. <b>외출 시간은 수면 합계·평균 깨시에 넣지 않고, 여기서만 시간순으로 보여 드려요.</b></p>';
+    h += '<p class="ivhint">잠과 잠 사이 보라 배지가 깨어 있던 시간(깨시)이에요. 깨시가 짧을수록 잠이 이어진 날이에요. 자정을 넘긴 잠은 하루씩 잘라서 세고, 줄을 누르면 원래 잠 기록을 고칠 수 있어요. <b>외출 시간은 수면 합계·평균 깨시에 넣지 않고, 기록 타임라인과 여기서 시간순으로 보여 드려요.</b></p>';
     return h + '</div>';
   }
 
@@ -4483,7 +4500,7 @@
       '<label class="fl" for="outEnd">종료 시각<input id="outEnd" type="time" value="' + endHM + '"></label>' +
       '<div class="fprev" id="outPrev"></div>' +
       '<label class="fl" for="outNote">메모 (선택)<input id="outNote" type="text" value="' + esc(rec && rec.note ? rec.note : '') + '" placeholder="예: 예방접종 · 소아과 대기"></label>' +
-      '<p class="fhint">외출 시간은 수면 탭에만 보이고, 수면 총합·평균 깨시 계산에는 넣지 않아요.</p>';
+      '<p class="fhint">외출 시간은 기록 타임라인·수면 텀에 보이고, 수면 총합·평균 깨시 계산에는 넣지 않아요.</p>';
     shSave.textContent = rec ? '수정 저장' : '외출 저장';
     if(rec){
       shDanger.style.display = 'block';
@@ -5235,7 +5252,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v35</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v36</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5286,7 +5303,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v35 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v36 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
