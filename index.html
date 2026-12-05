@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=38">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=38">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=39">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=39">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -1550,36 +1550,39 @@
     if(!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
     return u;
   }
+  /* v39: 공유 문구는 품목 이름과 구매 링크만 가져오고, 나머지 문구·이모지·주소는 고정값 */
+  var SHARE_ADDR = '🏠하린이네 : 효서로150, 3동 314호';
   function shareMsg(it){
     var k = invKind(it);
-    var p = pct(it), q = invQtyText(it);
     var msg;
     if(k === 'formula'){
-      msg = '🍼 ' + BABY_NAME + ' 분유가 다 떨어져가고 있어요!\n' +
-        '지금 ' + it.name + '가 ' + p + '% (' + q + ') 남았어요.\n' +
-        BABY_NAME + ' 분유는 ' + shareShortName(it) + '에요\n' +
-        '분유 사주세요 🥺🙏';
+      msg = '🚨긴급 🚨\n' +
+        BABY_NAME + ' 분유가 다 떨어져 가고 있어요!\n\n' +
+        BABY_NAME + ' 분유는 ' + it.name + '에요\n' +
+        '분유 사주세요🫶🏻👶🏻🫶🏻\n\n' + SHARE_ADDR;
     }else if(k === 'diaper'){
-      msg = BABY_NAME + ' 기저귀가 다 떨어져가고 있어요!\n' +
-        '지금 ' + it.name + '이(가) ' + p + '% (' + q + ') 남았어요.\n' +
+      msg = '🚨긴급 🚨\n' +
+        BABY_NAME + ' 기저귀가 다 떨어져 가고 있어요!\n\n' +
         BABY_NAME + ' 기저귀는 ' + it.name + '이에요\n' +
-        '기저귀 사주세요 🥺🙏';
+        '기저귀 사주세요🫶🏻👶🏻🫶🏻\n\n' + SHARE_ADDR;
     }else{
-      msg = '📦 ' + BABY_NAME + ' ' + it.name + '이(가) 다 떨어져가고 있어요!\n' +
-        '지금 ' + p + '% (' + q + ') 남았어요.\n' +
-        '사주세요 🥺🙏';
+      msg = '🚨긴급 🚨\n' +
+        BABY_NAME + ' ' + it.name + '이(가) 다 떨어져 가고 있어요!\n\n' +
+        '사주세요🫶🏻👶🏻🫶🏻\n\n' + SHARE_ADDR;
     }
     var u = itemLink(it);
-    if(u) msg += '\n👉 구매 링크: ' + u;
+    if(u) msg += '\n\n👉 구매 링크: ' + u;
     return msg;
   }
   function shareMsgAll(list){
     var lines = list.map(function(x){
-      var line = '• ' + x.name + ' (' + pct(x) + '%, ' + invQtyText(x) + ')';
       var u = itemLink(x);
-      return u ? line + '\n  ' + u : line;
+      return u ? '• ' + x.name + '\n  👉 구매 링크: ' + u : '• ' + x.name;
     });
-    return '🛒 ' + BABY_NAME + ' 용품이 다 떨어져가고 있어요!\n' + lines.join('\n') + '\n사주세요 🥺🙏';
+    return '🚨긴급 🚨\n' +
+      BABY_NAME + ' 용품이 다 떨어져 가고 있어요!\n\n' +
+      lines.join('\n') + '\n\n' +
+      '사주세요🫶🏻👶🏻🫶🏻\n\n' + SHARE_ADDR;
   }
   function legacyCopy(text){
     try{
@@ -5310,7 +5313,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v38</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v39</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5361,7 +5364,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v38 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v39 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
