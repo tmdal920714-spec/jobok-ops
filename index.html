@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=37">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=37">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=38">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=38">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -1543,28 +1543,41 @@
     if(invKind(it) === 'formula') return round2(it.stock) + it.unit + ' · 약 ' + fmtN(mlLeftOf(it)) + 'ml';
     return fmtQty(it);
   }
+  /* v38: 품목에 넣어 둔 구매 링크 — 비어 있으면 그대로, 있으면 주소만 http(s):// 붙여 정리해요 */
+  function itemLink(it){
+    var u = String((it && it.link) || '').trim();
+    if(!u) return '';
+    if(!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+    return u;
+  }
   function shareMsg(it){
     var k = invKind(it);
     var p = pct(it), q = invQtyText(it);
+    var msg;
     if(k === 'formula'){
-      return '🍼 ' + BABY_NAME + ' 분유가 다 떨어져가고 있어요!\n' +
+      msg = '🍼 ' + BABY_NAME + ' 분유가 다 떨어져가고 있어요!\n' +
         '지금 ' + it.name + '가 ' + p + '% (' + q + ') 남았어요.\n' +
         BABY_NAME + ' 분유는 ' + shareShortName(it) + '에요\n' +
         '분유 사주세요 🥺🙏';
-    }
-    if(k === 'diaper'){
-      return BABY_NAME + ' 기저귀가 다 떨어져가고 있어요!\n' +
+    }else if(k === 'diaper'){
+      msg = BABY_NAME + ' 기저귀가 다 떨어져가고 있어요!\n' +
         '지금 ' + it.name + '이(가) ' + p + '% (' + q + ') 남았어요.\n' +
         BABY_NAME + ' 기저귀는 ' + it.name + '이에요\n' +
         '기저귀 사주세요 🥺🙏';
+    }else{
+      msg = '📦 ' + BABY_NAME + ' ' + it.name + '이(가) 다 떨어져가고 있어요!\n' +
+        '지금 ' + p + '% (' + q + ') 남았어요.\n' +
+        '사주세요 🥺🙏';
     }
-    return '📦 ' + BABY_NAME + ' ' + it.name + '이(가) 다 떨어져가고 있어요!\n' +
-      '지금 ' + p + '% (' + q + ') 남았어요.\n' +
-      '사주세요 🥺🙏';
+    var u = itemLink(it);
+    if(u) msg += '\n👉 구매 링크: ' + u;
+    return msg;
   }
   function shareMsgAll(list){
     var lines = list.map(function(x){
-      return '• ' + x.name + ' (' + pct(x) + '%, ' + invQtyText(x) + ')';
+      var line = '• ' + x.name + ' (' + pct(x) + '%, ' + invQtyText(x) + ')';
+      var u = itemLink(x);
+      return u ? line + '\n  ' + u : line;
     });
     return '🛒 ' + BABY_NAME + ' 용품이 다 떨어져가고 있어요!\n' + lines.join('\n') + '\n사주세요 🥺🙏';
   }
@@ -2512,8 +2525,8 @@
     if(f.type === 'textarea'){
       return '<label class="fl" for="' + id + '">' + esc(f.label) + '<textarea id="' + id + '" placeholder="' + esc(f.placeholder||'') + '">' + esc(val) + '</textarea></label>';
     }
-    var t = (f.type === 'number') ? 'number' : (f.type === 'date' ? 'date' : (f.type === 'time' ? 'time' : 'text'));
-    var extra = (f.type === 'number') ? ' inputmode="decimal" step="any"' : '';
+    var t = (f.type === 'number') ? 'number' : (f.type === 'date' ? 'date' : (f.type === 'time' ? 'time' : (f.type === 'url' ? 'url' : 'text')));
+    var extra = (f.type === 'number') ? ' inputmode="decimal" step="any"' : (f.type === 'url' ? ' inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"' : '');
     return '<label class="fl" for="' + id + '">' + esc(f.label) + '<input id="' + id + '" type="' + t + '"' + extra + ' value="' + esc(val) + '" placeholder="' + esc(f.placeholder||'') + '"></label>';
   }
 
@@ -5297,7 +5310,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v37</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v38</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5348,7 +5361,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v37 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v38 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -5644,6 +5657,7 @@
           { key:'emoji', label:'아이콘', type:'text', value:'📦' },
           { key:'name', label:'품목 이름', type:'text', value:'', placeholder:'예: 물티슈' },
           { key:'spec', label:'규격 · 메모', type:'text', value:'', placeholder:'예: 100매 · 3팩' },
+          { key:'link', label:'구매 링크 (선택)', type:'url', value:'', placeholder:'https://www.coupang.com/...' },
           { key:'unit', label:'단위', type:'text', value:'개', placeholder:'통 / 장 / 개' },
           { key:'stock', label:'현재 수량', type:'number', value:'', placeholder:'예: 3' },
           { key:'cap', label:'기준 수량 (100%)', type:'number', value:'', placeholder:'예: 10' },
@@ -5656,6 +5670,7 @@
           if(cap <= 0){ toast('기준 수량을 1 이상으로 입력해 주세요.', 'warn'); return false; }
           S.inv.push({
             id: uid('it'), emoji: v.emoji || '📦', name: v.name.trim(), spec: v.spec.trim(),
+            link: itemLink(v),
             unit: v.unit.trim() || '개', stock: st, cap: cap,
             perUse: parseNum(v.perUse) || 1, daily: parseNum(v.daily) || 1, order:false
           });
@@ -5675,6 +5690,7 @@
         fields: [
           { key:'name', label:'품목 이름', type:'text', value:it.name },
           { key:'spec', label:'규격 · 메모', type:'text', value:it.spec },
+          { key:'link', label:'구매 링크 (선택)', type:'url', value:it.link || '', placeholder:'https://www.coupang.com/...' },
           { key:'unit', label:'단위', type:'text', value:it.unit },
           { key:'stock', label: it.id === 'formula' ? '현재 수량 (통)' : '현재 수량', type:'number', value:it.stock },
           { key:'cap', label: it.id === 'formula' ? '기준 수량 (통)' : '기준 수량 (100%)', type:'number', value:it.cap },
@@ -5693,6 +5709,7 @@
         onSave: function(v){
           if(!v.name.trim()){ toast('이름을 입력해 주세요.', 'warn'); return false; }
           it.name = v.name.trim(); it.spec = v.spec.trim(); it.unit = v.unit.trim() || '개';
+          it.link = itemLink(v);
           it.stock = parseNum(v.stock); it.cap = Math.max(1, parseNum(v.cap));
           it.perUse = parseNum(v.perUse); it.daily = parseNum(v.daily) || 0;
           save(); renderCurrent(); toast('수정했어요');
