@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=39">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=39">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=40">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=40">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -1119,7 +1119,7 @@
   var KEY = 'homeops.v3';
   var POWDER = 0.138;              /* 압타밀 1단계: 100ml = 3스푼 = 13.8g → 1ml당 0.138g */
   var GRAM_CAN = 800;              /* 1통 800g */
-  var FEED_PRESETS = [100, 130, 160, 170];
+  var FEED_PRESETS = [100, 120, 140, 160, 180, 200];   /* v40: 분유 빠른 선택에 200ml 추가 */
   var TEMP_PRESETS = [36.5, 37.0, 37.5, 38.0];   /* v33 체온 빠른 선택 */
   var FEED_GOAL = 780;             /* 2개월 표 기준 6회 × 130ml */
   var LABELS = { '아기':'#D9822B', '나':'#BE185D', '신랑':'#0F766E', '가족':'#6D28D9', '체험단·블로그':'#2563EB' };
@@ -3327,7 +3327,7 @@
     shTitle.textContent = '🍼 분유 기록';
     shSub.textContent = dateTxt + ' · ' + tot.feed + '회 · ' + fmtN(tot.ml) + 'ml' + (isToday && last ? ' · 마지막 ' + last + 'ml ' + lastFeedTime() : '');
     shBody.innerHTML =
-      '<div class="fchips" style="grid-template-columns:repeat(4,1fr)">' + [100,120,140,160,180].map(function(v){
+      '<div class="fchips" style="grid-template-columns:repeat(3,1fr)">' + [100,120,140,160,180,200].map(function(v){
         return '<button type="button" class="fchip2" data-mlv="' + v + '">' + v + '</button>';
       }).join('') + '</div>' +
       '<label class="fl" for="feedMl">직접 입력 (ml)<input id="feedMl" type="number" inputmode="numeric" step="10" value="' + init + '"></label>' +
@@ -5313,7 +5313,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v39</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v40</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5364,7 +5364,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v39 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v40 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
