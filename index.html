@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=41">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=41">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=42">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=42">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -2293,14 +2293,13 @@
     return debtPayRecorded(d, key) > 0 ? '이번 달 반영' : '';
   }
   function assetCalc(){
-    var acc = S.ledger.accounts || { husband:0, me:0, debt:0 };
+    /* v42: 통장 칸을 없애서 총자산·순자산은 적금 + 주식 + 연금 − 빚으로만 계산해요 */
     var A = S.ledger.assets || { stock:0, pension:0 };
     var saving = savingTotal();
-    var cash = (acc.husband || 0) + (acc.me || 0);
     var debt = debtRemaining();
-    var total = cash + saving + (Number(A.stock) || 0) + (Number(A.pension) || 0);
+    var total = saving + (Number(A.stock) || 0) + (Number(A.pension) || 0);
     return {
-      cash: cash, saving: saving,
+      saving: saving,
       stock: Number(A.stock) || 0, pension: Number(A.pension) || 0,
       debt: debt, total: total, net: total - debt
     };
@@ -5083,7 +5082,7 @@
   function renderLedger(){
     var key = S.ledger.month || monthKeyOf();
     var M = monthData(key, true);
-    var h = M.husband, m = M.me, a = S.ledger.accounts;
+    var h = M.husband, m = M.me;
     var c = monthTotals(key);
     var A = assetCalc();
     var savM = c.save, savAll = A.saving;
@@ -5128,12 +5127,10 @@
     html += '</div>';
     html += '<p class="hint">적금은 <b>신랑 계산 · 나 계산</b> 카드에 넣은 이번 달 납입액이 자동으로 합산돼요. 주식·연금은 줄을 눌러 지금 금액을 넣으면 총자산·순자산에 함께 잡혀요.</p>';
 
-    html += '<div class="sec"><h3>🏦 우리집 통장 · 📉 빚</h3><span class="sm">금액을 눌러 수정</span></div>';
+    html += '<div class="sec"><h3>📉 우리집 빚</h3><span class="sm">빚 항목을 눌러 수정</span></div>';
     html += '<div class="acc">';
-    html += acctBox('husband','신랑 통장', a.husband, '🚹');
-    html += acctBox('me','내 통장', a.me, '🚺');
     html += debtCardHTML(key);
-    html += '<div class="abox" style="grid-column:1 / -1"><span class="al">📊 순자산</span><span class="av' + (net < 0 ? ' neg' : '') + '">' + (net < 0 ? '-' : '') + fmtN(Math.abs(net)) + '<small>원</small></span><em>통장 + 적금 + 주식 + 연금 − 빚</em></div>';
+    html += '<div class="abox" style="grid-column:1 / -1"><span class="al">📊 순자산</span><span class="av' + (net < 0 ? ' neg' : '') + '">' + (net < 0 ? '-' : '') + fmtN(Math.abs(net)) + '<small>원</small></span><em>적금 + 주식 + 연금 − 빚</em></div>';
     html += '</div>';
     html += '<p class="hint">빚은 <b>아래 신랑 · 나 카드의 빚(부채)</b>에 항목을 넣으면 이 카드와 순자산에 자동으로 합쳐져요. <b>월 상환</b>은 매달 갚는 빚, <b>만기일시상환</b>은 만기 달에 한 번에 갚는 빚이에요. 카드·자동차 할부처럼 이자가 붙으면 <b>그중 원금</b>과 <b>남은 개월수</b>를 넣어 주세요.</p>';
 
@@ -5230,10 +5227,6 @@
     document.getElementById('v-ledger').innerHTML = html;
   }
 
-  function acctBox(key, label, val, emoji){
-    return '<button class="abox" data-acct="' + key + '"><span class="al">' + emoji + ' ' + label + '</span><span class="av">' + fmtN(val) + '<small>원</small></span><em>눌러서 수정</em></button>';
-  }
-
   /* ---------- v13 빚(부채) 카드 ---------- */
   function debtCardHTML(key){
     key = key || (S.ledger.month || monthKeyOf());
@@ -5322,7 +5315,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v41</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v42</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5373,7 +5366,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v41 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v42 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
@@ -5499,7 +5492,7 @@
 
   /* ===================== 액션 ===================== */
   document.addEventListener('click', function(e){
-    var el = e.target.closest ? e.target.closest('[data-go],[data-log],[data-act],[data-acct],[data-day],[data-cal],[data-filter],[data-check],[data-led],[data-sub]') : null;
+    var el = e.target.closest ? e.target.closest('[data-go],[data-log],[data-act],[data-day],[data-cal],[data-filter],[data-check],[data-led],[data-sub]') : null;
     if(!el) return;
     var ds = el.dataset;
 
@@ -5550,7 +5543,6 @@
       return;
     }
     if(ds.filter){ filter = ds.filter; renderCal(); return; }
-    if(ds.acct){ editAccount(ds.acct); return; }
     if(ds.act){ doAction(ds, el); }
   });
 
@@ -6271,20 +6263,6 @@
       save(); renderLedger(); closeSheet();
       toast('📌 ' + nm + '을 ' + (w === 'me' ? '내' : '신랑') + ' 빚 항목으로 옮겼어요', 'good');
     };
-  }
-
-  function editAccount(key){
-    var a = S.ledger.accounts;
-    var names = { husband:'신랑 통장 현재 잔액', me:'내 통장 현재 잔액', debt:'남은 빚' };
-    openSheet({
-      title: names[key] || '금액 수정',
-      sub: '지금 실제 통장·대출 금액으로 넣어 주세요.',
-      fields: [{ key:'v', label:'금액 (원)', type:'number', value:a[key] }],
-      onSave: function(v){
-        a[key] = parseNum(v.v);
-        save(); renderLedger(); toast('반영했어요');
-      }
-    });
   }
 
   /* ===================== 헤더 ===================== */
