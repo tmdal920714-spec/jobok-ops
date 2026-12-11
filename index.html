@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=40">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=40">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=41">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=41">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -570,6 +570,9 @@
   .lv{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;font-size:11px;white-space:nowrap}
   .lv.minus{color:#9F4A3C}
   .edit{font-size:8px;padding:2px 5px;border-radius:4px;background:var(--soft);color:var(--ink2);font-weight:800;white-space:nowrap}
+  .lsum{display:flex;align-items:center;gap:7px;margin-top:9px;padding:8px 1px 7px;border-top:1px solid var(--line)}
+  .lsum .ln{font-weight:800;color:var(--ink)}
+  .lsum .lv{font-size:12px;color:#9F4A3C;letter-spacing:-0.02em}
   .lres{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:9px 10px;border-radius:var(--r-tag);background:var(--soft2);border:1px solid var(--line2)}
   .lres span{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-0.02em}
   .lres b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
@@ -2314,13 +2317,17 @@
     var vary = hx + mx + (m.living || 0);
     var save = hS + mS + legacySavingOfMonth(key);
     var dp = debtMonthPlan(key);
+    /* v41: 남은 돈에서 실제로 빠지는 것들을 그대로 더한 '총 지출' — 남은 돈과 100% 맞아떨어져요 */
+    var hSpend = hf + (m.living || 0) + hS + hx + dp.h;
+    var mSpend = mf + mS + mx + dp.m;
     return {
       hf:hf, hx:hx, mf:mf, mx:mx, living: m.living || 0,
       hS:hS, mS:mS,
       hDebt:dp.h, mDebt:dp.m, debt:dp.total,
       income:income, fixed:fixed, vary:vary, save:save,
-      hLeft: (h.salary || 0) - hf - (m.living || 0) - hS - hx - dp.h,
-      mLeft: (w.salary || 0) + (w.allowance || 0) - mf - mS - mx - dp.m,
+      hSpend: hSpend, mSpend: mSpend,
+      hLeft: (h.salary || 0) - hSpend,
+      mLeft: (w.salary || 0) + (w.allowance || 0) - mSpend,
       left: income - fixed - vary - save - dp.total,
       spend: fixed + vary + dp.total
     };
@@ -5155,6 +5162,7 @@
     }
     html += '<button class="fadd" data-act="add-extra" data-who="husband">+ 변동지출 추가</button>';
     html += '</div>';
+    html += '<div class="lsum"><span class="ln">총 지출 <small>고정 · 생활비 · 적금 · 빚 · 변동</small></span><span class="lv">' + mwon(c.hSpend) + '</span></div>';
     html += '<div class="lres"><span>신랑 남은 돈</span><b class="' + (c.hLeft < 0 ? 'minus' : '') + '">' + fmtN(c.hLeft) + '원</b></div>';
     html += '</div>';
 
@@ -5183,6 +5191,7 @@
     }
     html += '<button class="fadd" data-act="add-extra" data-who="me">+ 변동지출 추가</button>';
     html += '</div>';
+    html += '<div class="lsum"><span class="ln">총 지출 <small>고정 · 적금 · 빚 · 변동</small></span><span class="lv">' + mwon(c.mSpend) + '</span></div>';
     html += '<div class="lres"><span>내 남은 돈</span><b class="' + (c.mLeft < 0 ? 'minus' : '') + '">' + fmtN(c.mLeft) + '원</b></div>';
     html += '</div>';
     html += '<p class="hint">생활비는 온전한 식비라서 세부 내역 없이 신랑 쪽에서 통째로 빼요. 그 외 지출은 각자 카드의 변동지출에 넣으면 남은 돈과 합계에 바로 반영돼요. <b>빚 상환액</b>도 그 달 남은 돈에서 함께 빠져요 · 같은 항목을 고정지출에도 넣었으면 두 번 빠지니 한쪽에만 넣어 주세요.</p>';
@@ -5313,7 +5322,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v40</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v41</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5364,7 +5373,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v40 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v41 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
