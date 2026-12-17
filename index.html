@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=43">
-<link rel="icon" type="image/png" href="apple-touch-icon.png?v=43">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=44">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=44">
 <link rel="manifest" href="manifest.json">
 <title>🏡 백억이네 하우스 · 우리집 OPS</title>
 <style>
@@ -1001,6 +1001,10 @@
   .tchips{display:flex;gap:5px;flex-wrap:wrap;margin:-3px 0 10px}
   .tchip{height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line3);background:#fff;font-size:9px;font-weight:800;color:var(--ink2);white-space:nowrap}
   .tchip:active{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-deep)}
+  /* v44: 분유 시각 칩 — 왼쪽 차감(-분)과 오른쪽 플러스(+분)가 지금을 가운데 두고 한 줄에 서요 */
+  .tchips.tp1{flex-wrap:nowrap;gap:4px}
+  .tchips.tp1 .tchip{padding:0 7px}
+  .tchips.tp1 .tchip-plus{color:var(--accent-deep);border-color:var(--accent-line);background:var(--accent-soft)}
   .hintlink{display:block;width:100%;text-align:center;font-size:9px;font-weight:800;color:var(--accent-deep);padding:7px 0 0;letter-spacing:-0.02em}
 
   /* ---------- sheet ---------- */
@@ -1122,7 +1126,7 @@
   var KEY = 'homeops.v3';
   var POWDER = 0.138;              /* 압타밀 1단계: 100ml = 3스푼 = 13.8g → 1ml당 0.138g */
   var GRAM_CAN = 800;              /* 1통 800g */
-  var FEED_PRESETS = [100, 120, 140, 160, 180, 200];   /* v40: 분유 빠른 선택에 200ml 추가 */
+  var FEED_PRESETS = [70, 170, 200, 230, 260, 290];   /* v44: 하린이 분유량이 200ml을 넘어 70/170/200/230/260/290으로 교체 */
   var TEMP_PRESETS = [36.5, 37.0, 37.5, 38.0];   /* v33 체온 빠른 선택 */
   var FEED_GOAL = 780;             /* 2개월 표 기준 6회 × 130ml */
   var LABELS = { '아기':'#D9822B', '나':'#BE185D', '신랑':'#0F766E', '가족':'#6D28D9', '체험단·블로그':'#2563EB' };
@@ -2644,15 +2648,24 @@
       var tel = document.getElementById(tc.getAttribute('data-tchip'));
       if(tel){
         var back = Number(tc.getAttribute('data-min')) || 0;
-        if(!back){
+        var add = Number(tc.getAttribute('data-add')) || 0;
+        if(!back && !add){
           /* v43: '지금'은 몇 번 당긴 뒤에 눌라도 실제 현재 시각으로 — 00:00 직후엔 오늘 00:00 */
           tel.value = nowHM(new Date());
           tel.dispatchEvent(new Event('input'));
           return;
         }
         var base = tel.value ? hmParts(tel.value) : hmParts(nowHM(new Date()));
-        var mins = base.h * 60 + base.m - back;
+        var mins = base.h * 60 + base.m + (add ? add : -back);
         if(mins < 0) mins += 1440;
+        if(mins >= 1440) mins -= 1440;
+        /* v44: 오늘 기록에서 '+'는 지금을 넘어가지 않아요 (미래 시각은 저장이 막히니까) */
+        if(add && tc.getAttribute('data-cap') === 'now'){
+          var nm = hmParts(nowHM(new Date()));
+          var nowMin = nm.h * 60 + nm.m;
+          var curMin = base.h * 60 + base.m;
+          if(curMin <= nowMin && mins > nowMin) mins = nowMin;
+        }
         tel.value = pad(Math.floor(mins / 60) % 24) + ':' + pad(mins % 60);
         tel.dispatchEvent(new Event('input'));
       }
@@ -3344,7 +3357,7 @@
     var L = logsOf(date);
     var tot = jkTotals(date);
     var last = lastFeedMl();
-    var init = Math.round(Number(preMl) || last || 160);
+    var init = Math.round(Number(preMl) || last || 200);   /* v44: 기본값도 새 칩(200ml)에 맞춰요 */
     var it = item('formula');
     var leftG = it ? gramsOf(it) : 0;
     var isToday = date === todayISO();
@@ -3355,12 +3368,12 @@
     shTitle.textContent = '🍼 분유 기록';
     shSub.textContent = dateTxt + ' · ' + tot.feed + '회 · ' + fmtN(tot.ml) + 'ml' + (isToday && last ? ' · 마지막 ' + last + 'ml ' + lastFeedTime() : '');
     shBody.innerHTML =
-      '<div class="fchips" style="grid-template-columns:repeat(3,1fr)">' + [100,120,140,160,180,200].map(function(v){
+      '<div class="fchips" style="grid-template-columns:repeat(3,1fr)">' + FEED_PRESETS.map(function(v){
         return '<button type="button" class="fchip2" data-mlv="' + v + '">' + v + '</button>';
       }).join('') + '</div>' +
       '<label class="fl" for="feedMl">직접 입력 (ml)<input id="feedMl" type="number" inputmode="numeric" step="10" value="' + init + '"></label>' +
       '<label class="fl" for="feedTime">수유 시각 — 지금보다 이르게도 고를 수 있어요<input id="feedTime" type="time" value="' + defT + '"></label>' +
-      timeChipsHTML('feedTime') +
+      timeChipsHTML('feedTime', isToday ? 'now' : true) +
       '<div class="fprev" id="fPrev"></div>' +
       '<p class="fhint">압타밀 프로푸트라 1단계 표 기준 · 100ml = 물 90ml + 3스푼(13.8g) · 저장하면 재고에서 ml × 0.138g이 빠져요.</p>';
     shSave.textContent = '기록하고 재고 차감';
@@ -4295,12 +4308,17 @@
     return isToday ? nowHM(new Date()) : '12:00';
   }
 
-  function timeChipsHTML(inputId){
+  function timeChipsHTML(inputId, withPlus){
     var out = [5,10,30].map(function(n){
       return '<button type="button" class="tchip" data-tchip="' + inputId + '" data-min="' + n + '">-' + n + '분</button>';
     }).join('');
     out += '<button type="button" class="tchip" data-tchip="' + inputId + '" data-min="0">지금</button>';
-    return '<div class="tchips">' + out + '</div>';
+    if(withPlus){
+      out += [5,10,30].map(function(n){
+        return '<button type="button" class="tchip tchip-plus" data-tchip="' + inputId + '" data-add="' + n + '"' + (withPlus === 'now' ? ' data-cap="now"' : '') + '>+' + n + '분</button>';
+      }).join('');
+    }
+    return '<div class="tchips' + (withPlus ? ' tp1' : '') + '">' + out + '</div>';
   }
 
   function openBathSheet(date){
@@ -5345,7 +5363,7 @@
     var marks = babyMarks();
     var h = '';
     h += '<button class="backrow" data-go="home">← 홈</button>';
-    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v43</span></div>';
+    h += '<div class="sec" style="margin-top:0"><h3>⚙️ 전체</h3><span class="sm">v44</span></div>';
 
     h += '<div class="sec"><h3>👶 하린이</h3><span class="sm">' + babyDay() + '일째</span></div>';
     h += '<div class="card rows">';
@@ -5396,7 +5414,7 @@
     h += '<p class="hint" style="margin:0">· 재고·가계부에 들어 있는 숫자는 처음 보기용 예시예요. 탭해서 우리집 숫자로 바꿔 주세요.</p>';
     h += '</div>';
 
-    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v43 · for 승준이</p>';
+    h += '<p class="hint" style="text-align:center;margin-top:16px">🏡 백억이네 하우스 · 우리집 OPS v44 · for 승준이</p>';
     document.getElementById('v-all').innerHTML = h;
   }
 
